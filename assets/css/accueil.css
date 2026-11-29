@@ -51,3 +51,10 @@ html body #home .sp-th{background:var(--surface)!important;box-shadow:0 6px 20px
 html body #home .h-main,html body #home .h-top,html body #home .h-foot{position:relative;z-index:2}
 @media (prefers-reduced-motion:reduce){html body #home .sp-track{animation:none!important}}
 /* === ACCUEIL ET ÉQUIPE : fin === */
+/* en-tête de l'accueil sur téléphone : libellé du challenge et logos masqués, langue et thèmes tiennent sur la ligne */
+@media (max-width:600px){
+  .h-top .hch,.h-top [data-logos]{display:none}
+  .h-top > div:last-child{gap:10px!important}
+  .h-top .langue{margin-right:0;flex:none}
+  .h-top .themes{gap:6px}
+}
