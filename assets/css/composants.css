@@ -225,3 +225,34 @@ aside.sb .langue{color:#fff;margin:0 0 8px 6px;flex-wrap:wrap;max-width:calc(100
 .tcard:hover .one,.tcard:focus-within .one{-webkit-line-clamp:unset;line-clamp:unset}
 @media print{.ins.replie li.plus{display:grid}.ins.replie li > div{display:block;-webkit-line-clamp:unset}.rep-bt{display:none}.tcard .one{display:block}}
 body.printing .ins.replie li.plus{display:grid}body.printing .ins.replie li > div{display:block}body.printing .rep-bt{display:none}
+
+/* ---------- veille : l'année en cours */
+.veille .vh{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-start}
+.veille .vh h3{display:inline}
+.vlive{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--accent);margin-right:8px;vertical-align:middle;box-shadow:0 0 0 0 var(--accent);animation:vlive 2s ease-out infinite}
+@keyframes vlive{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 55%,transparent)}100%{box-shadow:0 0 0 10px transparent}}
+.veille .vk{display:flex;gap:22px;flex-wrap:wrap}
+.veille .vk div{min-width:120px}.veille .vk b{display:block;font-size:22px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.veille .vk span{font-size:12px;color:var(--ink2)}
+.vmois{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:6px;margin-top:10px}
+.vm{position:relative;height:78px;border:1px solid var(--line);border-radius:8px;padding:6px 6px 4px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:var(--surface)}
+.vm i{position:absolute;left:0;right:0;bottom:0;height:calc(var(--h) * .55);background:color-mix(in srgb,var(--hiver) 22%,transparent)}
+.vm.up i{background:color-mix(in srgb,var(--accent) 22%,transparent)}
+.vm b{position:relative;font-size:13px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}.vm span{position:relative;font-size:11px;color:var(--ink2)}
+@media (prefers-reduced-motion:reduce){.vlive{animation:none}}
+
+/* ---------- aiguille des jauges (compteur) */
+.aig{transform:rotate(var(--a));animation:aig 1.8s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes aig{from{transform:rotate(-90deg)}to{transform:rotate(var(--a))}}
+@media (prefers-reduced-motion:reduce){.aig{animation:none}}
+
+/* ---------- focus sur l'été en cours */
+.e26{border-left:4px solid var(--chaleur)}
+.e26-h{display:flex;align-items:center}.e26-h .vlive{background:var(--chaleur)}
+.e26-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0}
+.e26-k{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface)}
+.e26-k b{display:block;font-size:22px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}.e26-k span{font-size:12px;color:var(--ink2)}
+.e26-d h4{margin:4px 0 8px;font-size:13px;color:var(--ink)}
+.e26-r{display:grid;grid-template-columns:150px 1fr 56px;gap:10px;align-items:center;font-size:12.5px;margin:4px 0}
+.e26-r i{display:block;height:10px;border-radius:5px;width:var(--w);background:var(--chaleur)}
+.e26-r b{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}

@@ -16,24 +16,27 @@ function splashInit(){
     // les grands chocs s'allument quand le tracé passe sur eux
     const t0 = new Date(W.t[0]).getTime(), t1 = new Date(W.t[n - 1]).getTime(), tr = 6000, delay = 1600;
     // les plus gros chocs, assez espacés pour que leurs étiquettes se lisent ; deux voisins proches (les vagues de Covid) s'empilent
-    const big = [];
-    [...EPS].sort((a, b) => b.exces - a.exces).slice(0, 10).forEach(e => {
+    // la plus forte grippe du XXIe siècle est toujours montrée (repère récent pour le lecteur), quitte à empiler son étiquette
+    const big = [], fl = EPS.filter(e => e.typ === "hiver" && e.picd >= "2000").sort((a, b) => b.exces - a.exces)[0];
+    const cand = [...EPS].sort((a, b) => b.exces - a.exces).slice(0, 10);
+    (fl ? [fl, ...cand.filter(e => e !== fl)] : cand).forEach(e => {
       e._f = (new Date(e.picd).getTime() - t0) / (t1 - t0); e._dy = 0;
-      const v = big.find(b => Math.abs(b._f - e._f) < .07);
-      if (!v) big.push(e); else if (e.typ === v.typ && !big.some(b => b._dy)) { e._dy = 56; big.push(e); }
+      const v = big.filter(b => Math.abs(b._f - e._f) < .07);
+      if (!v.length) big.push(e);
+      else if (v.length === 1 && !v[0]._dy && (e.typ === v[0].typ || v[0] === fl)) { e._dy = 56; big.push(e); }
     });
-    big.splice(6); big.sort((a, b) => a._f - b._f);
+    big.splice(7); big.sort((a, b) => a._f - b._f);
     $("#cv-mks").innerHTML = big.map(e => {
       const f = e._f, i = Math.round(f * (n - 1)), ax = f < .1 ? 12 : f > .9 ? 88 : 50;   // bords : l'étiquette s'ancre vers l'intérieur
       const yv = Math.max(lo, Math.min(hi, Math.max(...r.slice(Math.max(0, i - 3), i + 4))));
       return `<div class="cv-mk" style="left:${(100 * f).toFixed(2)}%;top:${(100 * (1 - (yv - lo) / (hi - lo))).toFixed(1)}%;--c:${C[e.typ] || C.accent};transition-delay:${Math.round(delay + f * tr)}ms;--ax:-${ax}%;--ix:${ax}%;--dy:${e._dy}px">
         <b>${e.lab}</b><span>+${nf(e.exces)} décès</span><em></em><i></i></div>`; }).join("");
-    $("#cv-years").innerHTML = [1968, 1980, 1990, 2000, 2010, 2020, 2025].map(a => `<span>${a}</span>`).join("");
+    $("#cv-years").innerHTML = [1968, 1980, 1990, 2000, 2010, 2020, AN_FIN].map(a => `<span>${a}</span>`).join("");
   }
 
   // chiffres clés, qui apparaissent quand le tracé est fini
   const c03 = EPS.find(e => e.lab === "Canicule d'août 2003");
-  $("#sp-kpi").innerHTML = [[nf(M.total / 1e6, 1) + " M", "décès analysés, 1968-2025"], [nf(M.n_ep), "chocs de mortalité détectés"],
+  $("#sp-kpi").innerHTML = [[nf(M.total / 1e6, 1) + " M", `décès analysés, ${PERIODE}${PROV}`], [nf(M.n_ep), "chocs de mortalité détectés"],
     [c03 ? "+" + nf(c03.pct, 0) + " %" : "–", "de décès pendant la canicule d'août 2003"],
     [ok("I") ? nf(D.I.cum.pt_max_an, 2) + " pt" : "–", ok("I") ? `pire année Covid, ${D.I.cum.pt_max_an < .15 ? "sous le" : "au-dessus du"} choc Solvabilité II de 0,15 pt` : "Covid et choc SII"]]
     .map(([a, b], k) => `<div class="cv-st" style="transition-delay:${7600 + k * 180}ms"><b>${a}</b><span>${b}</span></div>`).join("");

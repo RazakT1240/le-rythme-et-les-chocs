@@ -86,6 +86,17 @@ j = _read("T79JDEC.csv")
 j = j[(j.JOUR != "MM") & (j.NBDEC != "so")]
 j.index = pd.to_datetime(j.ANNEE_1968_2025 + "-" + j.MOIS + "-" + j.JOUR)
 Y = j.NBDEC.astype(int).sort_index()
+AN_COMPLET = int(Y.index.max().year)   # dernière année des données officielles (complète)
+# Année en cours : décès quotidiens du fichier des personnes décédées (il colle à T79JDEC à 0,02 % près sur 2024-2025).
+# Les derniers jours publiés sont incomplets (délais de transmission) : on s'arrête DELAI_CONSOLIDATION jours avant.
+DELAI_CONSOLIDATION = 21   # jours
+Y_OFF_FIN = Y.index.max()
+_rec = D / "deces_jour_recents.csv"
+if _rec.exists():
+    _R = pd.read_csv(_rec, sep=";", parse_dates=["date"]).set_index("date").n.astype(int)
+    _R = _R[_R.index > Y_OFF_FIN]
+    if len(_R):
+        Y = pd.concat([Y, _R.loc[:_R.index.max() - pd.Timedelta(days=DELAI_CONSOLIDATION)]])
 T1 = _read("T1DEC.csv")
 LONG = T1.set_index(T1.ANNEE_1901_2025.astype(int)).NBDEC.astype(int)
 T79M = _read("T79MDEC.csv")
@@ -113,7 +124,35 @@ POP = pd.Series({a: (pmid[a] if a in pmid.index else np.polyval(c_, a)) for a in
 
 print("Ajustement du modèle de référence…")
 BASE = Baseline(df_trend=10, n_harm=3, df_mod=5)
-DD = BASE.fit(Y)
+# Surveillance, à la manière d'EuroMOMO : la référence est ajustée sur les seules années officielles complètes ;
+# l'année en cours est comparée à cette référence prolongée (elle n'entre pas dans l'ajustement : un choc récent
+# ne doit pas relever la référence qui sert à le mesurer).
+DD = BASE.fit(Y.loc[:Y_OFF_FIN])
+
+
+def _prolonger(dd, y_new):
+    """Référence prolongée au-delà de l'ajustement : même jour de la semaine un an plus tôt (52 semaines), multiplié par
+    la croissance de la tendance sur la dernière année ajustée."""
+    g = float(dd.tendance.iloc[-1] / dd.tendance.iloc[-365])
+    src = lambda c: np.array([dd[c].get(d - pd.Timedelta(days=364), np.nan) for d in y_new.index])
+    mu = src("attendu") * g
+    sd = np.sqrt(BASE.phi * mu)
+    nv = pd.DataFrame({"obs": y_new.values, "attendu": mu, "pi_bas": np.maximum(mu - 1.96 * sd, 0), "pi_haut": mu + 1.96 * sd,
+                       "tendance": src("tendance") * g, "facteur_saison": src("facteur_saison"), "facteur_jour": src("facteur_jour"),
+                       "poids": 0.0}, index=y_new.index)
+    out = pd.concat([dd[nv.columns], nv])
+    out["exces"] = out.obs - out.attendu
+    out["ratio"] = out.obs / out.attendu
+    out["z"] = out.exces / np.sqrt(BASE.phi * out.attendu)
+    rr = out[["obs", "attendu"]].rolling(7, center=True, min_periods=4).sum()
+    out["ratio7"] = rr.obs / rr.attendu
+    out["z7"] = (rr.obs - rr.attendu) / np.sqrt(BASE.phi * rr.attendu)
+    return out, g
+
+
+CROISSANCE_REF = 1.0
+if Y.index.max() > Y_OFF_FIN:
+    DD, CROISSANCE_REF = _prolonger(DD, Y.loc[Y_OFF_FIN + pd.Timedelta(days=1):])
 KNOWN = [
     ("1969-11-15", "1970-02-15", "Grippe de Hong Kong 1969-70", "hiver"),
     ("2003-08-01", "2003-08-31", "Canicule d'août 2003", "chaleur"),
@@ -127,6 +166,8 @@ KNOWN = [
     ("2022-11-25", "2023-01-20", "Triple épidémie 2022-23", "hiver"), ("2016-12-01", "2017-02-28", "Grippe 2016-17", "hiver"),
     ("2014-12-15", "2015-03-31", "Grippe 2014-15", "hiver"), ("2017-12-01", "2018-04-15", "Grippe 2017-18", "hiver"),
     ("2024-12-10", "2025-02-28", "Grippe 2024-25", "hiver"),
+    # Santé publique France, « Canicule et santé », 22/07/2026 : canicule du 17 juin au 2 juillet 2026, vigilance rouge du 21 au 28 juin
+    ("2026-06-10", "2026-07-15", "Canicule de juin 2026", "chaleur"),
 ]
 EP = detect_episodes(DD)
 _TP = None
@@ -439,7 +480,7 @@ def axe_D():
     if p.exists():
         ga = pd.read_csv(p, sep=";", parse_dates=["date"]).pivot_table(index="date", columns="grage", values="n", aggfunc="sum").fillna(0)
         ages = {}
-        for lab in ["Canicules 2019", "Canicules 2022", "Canicule 2023", "Covid-19, 1re vague", "Grippe 2016-17", "Triple épidémie 2022-23"]:
+        for lab in ["Canicules 2019", "Canicules 2022", "Canicule 2023", "Canicule de juin 2026", "Covid-19, 1re vague", "Grippe 2016-17", "Triple épidémie 2022-23"]:
             m = EP[EP.libelle == lab]
             if not len(m):
                 continue
@@ -536,13 +577,13 @@ def axe_F():
 def axe_H():
     sm_ = DD[(DD.index.month >= 6) & (DD.index.month <= 9)]
     ete = sm_.exces.groupby(sm_.index.year).sum()
-    ete = ete.drop(2003)
+    ete = ete.drop(2003).loc[:AN_COMPLET]   # séries interrompues : années officielles complètes seulement
     x = ete.index.values - 2004
     post = (x >= 0).astype(float)
     X = sm.add_constant(np.column_stack([x, post, x * post]))
     its = sm.OLS(ete.values, X).fit(cov_type="HC1")
     ch = EP[EP.typ == "chaleur"]
-    av, ap = ch[ch.debut.dt.year < 2003], ch[ch.debut.dt.year > 2003]
+    av, ap = ch[ch.debut.dt.year < 2003], ch[(ch.debut.dt.year > 2003) & (ch.debut.dt.year <= AN_COMPLET)]
     out = dict(an=ete.index.tolist(), v=ete.round().astype(int).tolist(), fit=L(its.fittedvalues, 0),
                saut=r(its.params[2], 0), saut_p=r(its.pvalues[2], 3), pente_av=r(its.params[1], 1), pente_ap=r(its.params[1] + its.params[3], 1),
                avant=dict(n=len(av), moy=r(av.exces.mean(), 0), pic=r(av.pic_pct.mean())),
@@ -551,6 +592,7 @@ def axe_H():
         # interaction chaleur × après 2004 dans un modèle quotidien (été, 1985-2025 hors 2003)
         dd = DD.loc["1975-01-01":]
         dd = dd[(dd.index.month >= 6) & (dd.index.month <= 9) & (dd.index.year != 2003)]
+        dd = dd.loc[:TEMP.dropna().index.max()]   # la température s'arrête avec les données officielles
         t = TEMP.loc[dd.index]
         seuil = float(np.percentile(TEMP["1968":"1997"][TEMP["1968":"1997"].index.month.isin([6, 7, 8])], 95))
         h = (TEMP - seuil).clip(lower=0).rolling(4, min_periods=1).mean().loc[dd.index].values
@@ -663,10 +705,10 @@ def axe_G():
     evs, masques = {}, {}
     if jd.exists():
         J = pd.read_csv(jd, sep=";", dtype={"dep": str}, parse_dates=["date"]).pivot_table(index="date", columns="dep", values="n", aggfunc="sum").fillna(0)
-        J = J[[c for c in J.columns if not c.startswith("97")]].loc["2015-01-01":"2025-12-31"]  # années complètes du fichier
+        J = J[[c for c in J.columns if not c.startswith("97")]].loc["2015-01-01":]  # jusqu'à la date consolidée de l'année en cours
         for key, lab, a, b in (("cov1", "Covid-19 1re vague", "2020-03-15", "2020-04-30"), ("c19", "Canicules 2019", "2019-06-24", "2019-07-31"),
                                ("c22", "Canicules 2022", "2022-07-10", "2022-08-20"), ("c23", "Canicule 2023", "2023-08-15", "2023-08-31"),
-                               ("g17", "Grippe 2016-17", "2016-12-20", "2017-02-10")):
+                               ("g17", "Grippe 2016-17", "2016-12-20", "2017-02-10"), ("c26", "Canicule de juin 2026", "2026-06-17", "2026-07-15")):
             a, b = pd.Timestamp(a), pd.Timestamp(b)
             if a < J.index.min() or b > J.index.max():
                 continue
@@ -834,10 +876,11 @@ def axe_I():
     pop25 = float(POP[2025])
     cum = float(ann.loc[2020:2022, "ex"].sum())
     # modèle collectif fréquence (Poisson) × sévérité (GPD), sévérité en décès / 100 000
-    sev = 1000 * EP.pt.values  # pt (%) -> pour 100 000
+    # calibrage sur les années officielles complètes (l'année en cours, provisoire, n'entre pas dans le modèle)
+    sev = 1000 * EP[EP.debut <= Y_OFF_FIN].pt.values  # pt (%) -> pour 100 000
     u_q = np.quantile(sev, 0.5)
     sev_u = sev[sev >= u_q]
-    cr = CollectiveRisk().fit(sev_u, n_years=(Y.index[-1] - Y.index[0]).days / 365.25)
+    cr = CollectiveRisk().fit(sev_u, n_years=(Y_OFF_FIN - Y.index[0]).days / 365.25)
     sim = cr.simulate_annual(200_000)
     var995 = float(np.quantile(sim, 0.995))
     boot = cr.bootstrap_var(sev_u, n_boot=150)
@@ -1097,6 +1140,76 @@ def axe_N():
     return out
 
 
+# =================================================================== V. Veille : l'année en cours, jusqu'à la dernière date publiée
+# Les décès arrivent avec retard : les derniers jours du fichier ne sont pas complets. On les montre « à consolider »
+# (pointillé) et on les exclut des cumuls.
+@axe("V")
+def axe_V():
+    p = D / "deces_jour_recents.csv"
+    if not p.exists():
+        return dict(dispo=False)
+    R = pd.read_csv(p, sep=";", parse_dates=["date"]).set_index("date").n.astype(float)
+    if R.empty:
+        return dict(dispo=False)
+    att0 = DD.attendu
+    # attendu : celui du modèle tant que la série le couvre ; au-delà, la référence d'il y a 52 semaines (même jour de la
+    # semaine), corrigée de l'évolution de la tendance d'une année sur l'autre
+    fin = AN_COMPLET
+    g = CROISSANCE_REF
+    ref_off = att0.loc[:Y_OFF_FIN]
+    prolong = lambda d: att0.get(d) if d in att0.index else ref_off.get(d - pd.Timedelta(days=364), np.nan) * g
+    att = pd.Series([prolong(d) for d in R.index], index=R.index)
+    dernier = R.index.max()
+    conso = dernier - pd.Timedelta(days=DELAI_CONSOLIDATION)
+    ok = R.index <= conso
+    # même période l'année précédente (observé, données officielles)
+    prec = Y.loc[f"{fin}-01-01":(conso - pd.DateOffset(years=1)).strftime("%Y-%m-%d")].sum()
+    ex = float((R[ok] - att[ok]).sum())
+    sem = pd.DataFrame({"obs": R, "att": att}).resample("W-MON", label="left", closed="left").sum(min_count=7)
+    sem_conso = sem.index + pd.Timedelta(days=6) <= conso
+    # semaines de la dernière année officielle, pour le contexte de la courbe
+    ctx = DD[["obs", "attendu"]].loc[f"{fin}-01-01":].resample("W-MON", label="left", closed="left").sum(min_count=7).dropna()
+    reste = pd.date_range(conso + pd.Timedelta(days=1), f"{dernier.year}-12-31")
+    att_reste = float(sum(ref_off.get(d - pd.Timedelta(days=364), ref_off.get(d - pd.Timedelta(days=371), np.nan)) * g for d in reste))
+    mois = pd.DataFrame({"obs": R[ok], "att": att[ok]}).resample("MS").sum()
+    jours_mois = pd.Series(1, index=R[ok].index).resample("MS").sum()
+    mois = mois[jours_mois >= 28]
+    return dict(
+        dispo=True, an=int(dernier.year), dernier=str(dernier.date()), conso=str(conso.date()), delai=DELAI_CONSOLIDATION,
+        croissance=r(100 * (g - 1), 2), deces=int(R[ok].sum()), att=round(float(att[ok].sum())), exces=round(ex),
+        pct=r(100 * ex / float(att[ok].sum()), 1), prec=int(prec), var_prec=r(100 * (R[ok].sum() / prec - 1), 1),
+        jour_moy=round(float(R[ok].mean())), reste=round(att_reste), estime=round(float(R[ok].sum()) + att_reste),
+        jours_reste=int(len(reste)),
+        sem=dict(t=[str(x.date()) for x in sem.index], obs=L(sem.obs, 0), att=L(sem.att, 0), conso=[bool(x) for x in sem_conso]),
+        ctx=dict(t=[str(x.date()) for x in ctx.index], obs=L(ctx.obs, 0), att=L(ctx.attendu, 0)),
+        mois=dict(m=[str(x.date())[:7] for x in mois.index], obs=L(mois.obs, 0), att=L(mois.att, 0),
+                  pct=L(100 * (mois.obs / mois.att - 1), 1)),
+        ete=_ete_en_cours(int(dernier.year)),
+    )
+
+
+def _ete_en_cours(an):
+    """Focus sur la vague de chaleur de l'été en cours : épisode, rang des étés, départements, âges, estimation officielle."""
+    ch = EP[(EP.typ == "chaleur") & (EP.pic.dt.year == an)]
+    if ch.empty:
+        return None
+    q = ch.sort_values("exces").iloc[-1]
+    F, G, Dm = RES.get("F", {}), RES.get("G", {}), RES.get("D", {})
+    etes = sorted(zip(F.get("ete", []), F.get("an", [])), reverse=True)
+    rang = next((i + 1 for i, (_, a) in enumerate(etes) if a == an), None)
+    ev = next((k for k, v in G.get("evs", {}).items() if v == q.libelle), None)
+    deps = sorted(G.get("ind", {}).get(ev, {}).items(), key=lambda kv: -kv[1])[:5] if ev else []
+    ag = Dm.get("ages", {}).get("ev", {}).get(q.libelle, {})
+    chocs = EP.sort_values("exces", ascending=False).reset_index(drop=True)
+    return dict(lab=q.libelle, debut=str(q.debut.date()), fin=str(q.fin.date()), duree=int(q.duree), exces=round(q.exces),
+                pic=r(q.pic_pct), picd=str(q.pic.date()), rang_choc=int(chocs.index[chocs.libelle == q.libelle][0]) + 1, n_chocs=len(chocs),
+                rang_pic=int((EP.pic_pct > q.pic_pct).sum()) + 1,
+                ete=dict(an=an, v=round(dict((a, v) for v, a in etes).get(an, 0)), rang=rang,
+                         devant=[dict(an=a, v=round(v)) for v, a in etes[:3]]),
+                deps=[dict(dep=k, nom=NOMS.get(k, k), v=r(v, 0)) for k, v in deps], ages=ag,
+                spf=REF.get("spf_canicule_2026"))
+
+
 # =================================================================== M. Gestion des risques : paramètres du simulateur
 @axe("M")
 def axe_M():
@@ -1212,11 +1325,11 @@ def synthese():
 
 
 # =================================================================== Exécution
-for f in (axe_T, axe_A, axe_B, axe_C, axe_D, axe_E, axe_F, axe_H, axe_G, axe_R, axe_I, axe_N, axe_J, axe_S, axe_M):
+for f in (axe_T, axe_A, axe_B, axe_C, axe_D, axe_E, axe_F, axe_H, axe_G, axe_R, axe_I, axe_N, axe_J, axe_S, axe_M, axe_V):
     f()
 synthese()
 RES["refs"] = REFS
-RES["meta"] = dict(debut=str(Y.index.min().date()), fin=str(Y.index.max().date()), jours=int(len(Y)), total=int(Y.sum()),
+RES["meta"] = dict(an_complet=AN_COMPLET, fin_officielle=str(Y_OFF_FIN.date()), debut=str(Y.index.min().date()), fin=str(Y.index.max().date()), jours=int(len(Y)), total=int(Y.sum()),
                    phi=r(BASE.phi, 2), n_ep=int(len(EP)), temp=TEMP is not None, flu=FLU is not None,
                    # départements dont la température est approchée par les voisins (écrit par scripts/preparer_donnees.py)
                    temp_proxy=(json.loads((D / "temperature_statut.json").read_text(encoding="utf-8"))["proxy"]

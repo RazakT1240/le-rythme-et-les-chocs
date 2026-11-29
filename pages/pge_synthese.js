@@ -88,7 +88,7 @@ RENDER.synthese = () => {
     <div class="card rv mt"><h3>Cinquante-huit ans de chocs, une seule carte</h3><p class="s">Chaque nom est un choc de mortalité depuis 1968 ; taille = décès en excès ; couleur = type (hiver, chaleur, Covid-19). Survolez un nom pour le détail</p>
       ${legend([[C.hiver,"Épidémie d'hiver"],[C.chaleur,"Chaleur"],[C.covid,"Covid-19"],[C.ink2,"Autre"]])}<div id="s-nuage" class="nf"></div></div>
     <div class="g g3 mt">${card("s-pie1", "D'où vient la surmortalité ?", "Décès attribuables par cause, 1985-2025", "ch sm")}
-      ${card("s-pie2", "Quels chocs ?", "Décès en excès par type d'épisode, 1968-2025", "ch sm")}
+      ${card("s-pie2", "Quels chocs ?", `Décès en excès par type d'épisode, ${PERIODE}${PROV}`, "ch sm")}
       ${card("s-pie3", "Où va la dépense de santé ?", `Dépense courante par fonction, ${ok("S") ? D.S.last : ""}`, "ch sm")}</div>
     <div class="card rv mt"><h3>Carte de synthèse des risques par département</h3><p class="s">Filtrez par thème puis par indicateur : mortalité, chocs, exposition, socio-économie, climat, non-vie, route</p><div id="s-map"></div></div>`);
   $$(".tcard", P("synthese")).forEach(el => el.onclick = () => go(el.dataset.p));

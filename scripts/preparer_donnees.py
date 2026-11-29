@@ -41,7 +41,8 @@ def table(nom: str) -> Path:
         raise FileNotFoundError(nom)
     return trouve[0]
 OUT = ROOT / "data" / "entree"
-AN_MIN, AN_MAX = 1990, 2025          # fichier des décès complet à partir de 1990 (rapport des données)
+AN_MIN, AN_MAX = 1990, 2025          # fichier des décès complet à partir de 1990 (rapport des données) ; AN_MAX = dernière année officielle
+DELAI_CONSOLIDATION = 21              # jours : les derniers jours publiés sont incomplets (même règle que src/analyse.py)
 
 
 def copier_serges() -> None:
@@ -55,12 +56,21 @@ def temperatures() -> None:
     nat = pd.read_parquet(table("temperature_nationale.parquet"))
     nat = nat.assign(tmoy=nat["tmean_ponderee"].round(2), tmax="")[["date", "tmoy", "tmax"]]
     nat["date"] = nat["date"].dt.strftime("%Y-%m-%d")
+    # année en cours : scripts/temperatures_recentes.py (même méthode), ajoutée à la suite si elle a été téléchargée
+    rn = OUT / "temperature_france_recentes.csv"
+    if rn.exists():
+        r = pd.read_csv(rn, sep=";", dtype={"date": str})
+        nat = pd.concat([nat, r[r["date"] > nat["date"].max()].assign(tmax="")[["date", "tmoy", "tmax"]]], ignore_index=True)
     nat.to_csv(OUT / "temperature_france_quotidienne.csv", sep=";", index=False)
     dep = pd.read_parquet(table("temperature_jour.parquet"), columns=["date", "dep", "tmean"])
     dep = dep.rename(columns={"tmean": "tmoy"})
     dep["dep"] = dep["dep"].astype(str)
     dep["date"] = dep["date"].dt.strftime("%Y-%m-%d")
     dep["tmoy"] = dep["tmoy"].round(1)
+    rd = OUT / "temperature_departements_recentes.csv"
+    if rd.exists():
+        r = pd.read_csv(rd, sep=";", dtype={"date": str, "dep": str})
+        dep = pd.concat([dep, r[r["date"] > dep["date"].max()]], ignore_index=True)
     dep.to_csv(OUT / "temperature_departements.csv", sep=";", index=False)
     src = pd.read_parquet(table("temperature_jour.parquet"), columns=["dep", "source"])
     proxy = sorted(src.loc[src["source"] != "open_meteo", "dep"].astype(str).unique())
@@ -73,7 +83,9 @@ def temperatures() -> None:
 def deces() -> None:
     d = pd.read_parquet(table("deces_indiv_agrege.parquet"),
                         columns=["date", "annee", "age", "sexe", "dep", "champ_fm", "nb_deces"],
-                        filters=[("champ_fm", "=", True), ("annee", ">=", AN_MIN), ("annee", "<=", AN_MAX)])
+                        filters=[("champ_fm", "=", True), ("annee", ">=", AN_MIN)])
+    # année en cours comprise (provisoire), jusqu'à la date consolidée
+    d = d[d["date"] <= d["date"].max() - pd.Timedelta(days=DELAI_CONSOLIDATION)]
     d["dep"] = d["dep"].astype(str)
     d["sexe"] = d["sexe"].astype(str).map({"H": "1", "F": "2"})
     out = OUT / "deces_detail"
@@ -88,8 +100,19 @@ def deces() -> None:
     g = d.groupby(["date", "grage"], as_index=False)["nb_deces"].sum().rename(columns={"nb_deces": "n"})
     g["date"] = g["date"].dt.strftime("%Y-%m-%d")
     g.to_csv(out / "deces_jour_groupe_age.csv", sep=";", index=False)
-    print(f"décès individuels (FM, {AN_MIN}-{AN_MAX}) : {int(d['nb_deces'].sum()):,} décès ; "
+    print(f"décès individuels (FM, {AN_MIN} → {d['date'].max().date()}) : {int(d['nb_deces'].sum()):,} décès ; "
           f"{len(j)} lignes jour×dép, {len(a)} lignes an×dép×sexe×âge, {len(g)} lignes jour×âge".replace(",", " "))
+
+
+def deces_recents() -> None:
+    """Veille : décès quotidiens FM après la fin des données officielles (fichier des personnes décédées, provisoire).
+    Le fichier individuel colle à la série officielle T79JDEC à 0,02 % près sur 2024-2025 : il la prolonge sans rupture."""
+    d = pd.read_parquet(table("deces_indiv_agrege.parquet"), columns=["date", "champ_fm", "nb_deces"],
+                        filters=[("champ_fm", "=", True), ("annee", ">", AN_MAX)])
+    s = d.groupby("date")["nb_deces"].sum()
+    out = pd.DataFrame({"date": s.index.strftime("%Y-%m-%d"), "n": s.values.astype(int)})
+    out.to_csv(OUT / "deces_jour_recents.csv", sep=";", index=False)
+    print(f"veille : {len(out)} jours après {AN_MAX}, jusqu'au {out.date.iloc[-1] if len(out) else '-'} (provisoire)")
 
 
 RESULTATS = ROOT.parent / "mortality-challenge" / "outputs" / "tables"
@@ -119,6 +142,7 @@ def main() -> int:
     print(f"tables du projet lues dans : {table('deces_jour.parquet').parent}")
     temperatures()
     deces()
+    deces_recents()
     resultats_projet()
     print(f"données d'entrée prêtes dans {OUT.relative_to(ROOT)}")
     return 0

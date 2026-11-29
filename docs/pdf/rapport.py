@@ -19,7 +19,7 @@ PREAMBLE = r"""\documentclass[11pt,a4paper]{report}
 \usepackage{microtype,amsmath,amssymb,graphicx,booktabs,tabularx,array,xcolor,fancyhdr,titlesec,tocloft,caption,float,placeins,enumitem,adjustbox,tikz}
 \usepackage[most]{tcolorbox}
 \definecolor{accent}{RGB}{163,39,29}\definecolor{ink}{RGB}{29,31,35}\definecolor{muted}{RGB}{110,114,120}\definecolor{soft}{RGB}{248,244,238}\definecolor{line}{RGB}{220,214,204}
-\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,bookmarksnumbered=true,pdftitle={Gestion du risque de mortalité journalière - Rapport complet - ACTUAVIZ DRS},pdfauthor={ACTUAVIZ DRS : Serges, Deselie, Razak, Nils}]{hyperref}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,bookmarksnumbered=true,pdftitle={Gestion du risque de mortalité journalière - Rapport complet - ACTUAVIZ DRS},pdfauthor={ACTUAVIZ DRS : Deselie, Razak, Serges, Nils}]{hyperref}
 \captionsetup{font=small,labelfont={bf,color=accent},labelsep=endash,justification=raggedright,singlelinecheck=false}
 \captionsetup[table]{position=top,skip=6pt}
 \setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
@@ -62,7 +62,7 @@ TITLE = r"""\begin{titlepage}
 {\large\itshape « Le rythme se tarife, les chocs se provisionnent,\\ la chaleur doit entrer dans nos modèles. »}\par
 \vfill
 {\Large\bfseries ACTUAVIZ {\color{accent}DRS}}\par\vspace{4pt}
-{\large Serges \textperiodcentered{} Deselie \textperiodcentered{} Razak \textperiodcentered{} Nils}\par\vspace{18pt}
+{\large Deselie \textperiodcentered{} Razak \textperiodcentered{} Serges \textperiodcentered{} Nils}\par\vspace{18pt}
 {\small\color{muted} Rapport complet accompagnant le tableau de bord interactif «~Le pouls de la France~» (fichier HTML autonome).\\
 Données arrêtées au 31 décembre 2025 \textperiodcentered{} Rapport compilé avec \LaTeX{} le \today.}
 \restoregeometry

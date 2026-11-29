@@ -122,7 +122,7 @@ function roses(el, series, opt = {}){
 // compteur (jauge en demi-cercle) : arc de valeur, trait de référence, valeur au centre ; la couleur dit si la valeur est au-dessus de la référence
 function jauge(el, v, o){
   el = typeof el === "string" ? document.getElementById(el) : el; if (!el) return;
-  const W = 260, cx = W / 2, cy = 132, R = 104, mn = o.min ?? 0, mx = o.max, t = x => Math.max(0, Math.min(1, (x - mn) / (mx - mn)));
+  const W = 260, cx = W / 2, cy = 118, R = 100, mn = o.min ?? 0, mx = o.max, t = x => Math.max(0, Math.min(1, (x - mn) / (mx - mn)));
   const P = (f, rr) => [cx - rr * Math.cos(Math.PI * f), cy - rr * Math.sin(Math.PI * f)];
   const arc = (f0, f1, rr) => { const [x0, y0] = P(f0, rr), [x1, y1] = P(f1, rr); return `M${x0.toFixed(1)},${y0.toFixed(1)} A${rr},${rr} 0 0 1 ${x1.toFixed(1)},${y1.toFixed(1)}`; };   // un demi-cercle ne dépasse jamais 180° : petit arc
   const col = o.col || (o.ref != null && v > o.ref === !o.basEstMauvais ? C.accent : C.ink2);
@@ -132,10 +132,15 @@ function jauge(el, v, o){
   if (o.ref != null){ const [a1, b1] = P(t(o.ref), R - 12), [a2, b2] = P(t(o.ref), R + 13), [lx, ly] = P(t(o.ref), R + 24);
     s += `<line x1="${a1.toFixed(1)}" y1="${b1.toFixed(1)}" x2="${a2.toFixed(1)}" y2="${b2.toFixed(1)}" stroke="${C.ink}" stroke-width="3"><title>${esc(o.refLab || "référence")}</title></line>
       <text x="${lx.toFixed(1)}" y="${(ly + 3).toFixed(1)}" text-anchor="middle" font-size="10.5" fill="${C.ink2}">${esc(o.refCourt || o.fmt(o.ref))}</text>`; }
-  s += `<text x="${cx}" y="${cy - 12}" text-anchor="middle" font-size="34" font-family="Cormorant Garamond, Georgia, serif" font-weight="600" fill="${C.ink}">${esc(o.fmt(v))}</text>
-    <text x="${cx}" y="${cy + 8}" text-anchor="middle" font-size="11.5" fill="${C.muted}">${esc(o.lab || "")}</text>
-    <text x="${P(0, R)[0]}" y="${cy + 22}" text-anchor="middle" font-size="10" fill="${C.muted}">${esc(o.fmt(mn))}</text><text x="${P(1, R)[0]}" y="${cy + 22}" text-anchor="middle" font-size="10" fill="${C.muted}">${esc(o.fmt(mx))}</text>`;
-  el.innerHTML = svgNS(W, 160, s, "jauge");
+  // aiguille de compteur : part de la gauche et tourne jusqu'à la valeur (angle en degrés, -90 = minimum, +90 = maximum)
+  const ang = (t(v) * 180 - 90).toFixed(1), Ln = R - 26;
+  s += `<g class="aig" style="--a:${ang}deg;transform-origin:${cx}px ${cy}px"><path d="M${cx - 4},${cy} L${cx},${cy - Ln} L${cx + 4},${cy} Z" fill="${C.ink}"/>
+      <line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy + 14}" stroke="${C.ink}" stroke-width="3" stroke-linecap="round"/></g>
+    <circle cx="${cx}" cy="${cy}" r="8" fill="${C.surface}" stroke="${C.ink}" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="2.6" fill="${col}"/>
+    <text x="${P(0, R)[0]}" y="${cy + 18}" text-anchor="middle" font-size="10" fill="${C.muted}">${esc(o.fmt(mn))}</text><text x="${P(1, R)[0]}" y="${cy + 18}" text-anchor="middle" font-size="10" fill="${C.muted}">${esc(o.fmt(mx))}</text>
+    <text x="${cx}" y="${cy + 44}" text-anchor="middle" font-size="30" font-family="Cormorant Garamond, Georgia, serif" font-weight="600" fill="${C.ink}">${esc(o.fmt(v))}</text>
+    <text x="${cx}" y="${cy + 62}" text-anchor="middle" font-size="11.5" fill="${C.muted}">${esc(o.lab || "")}</text>`;
+  el.innerHTML = svgNS(W, 186, s, "jauge");
   el._rows = [[o.nom || "valeur", o.lab || "", v]].concat(o.ref != null ? [[o.refLab || "référence", "", o.ref]] : []); menuGraphique(el);
 }
 

@@ -22,6 +22,9 @@ const TYP = {hiver:"Épidémie hivernale", chaleur:"Chaleur", covid:"Covid-19", 
 const fmtD = s => new Date(s).toLocaleDateString("fr-FR", {day:"numeric", month:"short", year:"numeric"});
 const sD = s => new Date(s).toLocaleDateString("fr-FR", {day:"2-digit", month:"2-digit", year:"2-digit"});
 const M = D.meta, EPS = (D.B && D.B.episodes) || [];
+// période des décès quotidiens : de 1968 à l'année en cours (provisoire après la dernière année officielle complète)
+const AN_FIN = +M.fin.slice(0, 4), AN_OFF = M.an_complet || AN_FIN, PERIODE = `${M.debut.slice(0, 4)}-${AN_FIN}`,
+  PROV = AN_FIN > AN_OFF ? ` (${AN_FIN} provisoire)` : "";
 const ok = k => D[k] && D[k].dispo;
 const MO = ["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
 
@@ -189,7 +192,7 @@ function thumbs(){
 
 // ================================================================ ACCUEIL
 if (PHOTOS.accueil){ $("#h-hero").style.setProperty("--photo", `url('${PHOTOS.accueil.src}')`); $("#h-credit").textContent = `Photo : ${PHOTOS.accueil.auteur}, ${PHOTOS.accueil.licence}`; }
-(EQUIPE.length ? EQUIPE : ["Serges", "Deselie", "Razak", "Nils"].map(nom => ({nom}))).forEach(m => $("#members").insertAdjacentHTML("beforeend",
+(EQUIPE.length ? EQUIPE : ["Deselie", "Razak", "Serges", "Nils"].map(nom => ({nom}))).forEach(m => $("#members").insertAdjacentHTML("beforeend",
   `<button class="mb" onclick="enter('equipe')" title="${m.nom}${m.role ? " · " + m.role : ""}"><i>${m.src ? `<img src="${m.src}" alt="">` : m.nom[0]}</i>${m.nom.split(" ")[0]}</button>`));
 { let k = 0; const grps = NAV.filter(n => n.items);
   $("#home-axes").innerHTML = grps.map(g => `<div class="axgrp wide" style="--gc:${g.gc}"><div class="axgh"><i>${icon(g.ic)}</i><b>${g.g}</b><span>${g.items.filter(i => !i.ap).length} principal${g.items.filter(i => !i.ap).length > 1 ? "aux" : ""}${g.items.some(i => i.ap) ? ` · ${g.items.filter(i => i.ap).length} approf.` : ""}</span></div>

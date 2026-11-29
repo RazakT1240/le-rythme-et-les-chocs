@@ -1,6 +1,6 @@
 // ================================================================ IDENTITÉ DE L'ÉQUIPE (charte : docs/CHARTE.md)
 // Le nom n'est écrit qu'ici : tous les emplacements [data-marque] le reçoivent, ainsi que le titre de l'onglet.
-const MARQUE = {nom:"Systole", base:"actuariat et données", membres:"Serges · Deselie · Razak · Nils"};
+const MARQUE = {nom:"Systole", base:"actuariat et données", membres:"Deselie · Razak · Serges · Nils"};
 // Logo : un cercle (le cycle des saisons, le rythme) traversé par un tracé de pouls dont le pic sort du cercle (le choc).
 const logoSVG = (cls = "logo") => `<svg class="${cls}" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="18.5" r="10" fill="none" stroke="currentColor" stroke-width="2" opacity=".55"/>
   <path d="M1.5 18.5H10l2.4-4.6 2.6 9.6L18.4 2.5l2.6 16H30.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;

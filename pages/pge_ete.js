@@ -1,4 +1,16 @@
 // ================================================================ F. ÉTÉ
+// focus sur la vague de chaleur de l'été en cours (données provisoires, référence ajustée sur les années complètes)
+function eteEnCours(){
+  const E = D.V && D.V.ete; if (!E) return "";
+  const dmy = s => s.split("-").reverse().join("/"), ag = E.ages || {}, vieux = (ag["75-84"] || 0) + (ag["85+"] || 0);
+  return `<div class="card rv mt e26"><div class="e26-h"><span class="vlive" aria-hidden="true"></span><h3>${E.lab} : ${nf(E.exces)} décès en excès, ${E.rang_pic === 1 ? "le pic le plus haut" : `le ${E.rang_pic}e pic le plus haut`} depuis ${M.debut.slice(0, 4)}</h3></div>
+    <p class="s">Du ${dmy(E.debut)} au ${dmy(E.fin)} ; décès ${E.ete.an} provisoires (fichier des personnes décédées), comparés à la référence ajustée sur ${M.debut.slice(0, 4)}-${AN_OFF}.</p>
+    <div class="e26-g"><div class="e26-k"><b>+${nf(E.pic, 0)} %</b><span>de décès au plus fort, le ${dmy(E.picd)}</span></div>
+      <div class="e26-k"><b>${nf(E.ete.v)}</b><span>décès en excès sur l'été ${E.ete.an} : ${E.ete.rang === 1 ? "le plus lourd" : `${E.ete.rang}e été le plus lourd`} depuis ${M.debut.slice(0, 4)}</span></div>
+      <div class="e26-k"><b>${nf(vieux, 0)} %</b><span>des décès en excès après ${"75"} ans</span></div>
+      ${E.spf ? `<div class="e26-k"><b>${nf(E.spf)}</b><span>estimation de Santé publique France (fenêtre plus courte, autre référence)</span></div>` : ""}</div>
+    <div class="e26-d"><h4>Départements les plus touchés</h4>${E.deps.map(d => `<div class="e26-r"><span>${d.nom}</span><i style="--w:${(100 * d.v / E.deps[0].v).toFixed(0)}%"></i><b>+${nf(d.v, 0)} %</b></div>`).join("")}</div></div>`;
+}
 RENDER.ete = () => {
   const F = D.F;
   app("ete", head("ete", "Plus de jours de chaleur extrême, mais chaque degré tue moins", "Exposition et vulnérabilité à la chaleur depuis 1968."));
@@ -7,12 +19,13 @@ RENDER.ete = () => {
   app("ete", kpis([[nf(F.ete[F.an.indexOf(2003)]), "décès en excès de juin à septembre 2003", 1], [nf(F.ete[F.an.indexOf(2022)]), "en 2022"],
     [T ? nf(T.j_apres, 1) + " j" : "–", T ? `de chaleur extrême par an depuis 2004 (${nf(T.j_avant, 1)} avant)` : "jours de chaleur extrême"], [T ? sgn(T.tendance, 2) + " °C" : "–", "réchauffement de l'été moyen par décennie"]], KN.ete) +
     `<div class="g g21">${card("f-ete", "Surmortalité de juin à septembre, chaque année", "Somme des écarts à la référence ; couleur vive : après le Plan canicule", "ch lg")}
-    ${card("f-share", "Part de la chaleur dans les chocs", "Excès des épisodes de chaleur / total, par décennie", "ch lg")}</div>${thermoAnnote()}
+    ${card("f-share", "Part de la chaleur dans les chocs", "Excès des épisodes de chaleur / total, par décennie", "ch lg")}</div>${eteEnCours()}${thermoAnnote()}
     <div class="g g2 mt">${card("f-days", "Jours de chaleur extrême par an", "Température nationale au-dessus du 99e centile estival 1968-1997", "ch")}
     ${card("f-rr", "Effet d'un degré de chaleur, par période", "% de décès en plus par °C au-dessus du seuil (IC à 95 %)", "ch")}</div><div class="mt">` +
     ins([T && `<b>Exposition :</b> l'été moyen se réchauffe de ${nf(T.tendance, 2)} °C par décennie ; ${nf(T.j_apres, 1)} jours par an dépassent ${nf(T.seuil, 1)} °C depuis 2004, contre ${nf(T.j_avant, 1)} avant.`,
       T && `<b>Vulnérabilité :</b> un degré au-dessus du seuil ajoute ${T.periodes.map(p => `${nf(p.rr, 1)} % (${p.p})`).join(", ")} de décès : l'adaptation est réelle.`,
-      `<b>Bilan :</b> deux étés dominent, 2003 et 2022. Moins de décès par degré, mais davantage de degrés : la chaleur doit entrer dans les tables et les scénarios.`,
+      (() => { const t = F.an.map((a, i) => [F.ete[i], a]).sort((x, y) => y[0] - x[0]).slice(0, 2).map(x => x[1]);
+        return `<b>Bilan :</b> deux étés dominent, ${t[0]} et ${t[1]}. Moins de décès par degré, mais davantage de degrés : la chaleur doit entrer dans les tables et les scénarios.`; })(),
       `Pour l'assureur : l'été n'est plus la saison creuse ; un scénario de canicule doit figurer dans les tests de résistance, à côté de l'épidémie d'hiver.`]) + `</div>`);
   oaActiver("oa-thermo");
   plot("f-ete", [{x:F.an, y:F.ete, type:"bar", marker:{color:F.ete.map((v, i) => v > 0 ? (F.an[i] >= 2004 ? C.chaleur : "#f6c9b3") : "#dcd8d1")}, hovertemplate:"Été %{x} : %{y:+,.0f} décès<extra></extra>"}],

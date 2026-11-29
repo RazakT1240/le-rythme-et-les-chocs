@@ -44,7 +44,7 @@ TEX = r"""\documentclass[aspectratio=169,10pt]{beamer}
 {\large Analyse des chocs de mortalité en France, 1968--2025 :\\ causes, populations exposées, coûts et capital de solvabilité}\par\vspace{10pt}
 {\small\itshape\color{white!75} « Le rythme se tarife, les chocs se provisionnent, la chaleur doit entrer dans nos modèles. »}\par
 \vfill
-{\bfseries ACTUAVIZ {\color{accent!70}DRS}} \quad {\small Serges \textperiodcentered{} Deselie \textperiodcentered{} Razak \textperiodcentered{} Nils}
+{\bfseries ACTUAVIZ {\color{accent!70}DRS}} \quad {\small Deselie \textperiodcentered{} Razak \textperiodcentered{} Serges \textperiodcentered{} Nils}
 \end{frame}}
 
 % 2 ----------------------------------------------------------------

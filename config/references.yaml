@@ -54,3 +54,9 @@ chargement_reassureur:
   unite: "% de la prime pure"
   source: Hypothèse de l'équipe, à régler selon le marché
   type: hypothese
+spf_canicule_2026:
+  libelle: Décès en excès de la canicule de juin 2026 (estimation officielle, 17 juin - 2 juillet)
+  valeur: 5764
+  unite: décès
+  source: Santé publique France, bulletin « Canicule et santé », édition hexagonale du 22 juillet 2026
+  type: reference

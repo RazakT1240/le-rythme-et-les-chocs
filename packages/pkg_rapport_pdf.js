@@ -4,8 +4,8 @@ function printFront(){
   $("#print-cover").innerHTML = `<div class="pk">Challenge Data Visualisation en Actuariat 2026 · Institut des Actuaires</div>
     <h1>Le pouls de la <em>France</em></h1>
     <p class="pq">La mortalité française suit un rythme prévisible, brisé par des chocs : pourquoi ces chocs surviennent-ils, qui frappent-ils, et que coûtent-ils à la société, aux assureurs et au régulateur&nbsp;?</p>
-    <div class="pt"><b>${MARQUE.nom}</b> : Serges, Deselie, Razak, Nils</div>
-    <div class="pfig">${[[nf(M.total/1e6, 1) + " M", "décès quotidiens analysés, 1968-2025"], [nf(M.n_ep), "chocs détectés"],
+    <div class="pt"><b>${MARQUE.nom}</b> : Deselie, Razak, Serges, Nils</div>
+    <div class="pfig">${[[nf(M.total/1e6, 1) + " M", `décès quotidiens analysés, ${PERIODE}${PROV}`], [nf(M.n_ep), "chocs détectés"],
       [c03 ? "+" + nf(c03.pct, 0) + " %" : "–", "de décès en trois semaines, août 2003"], [ok("I") ? nf(D.I.cum.pt_max_an, 2) + " pt" : "–", "pire année Covid, face au choc SII annuel de 0,15 pt"]]
       .map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join("")}</div>
     <p style="margin-top:26px;font-size:12px;color:var(--muted)">Rapport généré le ${today} à partir du tableau de bord interactif. Sources : Insee (base 9053719, population, fichier des décès, Filosofi), Réseau Sentinelles, Copernicus ERA5, Géorisques (GASPAR), Eurostat (SHA), ONISR (BAAC).</p>`;

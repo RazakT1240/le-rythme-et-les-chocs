@@ -2,17 +2,6 @@
  "_mode_d_emploi": "Une fiche par personne, dans l'ordre d'affichage. Déposer la photo dans assets/equipe/photos/ (jpg ou png, idéalement carrée, visage centré) et mettre son nom de fichier dans « photo ». « statut » vaut « alternance », « stage » (en poste) ou « recherche ». Laisser une valeur vide (\"\") si on ne veut pas l'afficher. Puis : python src/build.py Les fiches marquées « provisoire » portent des valeurs par défaut : les remplacer puis supprimer cette clé.",
  "membres": [
   {
-   "nom": "Serges",
-   "role": "Co-auteur du tableau de bord",
-   "formation": "Étudiant en actuariat",
-   "statut": "",
-   "entreprise": "",
-   "recherche": "",
-   "photo": "",
-   "linkedin": "",
-   "provisoire": true
-  },
-  {
    "nom": "Deselie",
    "role": "Co-auteur du tableau de bord",
    "formation": "Étudiant en actuariat",
@@ -25,6 +14,17 @@
   },
   {
    "nom": "Razak",
+   "role": "Co-auteur du tableau de bord",
+   "formation": "Étudiant en actuariat",
+   "statut": "",
+   "entreprise": "",
+   "recherche": "",
+   "photo": "",
+   "linkedin": "",
+   "provisoire": true
+  },
+  {
+   "nom": "Serges",
    "role": "Co-auteur du tableau de bord",
    "formation": "Étudiant en actuariat",
    "statut": "",

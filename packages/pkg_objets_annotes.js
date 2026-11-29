@@ -59,6 +59,7 @@ const oaImg = (k, alt, h) => PHOTOS[k] ? `<img class="obj" src="${PHOTOS[k].src}
 // ---------------------------------------------------------------- les objets
 // libellé d'épisode : traduit par la liste de mots en anglais (les noms d'épisodes viennent des données)
 const oaLib = l => LANGUE === "en" ? libelleEN(l) : l;
+const dateFR_ = s => { const [a, m] = s.split("-"); return ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."][+m - 1] + " " + a; };
 const oaEp = t => EPS.filter(e => e.typ === t).sort((a, b) => b.exces - a.exces);
 const oaHebdo = (d0, d1) => { const W = (D.B || {}).weekly; if (!W) return null;
   const ys = W.t.map((t, i) => t >= d0 && t <= d1 ? W.obs[i] : null).filter(v => v != null); return ys.length > 3 ? ys : null; };
@@ -67,14 +68,17 @@ function coeurAnnote(){
   if (!PHOTOS.coeur3d || !ok("A") || !ok("B")) return "";
   const A = D.A.k, B = D.B.k, h = oaEp("chaleur")[0], cv = oaEp("covid"), cvt = cv.reduce((s, e) => s + e.exces, 0);
   const img = `<img src="${PHOTOS.coeur3d.src}" alt="Cœur humain, rendu médical en coupe">`;
-  const fin = M.fin.slice(0, 4), ecg = oaHebdo((+fin - 2) + "-01-01", fin + "-12-31");
+  const fin = M.fin.slice(0, 4), V = D.V && D.V.dispo ? D.V : null;
+  let ecg = oaHebdo((+fin - 1) + "-01-01", fin + "-12-31");
+  if (ecg && V) ecg = ecg.concat(V.sem.obs.filter((v, i) => V.sem.conso[i] && v != null));
+  const debE = V ? +fin - 1 : +fin - 2, finE = V ? dateFR_(V.conso) : fin;
   const jeux = [
-    {nom:"Le rythme", media:img, ecg:ecg && {lab:`Décès par semaine, ${+fin - 2}-${fin}`, val:nf(M.total / M.jours, 0) + " / jour", ys:ecg},
+    {nom:"Le rythme", media:img, ecg:ecg && {lab:`Décès par semaine, ${debE} → ${finE}`, val:nf(M.total / M.jours, 0) + " / jour", ys:ecg},
      tags:[{ax:.42, ay:.06, cote:"g", ty:.06, val:`${sgn(D.T.k.baisse_risque, 0)} %`, lab:"risque de décès à âge égal, 2004-2025", col:C.accent},
        {ax:.3, ay:.48, cote:"g", ty:.40, val:`+${nf(A.hiver, 1)} %`, lab:"pic d'hiver, au-dessus de la moyenne", col:C.hiver},
        {ax:.7, ay:.62, cote:"d", ty:.30, val:`× ${nf(A.amp, 2)}`, lab:"écart entre le mois le plus chargé et le plus calme", col:C.accent},
        {ax:.52, ay:.8, cote:"d", ty:.66, val:`−${nf(A.ete, 1)} %`, lab:"creux de fin d'été, sous la moyenne", col:C.chaleur}]},
-    {nom:"Les chocs", media:img, ecg:ecg && {lab:`Décès par semaine, ${+fin - 2}-${fin}`, val:nf(M.total / M.jours, 0) + " / jour", ys:ecg},
+    {nom:"Les chocs", media:img, ecg:ecg && {lab:`Décès par semaine, ${debE} → ${finE}`, val:nf(M.total / M.jours, 0) + " / jour", ys:ecg},
      tags:[{ax:.42, ay:.06, cote:"g", ty:.06, val:nf(B.n), lab:`chocs de mortalité détectés depuis ${M.debut.slice(0, 4)}`, col:C.accent},
        {ax:.3, ay:.48, cote:"g", ty:.40, val:`${nf(B.part_hiver, 0)} %`, lab:"de l'excès vient des épidémies d'hiver", col:C.hiver},
        {ax:.7, ay:.62, cote:"d", ty:.30, val:h ? nf(h.exces) : "—", lab:h ? `décès en excès :<i> ${oaLib(h.lab)}</i>` : "Donnée indisponible", col:C.chaleur},
