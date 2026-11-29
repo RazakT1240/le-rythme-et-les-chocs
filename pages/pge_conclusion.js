@@ -21,7 +21,7 @@ RENDER.conclusion = () => {
     "Les effets du Plan canicule sont observationnels : d'autres changements coïncident avec 2004.", "Les décès départementaux sont comptés au lieu de décès, et non de domicile.",
     "La dépense de santé est nationale et annuelle : le lien avec la mortalité est établi par les écarts à la tendance, pas par un modèle causal.",
     "Prolongements : causes médicales de décès (CépiDc), mortalité par catégorie sociale, projections climatiques des vagues de chaleur."])}</div>
-  <div class="card rv mt"><h3>Équipe et reproductibilité</h3><p class="s" style="margin:4px 0 0">ACTUAVIZ DRS : Serges, Deselie, Razak, Nils. Tous les chiffres sont recalculés par <code>recuperer_donnees.py</code> (collecte), <code>analyse.py</code> (modèles) et <code>build.py</code> (ce fichier HTML autonome). Données au ${fmtD(M.fin)}.</p></div>`);
+  <div class="card rv mt"><h3>Équipe et reproductibilité</h3><p class="s" style="margin:4px 0 0">${MARQUE.nom} : Serges, Deselie, Razak, Nils. Tous les chiffres sont recalculés par <code>recuperer_donnees.py</code> (collecte), <code>analyse.py</code> (modèles) et <code>build.py</code> (ce fichier HTML autonome). Données au ${fmtD(M.fin)}.</p></div>`);
   $("#pdf2").onclick = () => dl("rapport"); if ($("#pdf4")) $("#pdf4").onclick = () => dl("note");
 };
 

@@ -96,4 +96,25 @@ body.has-full{overflow:hidden}
 select{max-width:100%}
 @media (max-width:820px){.card table.t{display:block;overflow-x:auto;max-width:100%}.card table.t a{word-break:break-all}}
 @media (max-width:620px){html body .kp:has(.kflip){grid-template-columns:1fr!important}}
+/* --- apparition plus lente, en cascade (demande du 29/11) --------------- */
+html body .rv{transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)!important;transform:translateY(14px)}
+html body .page.shown .rv{transition-delay:var(--d,0ms)!important}
+@media (prefers-reduced-motion:reduce){html body .rv{transition:none!important;transform:none!important}}
+/* --- identité Systole ---------------------------------------------------- */
+.mark i svg.logo{width:22px;height:22px;display:block}
+.mark i{display:grid!important;place-items:center}
+.grp .grp-l{display:inline-grid;vertical-align:-6px;margin-right:8px}.grp .grp-l svg{width:30px;height:30px}
+.grp b{font-weight:600;letter-spacing:.02em}.grp small{font-size:12px;font-weight:400;opacity:.7;margin-left:6px;font-family:var(--sans)}
+/* --- logos Institut des actuaires et UBO / EURIA ------------------------- */
+.logos{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.logos .lg-i img{height:34px;width:auto;display:block}
+.logos .lg-u{display:flex;align-items:center;gap:10px;color:#1d1f23}
+.logos .lg-u svg{height:30px;width:auto;display:block}
+.logos .lg-u em{font-style:normal;font-weight:700;font-size:15px;color:#7d2fa0;line-height:1.05;letter-spacing:.02em}
+.logos .lg-u em small{display:block;font-weight:500;font-size:10.5px;letter-spacing:0;color:#7d2fa0}
+.logos.couv{display:inline-flex;background:rgba(255,255,255,.94);border-radius:12px;padding:10px 18px;margin:0 auto 22px}
+.logos.petit{background:#fff;border-radius:10px;padding:6px 12px;gap:12px}.logos.petit .lg-i img{height:24px}.logos.petit .lg-u svg{height:22px}.logos.petit .lg-u em{font-size:12px}.logos.petit .lg-u em small{display:none}
+.logos.carte{margin-top:10px}
+#splash.cv .cv-logos{display:flex;justify-content:center}
+@media (max-width:820px){.logos.petit{display:none}.logos.couv{padding:8px 12px;gap:12px}.logos.couv .lg-i img{height:26px}.logos.couv .lg-u svg{height:22px}}
 /* === COMPOSANTS : fin === */

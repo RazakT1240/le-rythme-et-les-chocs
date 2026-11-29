@@ -22,7 +22,7 @@ python src/analyse.py                # build/data.json (tous les chiffres)
 python scripts/recuperer_photos.py   # assets/photos (une fois)
 python scripts/unslop_patch.py       # assets/css/unslop.css
 python scripts/marque_patch.py       # assets/css/marque.css
-python src/build.py                  # dist/ACTUAVIZ_DRS_le_pouls_de_la_France.html
+python src/build.py                  # dist/Systole_le_pouls_de_la_France.html
 python -m pytest -q                  # garde-fous (section 5)
 ```
 Python : `C:/Users/user/anaconda3/python.exe`, avec `PYTHONUTF8=1`. Aperçu : config `livrable` de `..\.claude\launch.json`.

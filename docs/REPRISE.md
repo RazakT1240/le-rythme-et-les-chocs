@@ -21,7 +21,7 @@ python scripts/preparer_donnees.py   # data/entree : nos décès et température
 python src/analyse.py                # build/data.json (15 axes, dont T = tendance)
 python scripts/unslop_patch.py       # assets/css/unslop.css (idempotent)
 python scripts/marque_patch.py       # assets/css/marque.css : menu et en-têtes bordeaux plein (idempotent)
-python src/build.py                  # dist/ACTUAVIZ_DRS_le_pouls_de_la_France.html
+python src/build.py                  # dist/Systole_le_pouls_de_la_France.html
 ```
 Aperçu : le navigateur intégré refuse `file://` ; config `livrable` dans `..\.claude\launch.json` (serveur sur `dist/`, port 8765).
 Python : `C:/Users/user/anaconda3/python.exe` avec `PYTHONUTF8=1`.

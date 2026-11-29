@@ -29,6 +29,7 @@ RENDER.intro = () => {
   ${Object.keys(PHOTOS).length ? `<div class="card rv mt"><h3>Crédits photographiques</h3><p class="s">Photos libres de Wikimedia Commons, recadrées ; une par partie du récit.</p>
     <table class="t"><thead><tr><th>Illustre</th><th>Photo</th><th>Auteur</th><th>Licence</th></tr></thead><tbody>${Object.values(PHOTOS).map(p =>
       `<tr><td>${p.sujet}</td><td><a href="${p.source}" target="_blank" rel="noopener">${p.titre}</a></td><td>${p.auteur}</td><td>${p.url_licence ? `<a href="${p.url_licence}" target="_blank" rel="noopener">${p.licence}</a>` : p.licence}</td></tr>`).join("")}</tbody></table></div>` : ""}
+  <div class="card rv mt lg-card"><h3>Le cadre</h3><p class="s">Challenge Data Visualisation en Actuariat 2026, organisé par l'Institut des actuaires ; équipe ${MARQUE.nom}, étudiants de l'EURIA (Université de Bretagne Occidentale).</p>${bandeauLogos("carte")}</div>
   <div class="card rv mt"><h3>Sources de données</h3><p class="s">Toutes publiques et non propriétaires. Statut de la collecte au moment de la construction du tableau de bord.</p>
     <table class="t"><thead><tr><th>Statut</th><th>Donnée</th><th>Producteur et fichier</th><th>Axes</th></tr></thead><tbody>
     ${SRC.map(([k, a, b, c]) => `<tr><td><span class="st ${S[k] ? "ok" : "no"}">${S[k] ? "collectée" : "à collecter"}</span></td><td>${a}</td><td>${b}</td><td>${c}</td></tr>`).join("")}</tbody></table></div>`);

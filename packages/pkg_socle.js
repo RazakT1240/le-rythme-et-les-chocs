@@ -91,7 +91,7 @@ const AXDESC = {tendance:"Décès en hausse, risque individuel en baisse", risqu
   moisson:"Décès avancés ou années perdues ?", recurrence:"Les chocs arrivent-ils au hasard ?", ete:"La chaleur, risque montant", plan:"L'effet du Plan canicule 2004",
   territoires:"Qui et où : âge, revenus, climat", niveau:"Les plus modestes meurent-ils plus ?", catnat:"La même chaleur, côté non-vie", solva:"Choc CAT, modèle collectif, ORSA", sante:"Dépense de santé et coût des chocs", route:"Le contrepoint estival"};
 
-$("#mk1").innerHTML = icon("pulse"); $("#mk2").innerHTML = icon("pulse");
+// logos : packages/pkg_identite.js
 $("#toggle").innerHTML = icon("menu");
 $("#go-home").innerHTML = icon("home") + "<span>Retour à l'accueil</span>";
 $("#pdf1").innerHTML = icon("dl") + "<span>Rapport complet (PDF)</span>";
@@ -125,7 +125,7 @@ const PHOTOS = /*__PHOTOS__*/{};
 const EQUIPE = /*__EQUIPE__*/[];
 const photoOf = id => PHOTOS[id];   // une photo par page (clé = identifiant de la page)
 const heroAttr = id => { const p = photoOf(id); return p ? ` style="--photo:url('${p.src}')"` : ""; };
-const DOCS = {rapport:["ACTUAVIZ_DRS_rapport_complet.pdf", "Rapport complet"], note:["ACTUAVIZ_DRS_note_de_synthese.pdf", "Note de synthèse"], guide:["ACTUAVIZ_DRS_guide_utilisation.pdf", "Guide d'utilisation"]};
+const DOCS = {rapport:["Systole_rapport_complet.pdf", "Rapport complet"], note:["Systole_note_de_synthese.pdf", "Note de synthèse"], guide:["ACTUAVIZ_DRS_guide_utilisation.pdf", "Guide d'utilisation"]};
 function dl(k){
   if (!PDFS[k]){ if (k === "rapport") return exportPDF(); alert("Document non intégré à cette version."); return; }
   const bin = atob(PDFS[k]), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
@@ -305,9 +305,9 @@ function plot(id, tr, lay, opt={}){
 function animatePage(id){
   (REG[id] || []).forEach((p, i) => setTimeout(() => {
     if (p.fade){ p.el.style.transition = "opacity .7s"; p.el.style.opacity = 1; try { appliquerPeriode(p.el); } catch(e) {} return; }
-    Plotly.animate(p.el, {data:p.tr, traces:p.tr.map((_, k) => k), layout:{}}, {transition:{duration:950, easing:"cubic-in-out"}, frame:{duration:950, redraw:false}})
+    Plotly.animate(p.el, {data:p.tr, traces:p.tr.map((_, k) => k), layout:{}}, {transition:{duration:1600, easing:"cubic-in-out"}, frame:{duration:1600, redraw:false}})
       .then(() => Plotly.react(p.el, p.tr, p.L, CFG)).then(() => { try { appliquerPeriode(p.el); } catch(e) {} });
-  }, 160 + i * 110));
+  }, 450 + i * 280));
   REG[id] = [];
   $$(".needle", P(id)).forEach(spin);
 }
@@ -381,7 +381,7 @@ function head(id, title, q){
   (n ? `<div class="pnote">${n[1].map(([a, b]) => `<div><b>${a}.</b> ${b}</div>`).join("")}</div>` : "");
 }
 const simpleHead = (id, title, q) => pband(id) + `<div class="hero"${heroAttr(id)}><div class="crumb"><b>${PG(id).t}</b></div><div class="ph"><div class="tt"><span class="hico">${icon(PG(id).ic)}</span><div><h2>${title}</h2><p class="q">${q}</p></div></div></div></div>`;
-function stagger(id){ $$(".rv", P(id)).forEach((e, i) => e.style.setProperty("--d", Math.min(i * 70, 700) + "ms")); }
+function stagger(id){ $$(".rv", P(id)).forEach((e, i) => e.style.setProperty("--d", Math.min(i * 140, 1600) + "ms")); }
 
 // ================================================================ NOTES EXPLICATIVES (à l'ouverture de chaque onglet)
 const NOTES = {

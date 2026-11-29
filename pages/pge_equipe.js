@@ -10,7 +10,7 @@ function membreCarte(m){
     ${sit}${m.linkedin ? `<a class="eq-li" href="${m.linkedin}" target="_blank" rel="noopener">LinkedIn</a>` : ""}</div>`;
 }
 RENDER.equipe = () => {
-  app("equipe", simpleHead("equipe", "L'équipe ACTUAVIZ DRS", "Quatre étudiants en actuariat, un tableau de bord : qui a fait quoi, et où nous trouver."));
+  app("equipe", simpleHead("equipe", "L'équipe " + MARQUE.nom, "Quatre étudiants en actuariat, un tableau de bord : qui a fait quoi, et où nous trouver."));
   const E = EQUIPE.length ? EQUIPE : ["Serges", "Deselie", "Razak", "Nils"].map(nom => ({nom}));
   app("equipe", `<div class="g g4 eq-grid">${E.map(membreCarte).join("")}</div>
     <div class="card rv mt"><h3>Le projet</h3><p class="s">Challenge Data Visualisation en Actuariat 2026, Institut des actuaires. Données publiques (Insee, Réseau Sentinelles, Copernicus, Eurostat, Géorisques, ONISR), code ouvert, tableau de bord autonome hors ligne.</p></div>`);

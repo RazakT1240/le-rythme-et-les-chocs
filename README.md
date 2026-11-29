@@ -16,7 +16,7 @@ python src/analyse.py                # calculs -> build/data.json
 python scripts/recuperer_photos.py   # photos libres (Wikimedia Commons) -> assets/photos (une fois)
 python scripts/unslop_patch.py       # assets/css/unslop.css
 python scripts/marque_patch.py       # assets/css/marque.css (bandeau bordeaux)
-python src/build.py                  # assemblage -> dist/ACTUAVIZ_DRS_le_pouls_de_la_France.html
+python src/build.py                  # assemblage -> dist/Systole_le_pouls_de_la_France.html
 ```
 
 ## Organisation du code

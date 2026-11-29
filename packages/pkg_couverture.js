@@ -2,7 +2,6 @@
 // Inspiration : la couverture de « The World of Peaches » (Gus Bavia, Power BI World Champion 2026) :
 // photo plein écran, titre révélé par un flou, puis le pouls réel de la France qui se trace et les chocs qui s'allument.
 function splashInit(){
-  $("#mk0").innerHTML = icon("pulse");
   const sp = $("#splash"), ph = PHOTOS.ouverture;
   if (ph){ sp.querySelector(".cv-photo").style.setProperty("--photo", `url('${ph.src}')`); $("#cv-credit").textContent = `Photo : ${ph.auteur}, ${ph.licence}`; }
 

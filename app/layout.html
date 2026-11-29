@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Le pouls de la France · ACTUAVIZ DRS</title>
+<title>Le pouls de la France · Systole</title>
 <style>
 /*__CSS__*/
 </style>
@@ -13,7 +13,7 @@
 <!-- ================= PAGE D'OUVERTURE ================= -->
 <section id="splash" class="cv">
   <div class="cv-photo"></div><div class="cv-grad"></div><div class="cv-vig"></div>
-  <div class="cv-top"><div class="mark"><i id="mk0"></i><span>ACTUAVIZ DRS</span></div><div class="themes" id="themes0"></div></div>
+  <div class="cv-top"><div class="mark"><i id="mk0"></i><span data-marque>Systole</span></div><div class="themes" id="themes0"></div></div>
   <div class="cv-credit" id="cv-credit"></div>
   <div class="cv-center">
     <div class="cv-tag cv-in" style="transition-delay:.3s">Institut des actuaires · Challenge Data Visualisation en Actuariat 2026</div>
@@ -21,21 +21,22 @@
     <p class="cv-sub cv-in" style="transition-delay:1.2s">58 ans de décès quotidiens lus par un assureur : ce qui revient chaque hiver, et ce qui coûte quand le rythme casse</p>
     <div class="cv-line cv-in" style="transition-delay:1.6s"></div>
     <div class="cv-meta cv-in" style="transition-delay:1.8s"><b>1968 → 2025</b> · France métropolitaine · Insee, Sentinelles, Copernicus, Eurostat</div>
+    <div class="cv-logos cv-in" style="transition-delay:2.6s" data-logos="couv"></div>
     <div class="cv-cta cv-in" style="transition-delay:2.2s"><button class="btn start" id="start">Entrer dans l'étude <svg class="ic" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z" fill="currentColor"/></svg></button>
       <button class="btn ghost" id="sp-guide"><svg class="ic" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Guide d'utilisation (PDF)</button></div>
   </div>
   <div class="cv-pulse"><svg id="cv-svg" viewBox="0 0 1000 100" preserveAspectRatio="none"></svg><div id="cv-mks"></div></div>
   <div class="cv-years" id="cv-years"></div>
   <div class="cv-stats"><div class="cv-row" id="sp-kpi"></div>
-    <div class="cv-team"><b>ACTUAVIZ DRS</b>Serges · Deselie · Razak · Nils</div></div>
+    <div class="cv-team"><b data-marque>Systole</b>Serges · Deselie · Razak · Nils</div></div>
 </section>
 
 <!-- ================= ACCUEIL ================= -->
 <section id="home">
   <canvas id="bg"></canvas>
   <div class="h-top">
-    <div class="mark"><i id="mk1"></i><span>ACTUAVIZ DRS</span></div>
-    <div style="display:flex;gap:22px;align-items:center"><div class="hch"><b>Challenge Data Visualisation en Actuariat 2026</b> · <span class="inst">Institut des Actuaires</span></div><div class="themes" id="themes2"></div></div>
+    <div class="mark"><i id="mk1"></i><span data-marque>Systole</span></div>
+    <div style="display:flex;gap:22px;align-items:center"><div class="hch"><b>Challenge Data Visualisation en Actuariat 2026</b></div><div data-logos="petit"></div><div class="themes" id="themes2"></div></div>
   </div>
   <div class="h-main">
     <div class="h-hero" id="h-hero">
@@ -44,7 +45,7 @@
       <h1>Le pouls<br>de la <em>France</em></h1>
       <p class="h-lede">Cinquante-huit ans de décès quotidiens lus comme un électrocardiogramme : un rythme saisonnier prévisible, brisé par des chocs.
         Pourquoi surviennent-ils, qui frappent-ils, et que coûtent-ils à la société, aux assureurs et au régulateur&nbsp;?</p>
-      <div class="team"><div class="lab">Équipe</div><div class="grp">ACTUAVIZ <span>DRS</span></div><div class="mem" id="members"></div></div>
+      <div class="team"><div class="lab">Équipe</div><div class="grp"><span class="grp-l" id="mk3"></span><b data-marque>Systole</b> <small data-marque-base>actuariat et données</small></div><div class="mem" id="members"></div></div>
       <div class="h-cta">
         <button class="btn pri" id="enter">Consulter l'étude <svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         <button class="btn sec" id="enter-m">Méthodologie et modèles</button>
@@ -63,7 +64,7 @@
 <!-- ================= APPLICATION ================= -->
 <div id="app" class="hidden">
   <aside class="sb">
-    <div class="sb-h"><div class="mark" id="brand"><i id="mk2"></i><span>ACTUAVIZ DRS</span></div>
+    <div class="sb-h"><div class="mark" id="brand"><i id="mk2"></i><span data-marque>Systole</span></div>
       <button class="tg" id="toggle" title="Réduire / déployer le menu"></button></div>
     <nav class="sn" id="nav"></nav>
     <div class="sb-f"><div class="themes" id="themes1"><span>Thème</span></div>

@@ -56,10 +56,10 @@ def carte(path, W=440):
 
 import sys
 src = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "build" / "data.json"
-out = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "dist" / "ACTUAVIZ_DRS_le_pouls_de_la_France.html"
+out = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "dist" / "Systole_le_pouls_de_la_France.html"
 # Organisation façon Crépin (IndabaX) : un gabarit, des feuilles de style, des modules communs, un fichier par page.
 CSS = ["style", "unslop", "marque", "couverture", "accueil", "composants"]                       # assets/css/*.css, dans cet ordre (les couches l'emportent)
-PACKAGES_DEBUT = ["pkg_socle", "pkg_graphiques", "pkg_couverture", "pkg_kpi_notes", "pkg_menu_graphiques", "pkg_navigation", "pkg_periode"]          # packages/ : outils communs (icônes, navigation, cartes, graphiques)
+PACKAGES_DEBUT = ["pkg_socle", "pkg_identite", "pkg_graphiques", "pkg_couverture", "pkg_kpi_notes", "pkg_menu_graphiques", "pkg_navigation", "pkg_periode"]          # packages/ : outils communs (icônes, navigation, cartes, graphiques)
 PAGES = ["intro", "synthese", "tendance", "rythme", "chocs", "signature", "moisson", "recurrence", "ete", "plan",
          "territoires", "solva", "niveau", "catnat", "risque", "sante", "route", "methodo", "conclusion", "equipe"]   # pages/pge_*.js
 PACKAGES_FIN = ["pkg_rapport_pdf", "pkg_demarrage"]       # export PDF, puis démarrage de l'application
@@ -137,6 +137,14 @@ if fe.exists():
             print(f"   photo introuvable pour {m.get('nom')} : {fp.name}")
         equipe.append(m)
 html = html.replace("/*__EQUIPE__*/[]", json.dumps(equipe, ensure_ascii=False))
+# logos de l'organisateur et de l'école (assets/logos, sources dans sources.json)
+logos = {}
+lg = ROOT / "assets" / "logos"
+if (lg / "institut_des_actuaires.png").exists():
+    logos["institut"] = "data:image/png;base64," + base64.b64encode((lg / "institut_des_actuaires.png").read_bytes()).decode()
+if (lg / "ubo.svg").exists():
+    logos["ubo"] = (lg / "ubo.svg").read_text(encoding="utf-8")
+html = html.replace("/*__LOGOS__*/{}", json.dumps(logos, ensure_ascii=False))
 manque = [m["nom"] for m in equipe if m.get("provisoire") or not (m.get("role") and m.get("formation") and m.get("statut"))]
 print(f"   équipe : {len(equipe)} fiches" + (f" (à compléter : {', '.join(manque)})" if manque else ""))
 print(f"   photos intégrées : {len(photos)} ({sum(len(p['src']) for p in photos.values()) * 3 / 4 / 1e6:.2f} Mo)")
