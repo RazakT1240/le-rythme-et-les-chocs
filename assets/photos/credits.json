@@ -244,12 +244,66 @@
  },
  "obj_voiture": {
   "fichier": "obj_voiture.jpg",
-  "titre": "Orange car and small airplane on white background (52136480965).jpg",
+  "titre": "Renault Clio V IMG 3694.jpg",
   "sujet": "Une voiture : le risque routier",
-  "auteur": "Jernej Furman from Slovenia",
+  "auteur": "Alexander Migl",
+  "licence": "CC BY-SA 4.0",
+  "url_licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Renault_Clio_V_IMG_3694.jpg"
+ },
+ "obj_balance": {
+  "fichier": "obj_balance.jpg",
+  "titre": "Balance scale IMGP9755.jpg",
+  "sujet": "Une balance : les inégalités",
+  "auteur": "Nikodem Nijaki",
+  "licence": "CC BY-SA 3.0",
+  "url_licence": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Balance_scale_IMGP9755.jpg"
+ },
+ "obj_marteau": {
+  "fichier": "obj_marteau.jpg",
+  "titre": "Legal Gavel (27571702173).jpg",
+  "sujet": "Le marteau du juge : la réglementation",
+  "auteur": "Blogtrepreneur",
   "licence": "CC BY 2.0",
   "url_licence": "https://creativecommons.org/licenses/by/2.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Orange_car_and_small_airplane_on_white_background_(52136480965).jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Legal_Gavel_(27571702173).jpg"
+ },
+ "saison_hiver": {
+  "fichier": "saison_hiver.jpg",
+  "titre": "Real snowflake - Flickr - Alexey Kljatov (6).jpg",
+  "sujet": "L'hiver : un flocon de neige",
+  "auteur": "Alexey Kljatov",
+  "licence": "CC BY 4.0",
+  "url_licence": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Real_snowflake_-_Flickr_-_Alexey_Kljatov_(6).jpg"
+ },
+ "saison_printemps": {
+  "fichier": "saison_printemps.jpg",
+  "titre": "Branch of a blossoming cherry (Prunus cerasus).jpg",
+  "sujet": "Le printemps : un cerisier en fleurs",
+  "auteur": "Ввласенко",
+  "licence": "CC BY-SA 3.0",
+  "url_licence": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Branch_of_a_blossoming_cherry_(Prunus_cerasus).jpg"
+ },
+ "saison_ete": {
+  "fichier": "saison_ete.jpg",
+  "titre": "February 16, 2024 X2 5 Solar Flare (SVS14531 - SDO 304 02162024 065541).png",
+  "sujet": "L'été : le Soleil (NASA, SDO)",
+  "auteur": "NASA's Scientific Visualization Studio - A. J. Christensen, Scott Wiessinger",
+  "licence": "Public domain",
+  "url_licence": "",
+  "source": "https://commons.wikimedia.org/wiki/File:February_16,_2024_X2_5_Solar_Flare_(SVS14531_-_SDO_304_02162024_065541).png"
+ },
+ "saison_automne": {
+  "fichier": "saison_automne.jpg",
+  "titre": "Red maple leaf on paper birch.jpg",
+  "sujet": "L'automne : une feuille d'érable",
+  "auteur": "The Cosmonaut",
+  "licence": "CC BY-SA 2.5 ca",
+  "url_licence": "https://creativecommons.org/licenses/by-sa/2.5/ca/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Red_maple_leaf_on_paper_birch.jpg"
  },
  "obj_stetho": {
   "fichier": "obj_stetho.jpg",

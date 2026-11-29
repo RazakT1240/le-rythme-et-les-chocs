@@ -13,7 +13,7 @@ RENDER.territoires = () => {
   const cor = G.cor || {};
   app("territoires", kpis([[G.smr ? nf(G.k.smr_max, 0) : "–", "SMR le plus élevé : " + G.k.dep_max, 1], [G.smr ? nf(G.k.smr_min, 0) : "–", "SMR le plus bas : " + G.k.dep_min],
     [nf(G.moran.I, 2), `I de Moran (p = ${nf(G.moran.p, 3)})`], [cor.pauv ? "ρ = " + nf(cor.pauv.rho, 2) : "–", "corrélation SMR - taux de pauvreté"]], KN.territoires) +
-    `<div class="card rv"><h3>Carte interactive des départements</h3><p class="s">Choisissez un thème puis un indicateur ; survolez un département pour le détail</p><div id="g-map"></div></div>
+    balanceAnnote() + `<div class="card rv"><h3>Carte interactive des départements</h3><p class="s">Choisissez un thème puis un indicateur ; survolez un département pour le détail</p><div id="g-map"></div></div>
     <div class="g g3 mt">${card("g-cor", "Qu'est-ce qui accompagne la surmortalité ?", "Corrélations de rang (Spearman) avec le SMR, 96 départements", "ch")}
     ${card("g-sc", "Pauvreté et surmortalité", "Chaque point est un département ; couleur : température estivale", "ch")}
     ${card("g-reg", "Régression multiple", "Coefficients standardisés (points de SMR pour +1 écart-type, IC à 95 %)", "ch")}</div>
@@ -23,11 +23,12 @@ RENDER.territoires = () => {
   mapWidget($("#g-map"), G.smr ? "smr" : "p75");
   const lab = {niv:"Niveau de vie médian", pauv:"Taux de pauvreté", dens:"Densité (log)", p75:"Part des 75 ans et plus", tete:"Température estivale", route:"Mortalité routière"};
   const ck = Object.keys(cor).sort((a, b) => cor[a].rho - cor[b].rho);
+  oaActiver("oa-balance");
   if (ck.length) plot("g-cor", [{y:ck.map(k => lab[k]), x:ck.map(k => cor[k].rho), type:"bar", orientation:"h", marker:{color:ck.map(k => cor[k].p < .05 ? (cor[k].rho > 0 ? C.accent : C.hiver) : "#d9d5ce")},
     customdata:ck.map(k => cor[k].p), hovertemplate:"%{y} : ρ = %{x:.2f} (p = %{customdata:.3f})<extra></extra>"}], {xaxis:{range:[-.5, .5], zeroline:true, zerolinecolor:"#9aa3ae"}, margin:{l:10,r:12,t:6,b:30}});
   else miss("g-cor");
   if (G.ind.pauv && G.ind.smr){ const ks = Object.keys(G.ind.smr).filter(k => G.ind.pauv[k] != null);
-    plot("g-sc", [{x:ks.map(k => G.ind.pauv[k]), y:ks.map(k => G.ind.smr[k]), text:ks.map(k => G.noms[k]), type:"scatter", mode:"markers",
+  plot("g-sc", [{x:ks.map(k => G.ind.pauv[k]), y:ks.map(k => G.ind.smr[k]), text:ks.map(k => G.noms[k]), type:"scatter", mode:"markers",
       marker:{color:ks.map(k => G.ind.tete ? G.ind.tete[k] : 0), colorscale:[[0,"#2a78d6"],[.5,"#ebe8e3"],[1,"#b42318"]], size:9, line:{color:"#fff", width:1}, colorbar:{thickness:8, title:{text:"°C", font:{size:10}}}},
       hovertemplate:"%{text}<br>pauvreté %{x:.1f} %<br>SMR %{y:.0f}<extra></extra>"}], {xaxis:{title:T_("taux de pauvreté (%)")}, yaxis:{title:T_("SMR")}});
   } else miss("g-sc", "Nécessite le SMR et la pauvreté.");

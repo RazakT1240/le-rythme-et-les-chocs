@@ -19,7 +19,7 @@ function oaTrace(ys, w, h){
 }
 function oaJeu(sc, o, i){
   const j = o.jeux[i];
-  $(".oa-m", sc).innerHTML = j.media; $(".oa-m", sc).classList.toggle("vec", /^\s*<svg/.test(j.media));
+  $(".oa-m", sc).innerHTML = j.media; $(".oa-m", sc).classList.toggle("vec", /^\s*<svg/.test(j.media)); $(".oa-m", sc).classList.toggle("vign", /class="obj cadre"/.test(j.media));
   $(".oa-tags", sc).innerHTML = j.tags.map(t => `<div class="oa-t ${t.cote === "d" ? "d" : "g"}" style="--c:${t.col || C.accent};--y:${t.ty}" data-ax="${t.ax}" data-ay="${t.ay}">
     <b>${t.val}</b><span>${t.lab}</span></div>`).join("");
   const e = j.ecg;
@@ -55,7 +55,7 @@ function oaActiver(id){
 }
 
 // photo d'un objet réel (fond blanc, fondue dans le panneau) ; h : hauteur en % de la scène
-const oaImg = (k, alt, h) => PHOTOS[k] ? `<img class="obj" src="${PHOTOS[k].src}" alt="${alt}" style="--h:${h || 100}">` : "";
+const oaImg = (k, alt, h, cadre) => PHOTOS[k] ? `<img class="obj${cadre ? " cadre" : ""}" src="${PHOTOS[k].src}" alt="${alt}" style="--h:${h || 100}">` : "";
 // ---------------------------------------------------------------- les objets
 // libellé d'épisode : traduit par la liste de mots en anglais (les noms d'épisodes viennent des données)
 const oaLib = l => LANGUE === "en" ? libelleEN(l) : l;
@@ -139,16 +139,16 @@ function voitureAnnote(){
   if (!ok("J")) return "";
   const J = D.J, col = C.accent, mr = oaMax(J.saison), mt = oaMax(J.saison_tot), jr = oaMax(J.dow), ag = J.age || {}, ka = Object.keys(ag), am = ka[oaMax(ka.map(k => ag[k]))];
   return objetAnnote({id:"oa-voiture", titre:"La route, l'autre risque de mortalité", sous:"Tués sur la route (BAAC, ONISR) : tendance, saison et profil",
-    jeux:[{nom:"Tendance", media:oaImg("obj_voiture", "Une voiture", 80) || voiture3d(col), ecg:{lab:`Tués par an, ${J.an[0]}-${J.last}`, val:`${nf(J.n_last)} en ${J.last}`, ys:J.v, col},
-        tags:[oaT(.45, .3, "g", .06, nf(J.n_last), `tués sur la route en ${J.last}`, col),
-          oaT(.2, .6, "g", .36, `${sgn(J.baisse, 0)} %`, `depuis ${J.an[0]}`, C.ok),
-          oaT(.95, .68, "d", .08, `${sgn(J.tend, 1)} %`, "par an, tendance du modèle de Poisson", C.ink2),
-          oaT(.63, .85, "d", .5, `${sgn(J.conf, 0)} %`, "de tués pendant le premier confinement", C.covid)]},
-      {nom:"Saison", media:oaImg("obj_voiture", "Une voiture", 80) || voiture3d(col), ecg:{lab:"Indice mensuel des tués, janvier à décembre", val:`× ${nf(J.saison[mr], 2)} en ${MOIS_OA[mr]}`, ys:J.saison, col:C.chaleur},
-        tags:[oaT(.45, .3, "g", .06, `× ${nf(J.saison[mr], 2)}`, `pic de la route en ${MOIS_OA[mr]}`, C.chaleur),
-          oaT(.2, .6, "g", .36, `× ${nf(J.saison_tot[mt], 2)}`, `pic de la mortalité générale en ${MOIS_OA[mt]} : les deux risques se compensent`, C.hiver),
-          oaT(.95, .68, "d", .08, `× ${nf(J.dow[jr], 2)}`, `le ${JOURS_OA[jr]}, jour le plus meurtrier`, col),
-          oaT(.63, .85, "d", .5, am ? nf(ag[am]) : "—", am ? `tués de ${am} ans sur cinq ans, le groupe le plus touché` : "Donnée indisponible", C.ink2)]}]});
+    jeux:[{nom:"Tendance", media:oaImg("obj_voiture", "Une voiture", 56, true) || voiture3d(col), ecg:{lab:`Tués par an, ${J.an[0]}-${J.last}`, val:`${nf(J.n_last)} en ${J.last}`, ys:J.v, col},
+        tags:[oaT(.5, .2, "g", .06, nf(J.n_last), `tués sur la route en ${J.last}`, col),
+          oaT(.17, .74, "g", .36, `${sgn(J.baisse, 0)} %`, `depuis ${J.an[0]}`, C.ok),
+          oaT(.9, .52, "d", .08, `${sgn(J.tend, 1)} %`, "par an, tendance du modèle de Poisson", C.ink2),
+          oaT(.73, .8, "d", .5, `${sgn(J.conf, 0)} %`, "de tués pendant le premier confinement", C.covid)]},
+      {nom:"Saison", media:oaImg("obj_voiture", "Une voiture", 56, true) || voiture3d(col), ecg:{lab:"Indice mensuel des tués, janvier à décembre", val:`× ${nf(J.saison[mr], 2)} en ${MOIS_OA[mr]}`, ys:J.saison, col:C.chaleur},
+        tags:[oaT(.5, .2, "g", .06, `× ${nf(J.saison[mr], 2)}`, `pic de la route en ${MOIS_OA[mr]}`, C.chaleur),
+          oaT(.17, .74, "g", .36, `× ${nf(J.saison_tot[mt], 2)}`, `pic de la mortalité générale en ${MOIS_OA[mt]} : les deux risques se compensent`, C.hiver),
+          oaT(.9, .52, "d", .08, `× ${nf(J.dow[jr], 2)}`, `le ${JOURS_OA[jr]}, jour le plus meurtrier`, col),
+          oaT(.73, .8, "d", .5, am ? nf(ag[am]) : "—", am ? `tués de ${am} ans sur cinq ans, le groupe le plus touché` : "Donnée indisponible", C.ink2)]}]});
 }
 // tranche d'âge lue dans la clé des données (« 75-84 », « 85+ »)
 const trancheOA = k => /\+$/.test(k) ? `à ${k.slice(0, -1)} ans et plus` : `de ${k.split("-")[0]} à ${k.split("-")[1]} ans`;
@@ -181,4 +181,47 @@ function croixAnnote(){
           oaT(.12, .45, "g", .36, `${nf(k.ccov, 0)} Md€`, `Covid-19 en valeur statistique de la vie (${nf(k.pctcov, 0)} %)`, C.covid),
           oaT(.9, .5, "d", .08, `${nf(k.vvs / 1e6, 0)} M€`, "valeur statistique d'une vie (Quinet)", C.ink2),
           oaT(.83, .88, "d", .5, `${nf(k.prev19, 1)} → ${nf(k.prev21, 1)} Md€`, "dépense de prévention, 2019 → 2021", col)]}]});
+}
+
+// la balance : les inégalités (territoires et niveau de vie)
+function balanceAnnote(){
+  const G = D.G, R = D.R; if (!G || !G.ind || !G.ind.smr) return "";
+  const NS = G.nord_sud || {}, col = C.accent, img = oaImg("obj_balance", "Une balance à plateaux", 82);
+  if (!img) return "";
+  const jeux = [{nom:"Territoires", media:img, tags:[
+      oaT(.3, .16, "g", .06, nf(G.k.smr_max, 0), `SMR le plus élevé : ${G.k.dep_max} (100 = France)`, C.bad || col),
+      oaT(.72, .2, "d", .08, nf(G.k.smr_min, 0), `SMR le plus bas : ${G.k.dep_min}`, C.hiver),
+      NS.smr_nord != null ? oaT(.3, .62, "g", .4, `${nf(NS.smr_nord, 1)} / ${nf(NS.smr_sud, 1)}`, "SMR moyen de la moitié nord / de la moitié sud", col) : null,
+      oaT(.58, .74, "d", .5, nf(G.moran.I, 2), `I de Moran : ${G.moran.p < .05 ? "des grappes régionales" : "pas de grappe nette"}`, C.ink2)].filter(Boolean)}];
+  if (R && R.quint && R.quint.smr) jeux.push({nom:"Niveau de vie", media:img, tags:[
+      oaT(.3, .16, "g", .06, nf(R.quint.smr.m[0], 0), "SMR des départements les plus modestes", C.bad || col),
+      oaT(.72, .2, "d", .08, nf(R.quint.smr.m[4], 0), "SMR des départements les plus aisés", C.hiver),
+      oaT(.3, .62, "g", .4, `${sgn(R.ecart, 1)} pts`, "d'écart de mortalité à âge égal", col),
+      R.cor && R.cor.smr && R.cor.smr.pauv ? oaT(.58, .74, "d", .5, `ρ = ${nf(R.cor.smr.pauv.rho, 2)}`, "corrélation entre pauvreté et mortalité", C.ink2) : null].filter(Boolean)});
+  return objetAnnote({id:"oa-balance", titre:"La balance des territoires", sous:"Mortalité à âge et sexe égaux (SMR), du département le plus exposé au moins exposé", jeux});
+}
+// le marteau du juge : ce que les chiffres demandent au régulateur et à l'assureur
+function marteauAnnote(){
+  const I = D.I, A = D.A, H = D.H, V = D.V; if (!I || !I.dispo) return "";
+  const img = oaImg("obj_marteau", "Le marteau d'un juge", 80); if (!img) return "";
+  const E = V && V.ete, col = C.accent;
+  return objetAnnote({id:"oa-marteau", titre:"Ce que les chiffres demandent", sous:"Les faits sur lesquels reposent les recommandations",
+    jeux:[{nom:"Régulateur", media:img, tags:[
+        oaT(.62, .2, "g", .06, `${nf(I.seuil, 2)} pt`, "choc catastrophe annuel de la formule standard", C.ink2),
+        oaT(.25, .55, "g", .4, `${nf(I.cum.pt, 3)} pt`, `Covid-19 cumulé sur trois ans : ${I.cum.pt > I.seuil ? "au-dessus" : "en dessous"} du choc annuel`, C.covid),
+        oaT(.62, .42, "d", .08, `ρ = ${nf(I.catnat ? I.catnat.rho_mort ?? I.catnat.rho ?? 0 : 0, 2)}`, "sécheresse et surmortalité d'été, année par année", C.hiver),
+        E ? oaT(.62, .78, "d", .5, nf(E.exces), `décès en excès : ${E.lab} (provisoire)`, C.chaleur) : null].filter(Boolean)},
+      {nom:"Assureurs", media:img, tags:[
+        oaT(.62, .2, "g", .06, `× ${nf(A.k.amp, 2)}`, "écart entre le mois le plus chargé et le plus calme : saisonnaliser", col),
+        H && H.temp ? oaT(.25, .55, "g", .4, `−${nf(H.temp.reduc, 0)} %`, "effet d'un degré de chaleur depuis le Plan canicule : la prévention paie", C.ok) : null,
+        oaT(.62, .42, "d", .08, `${nf(I.gpd.var995, 0)}`, "décès pour 100 000 : VaR 99,5 % des chocs", C.ink2),
+        E ? oaT(.62, .78, "d", .5, `+${nf(E.pic, 0)} %`, `pic de décès de l'été ${E.ete.an} : la chaleur dans les scénarios`, C.chaleur) : null].filter(Boolean)}]});
+}
+// les quatre saisons : médaillons et part des décès de l'année
+function saisonsCarte(sp, sn){
+  const K = ["saison_hiver", "saison_printemps", "saison_ete", "saison_automne"]; if (!K.every(k => PHOTOS[k])) return "";
+  const mx = sp.indexOf(Math.max(...sp));
+  return `<div class="card rv mt saisons"><h3>Quatre saisons, quatre poids</h3><p class="s">Part des décès de l'année par saison, 2015-2025 (25 % = part égale)</p>
+    <div class="sz-row">${K.map((k, i) => `<figure class="sz${i === mx ? " fort" : ""}"><img src="${PHOTOS[k].src}" alt="${PHOTOS[k].sujet}"><figcaption><b>${nf(sp[i], 1)} %</b><span>${sn[i]}</span>
+      <em>${sgn(sp[i] - 25, 1)} pt</em></figcaption></figure>`).join("")}</div></div>`;
 }

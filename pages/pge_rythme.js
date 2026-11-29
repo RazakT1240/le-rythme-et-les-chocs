@@ -17,7 +17,7 @@ RENDER.rythme = () => {
   })();
   app("rythme", kpis([["+" + nf(A.k.hiver, 0) + " %", "mortalité attendue en plein hiver (2025)", 1], ["−" + nf(A.k.ete, 0) + " %", "en fin d'été"],
     ["×" + nf(A.k.amp, 2), `amplitude hiver/été en 2025 (×${nf(A.k.ampmin, 2)} au plus bas)`], [nf(A.hiver_part, 0) + " %", "des décès en décembre-février (2015-2025)"]], KN.rythme) +
-    `<div class="g g21">${card("a-prof", "Profil saisonnier de la mortalité attendue", "Facteur multiplicatif par jour de l'année (1 = moyenne annuelle)", "ch", legend([["#c9c4bc","1970"],["#7d828b","1995"],[C.accent,"2025"]]))}
+    saisonsCarte(RONDS.sp, RONDS.sn) + `<div class="g g21 mt">${card("a-prof", "Profil saisonnier de la mortalité attendue", "Facteur multiplicatif par jour de l'année (1 = moyenne annuelle)", "ch", legend([["#c9c4bc","1970"],["#7d828b","1995"],[C.accent,"2025"]]))}
     ${card("a-amp", "Amplitude hiver / été par décennie", "Mois le plus meurtrier ÷ mois le plus calme (T80DEC)")}</div>
     <div class="g g3 mt">${card("a-mois", RONDS.mois.titre, "Décès moyens par jour selon le mois, 2015-2025 ; pointillé = moyenne de l'année", "gx-box")}
     ${card("a-sais", RONDS.sais.titre, "Part des décès de l'année par saison, 2015-2025 ; pointillé = part égale (25 %)", "gx-box")}

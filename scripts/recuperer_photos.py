@@ -60,9 +60,17 @@ OBJETS = {
     "obj_thermo": ("Clinical thermometer 38.7.JPG", "Un thermomètre médical", None, 119, 190, (.16, 0, .64, 1)),   # redressé (réservoir en bas), papier effacé
     "obj_sablier": ("Wooden hourglass 3.jpg", "Un sablier : le temps rendu ou perdu", None),
     "obj_coffre": ("Coffre-fort avec Serrure Electronique.jpg", "Un coffre-fort : le capital de solvabilité", None),
-    "obj_voiture": ("Orange car and small airplane on white background (52136480965).jpg", "Une voiture : le risque routier", (.55, .3, .88, .82)),
+    "obj_voiture": ("Renault Clio V IMG 3694.jpg", "Une voiture : le risque routier", (0, .1, 1, .86)),
+    "obj_balance": ("Balance scale IMGP9755.jpg", "Une balance : les inégalités", None, 0, 218),   # fond dégradé effacé
+    "obj_marteau": ("Legal Gavel (27571702173).jpg", "Le marteau du juge : la réglementation", (.05, .1, .98, .95), 0, 205),
+    # médaillons des saisons (photo ronde, fond d'origine conservé)
+    "saison_hiver": ("Real snowflake - Flickr - Alexey Kljatov (6).jpg", "L'hiver : un flocon de neige", (.125, 0, .875, 1)),
+    "saison_printemps": ("Branch of a blossoming cherry (Prunus cerasus).jpg", "Le printemps : un cerisier en fleurs", (.03, 0, .835, 1)),
+    "saison_ete": ("February 16, 2024 X2 5 Solar Flare (SVS14531 - SDO 304 02162024 065541).png", "L'été : le Soleil (NASA, SDO)", None),
+    "saison_automne": ("Red maple leaf on paper birch.jpg", "L'automne : une feuille d'érable", (.17, 0, .83, 1)),
     "obj_stetho": ("Stethoscope.png", "Un stéthoscope : la dépense de santé", None),
 }
+SANS_BLANC = {"obj_voiture"}
 LIBRES = re.compile(r"^(public domain|cc0|cc by(-sa)? [0-9.]+( [a-z]+)?|cc-by(-sa)?-[0-9.]+)$", re.I)
 
 
@@ -139,11 +147,12 @@ def main() -> int:
         if box:
             w, h = im.size; im = im.crop((round(box[0] * w), round(box[1] * h), round(box[2] * w), round(box[3] * h)))
         # fond ramené au blanc : gain par canal tiré des coins (l'image se fond ensuite dans le panneau)
-        # fond ramené au blanc : gain par canal tiré des coins (l'objet se fond ensuite dans le panneau)
+        # fond ramené au blanc : gain par canal tiré des coins (l'objet se fond ensuite dans le panneau) ;
+        # sauf pour les photos présentées en vignette ou en médaillon, qui gardent leur fond
         w, h = im.size; k = max(4, min(w, h) // 25)
         coins = [im.crop(b).resize((1, 1), Image.BOX).getpixel((0, 0)) for b in ((0, 0, k, k), (w - k, 0, w, k), (0, h - k, k, h), (w - k, h - k, w, h))]
         ref = [sorted(c[i] for c in coins)[2] for i in range(3)]
-        if 120 < min(ref) < 252:
+        if 120 < min(ref) < 252 and cle not in SANS_BLANC and not cle.startswith("saison_"):
             im = Image.merge("RGB", [b.point(lambda v, g=255 / max(1, r): min(255, round(v * g))) for b, r in zip(im.split(), ref)])
         if len(opt) > 1:   # papier ou fond dégradé : tout ce qui est plus clair que le seuil devient blanc
             clair = im.convert("L").point(lambda v, t=opt[1]: 255 if v > t else 0)

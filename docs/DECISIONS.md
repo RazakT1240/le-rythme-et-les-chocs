@@ -62,3 +62,22 @@ les phrases des tuiles de la Synthèse sont coupées à deux lignes (entières a
 donc la traduction et les tests de titres ne bougent pas ; l'impression montre tout. Mots visibles mesurés :
 Territoires ~1 260 → ~580, Chocs ~1 065 → ~580, Solvabilité ~914 → ~530 (lignes coupées comptées entières).
 La note explicative de chaque page ne s'ouvre plus d'elle-même à la première visite : bouton « Note explicative » du bandeau.
+
+## 2026 dans tout le tableau de bord : approche « surveillance » (29/11/2026, nuit)
+Choix validé par l'utilisateur. La référence (modèle de mortalité attendue) et tous les modèles calibrés (attribution
+chaleur/froid/grippe, Plan canicule, effet par degré, modèle collectif des chocs) restent ajustés sur les données
+officielles complètes 1968-2025 : les chiffres validés ne bougent pas. L'année en cours vient du fichier des personnes
+décédées (il colle à T79JDEC à 0,02 % près en 2024-2025), jusqu'à la dernière date publiée moins 21 jours
+(`DELAI_CONSOLIDATION`) ; elle est comparée à la référence prolongée (même jour de la semaine un an plus tôt × croissance
+de la tendance). 2026 apparaît partout comme provisoire : courbes, chocs (dont la « Canicule de juin 2026 », entrée
+connue d'après Santé publique France, bulletin du 22/07/2026), étés, départements, âges, barre annuelle avec le reste de
+l'année estimé (hachuré). Ce qui n'existe pas encore pour 2026 : route (BAAC), dépenses de santé (Eurostat). Les
+températures 2026 sont téléchargées par `scripts/temperatures_recentes.py` (quota Open-Meteo) et ne servent qu'à décrire.
+
+## Retouches de la soirée
+Auteurs dans l'ordre de l'acronyme DRSN (Deselie, Razak, Serges, Nils) ; grippe 2016-17 et canicule 2026 toujours
+annotées sur la couverture ; aiguilles de compteur sur les jauges ; balance (Inégalités), marteau du juge
+(Recommandations), vraie voiture en vignette (pas de voiture moderne détourée sous licence libre ; le détourage Canva est
+payant et OpenCV n'est pas installé), quatre saisons en médaillons ; anneau de progression dans les KPI en
+pourcentage ; Synthèse : Tendance et Rythme sur une rangée reliée par le pouls ; couverture en clair-obscur gris ;
+plus de choix de couleur sur les deux pages d'accueil (il reste dans le menu).

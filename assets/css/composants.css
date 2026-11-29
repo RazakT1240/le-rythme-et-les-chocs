@@ -256,3 +256,37 @@ body.printing .ins.replie li.plus{display:grid}body.printing .ins.replie li > di
 .e26-r{display:grid;grid-template-columns:150px 1fr 56px;gap:10px;align-items:center;font-size:12.5px;margin:4px 0}
 .e26-r i{display:block;height:10px;border-radius:5px;width:var(--w);background:var(--chaleur)}
 .e26-r b{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+
+/* ---------- vignette photo (objet qui garde son fond) */
+.oa-m.vign{mix-blend-mode:normal}
+.oa-m img.obj.cadre{mix-blend-mode:normal;border-radius:14px;box-shadow:0 14px 30px rgba(0,0,0,.18);animation:none;outline:4px solid var(--surface)}
+/* ---------- quatre saisons en médaillons */
+.sz-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:12px}
+.sz{margin:0;text-align:center}
+.sz img{width:min(150px,100%);aspect-ratio:1;object-fit:cover;border-radius:50%;box-shadow:0 10px 24px rgba(0,0,0,.18);border:4px solid var(--surface);transition:transform .4s}
+.sz:hover img{transform:scale(1.05) rotate(-3deg)}
+.sz.fort img{border-color:var(--hiver)}
+.sz figcaption{margin-top:8px}.sz b{display:block;font-size:22px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.sz span{display:block;font-size:13px;color:var(--ink2)}.sz em{font-style:normal;font-size:11.5px;color:var(--muted)}
+@media (max-width:700px){.sz-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* ---------- pages d'accueil : pas de choix de couleur (il reste dans le menu latéral) */
+.cv-top .themes,.h-top .themes{display:none!important}
+
+/* ---------- anneau des KPI en pourcentage */
+.kring{position:absolute;right:14px;bottom:12px;width:48px;height:48px}
+.kring circle:last-child{animation:kring 1.4s ease-out both}
+@keyframes kring{from{stroke-dasharray:0 200}}
+@media (prefers-reduced-motion:reduce){.kring circle:last-child{animation:none}}
+.kpi:has(.kring) .kpic{display:none}
+/* ---------- synthèse : tendance et rythme sur une rangée, reliés par le pouls */
+.tparts>.tpair{grid-column:1/-1}
+.tpair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr) minmax(0,1fr);gap:16px;align-items:stretch;margin-bottom:18px}
+.tpair .tpart{margin:0}.tpair .tgrid{grid-template-columns:1fr!important}
+.tlien{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:16px;border:1px dashed var(--line);border-radius:14px;background:color-mix(in srgb,var(--accent) 4%,var(--surface))}
+.tlien svg{width:100%;height:64px}
+.tlien path{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linejoin:round;stroke-dasharray:600;stroke-dashoffset:600;animation:tlien 3.2s ease-in-out infinite}
+@keyframes tlien{0%{stroke-dashoffset:600}55%{stroke-dashoffset:0}100%{stroke-dashoffset:-600}}
+.tlien p{margin:8px 0 0;font-size:13px;color:var(--ink2);max-width:28ch}
+.tlien .fl{font-size:22px;color:var(--accent);margin-top:4px}
+@media (prefers-reduced-motion:reduce){.tlien path{animation:none;stroke-dashoffset:0}}
+@media (max-width:900px){.tpair{grid-template-columns:1fr}.tlien svg{height:44px}}

@@ -17,15 +17,18 @@ function splashInit(){
     const t0 = new Date(W.t[0]).getTime(), t1 = new Date(W.t[n - 1]).getTime(), tr = 6000, delay = 1600;
     // les plus gros chocs, assez espacés pour que leurs étiquettes se lisent ; deux voisins proches (les vagues de Covid) s'empilent
     // la plus forte grippe du XXIe siècle est toujours montrée (repère récent pour le lecteur), quitte à empiler son étiquette
+    // et le plus gros choc de l'année en cours (provisoire), pour montrer l'actualité
     const big = [], fl = EPS.filter(e => e.typ === "hiver" && e.picd >= "2000").sort((a, b) => b.exces - a.exces)[0];
-    const cand = [...EPS].sort((a, b) => b.exces - a.exces).slice(0, 10);
-    (fl ? [fl, ...cand.filter(e => e !== fl)] : cand).forEach(e => {
+    const cur = AN_FIN > AN_OFF ? EPS.filter(e => +e.picd.slice(0, 4) === AN_FIN).sort((a, b) => b.exces - a.exces)[0] : null;
+    const cand = [...EPS].sort((a, b) => b.exces - a.exces).slice(0, 10), prio = [cur, fl].filter(Boolean);
+    [...prio, ...cand.filter(e => !prio.includes(e))].forEach(e => {
       e._f = (new Date(e.picd).getTime() - t0) / (t1 - t0); e._dy = 0;
       const v = big.filter(b => Math.abs(b._f - e._f) < .07);
       if (!v.length) big.push(e);
-      else if (v.length === 1 && !v[0]._dy && (e.typ === v[0].typ || v[0] === fl)) { e._dy = 56; big.push(e); }
+      else if (v.length === 1 && !v[0]._dy && (e.typ === v[0].typ || prio.includes(v[0]))) { e._dy = 56; big.push(e); }
     });
-    big.splice(7); big.sort((a, b) => a._f - b._f);
+    big.splice(8); big.sort((a, b) => a._f - b._f);
+    if ($("#cv-per")) $("#cv-per").textContent = `${M.debut.slice(0, 4)} → ${AN_FIN}${AN_FIN > AN_OFF ? " (provisoire)" : ""}`;
     $("#cv-mks").innerHTML = big.map(e => {
       const f = e._f, i = Math.round(f * (n - 1)), ax = f < .1 ? 12 : f > .9 ? 88 : 50;   // bords : l'étiquette s'ancre vers l'intérieur
       const yv = Math.max(lo, Math.min(hi, Math.max(...r.slice(Math.max(0, i - 3), i + 4))));

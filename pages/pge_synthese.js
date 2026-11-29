@@ -83,8 +83,10 @@ RENDER.synthese = () => {
     ["4. Qui, où, avec quoi", [["G","territoires","Territoires"],["F","ete","Déplacement vers l'été"],["H","plan","Plan canicule"],["R","niveau","Niveau de vie"],["J","route","Route"]]],
     ["5. Ce que ça coûte, et à qui", [["I","solva","Solvabilité II"],["I2","solva","Choc persistant"],["N","catnat","CatNat"],["S","sante","Santé"]]]];
   app("synthese", simpleHead("synthese", "Les chiffres clés, dans l'ordre du récit", "Un chiffre par axe, rangé dans les cinq parties de l'étude ; cliquez sur une tuile pour ouvrir l'analyse détaillée.") +
-    coeurAnnote() + `<div class="tparts mt">${PARTIES.map(([t, ks]) => { const n = Math.min(ks.length, 4);
-      return `<div class="tpart" style="--n:${n}"><h3>${t}</h3><div class="tgrid">${ks.map(([k, pid, nom]) => tile(k, pid, nom)).join("")}</div></div>`; }).join("")}</div>` + `
+    coeurAnnote() + `<div class="tparts mt">${(() => { const part = ([t, ks]) => `<div class="tpart" style="--n:${Math.min(ks.length, 4)}"><h3>${t}</h3><div class="tgrid">${ks.map(([k, pid, nom]) => tile(k, pid, nom)).join("")}</div></div>`;
+      const lien = `<div class="tlien rv" aria-hidden="false"><svg viewBox="0 0 300 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0,40 H70 L82,40 L92,14 L104,58 L116,6 L128,40 H180 L190,40 L198,24 L208,52 L216,40 H300"/></svg>
+        <p>${(typeof PONTS !== "undefined" && PONTS.tendance) || ""}</p><span class="fl" aria-hidden="true">→</span></div>`;
+      return `<div class="tpair">${part(PARTIES[0])}${lien}${part(PARTIES[1])}</div>` + PARTIES.slice(2).map(part).join(""); })()}</div>` + `
     <div class="card rv mt"><h3>Cinquante-huit ans de chocs, une seule carte</h3><p class="s">Chaque nom est un choc de mortalité depuis 1968 ; taille = décès en excès ; couleur = type (hiver, chaleur, Covid-19). Survolez un nom pour le détail</p>
       ${legend([[C.hiver,"Épidémie d'hiver"],[C.chaleur,"Chaleur"],[C.covid,"Covid-19"],[C.ink2,"Autre"]])}<div id="s-nuage" class="nf"></div></div>
     <div class="g g3 mt">${card("s-pie1", "D'où vient la surmortalité ?", "Décès attribuables par cause, 1985-2025", "ch sm")}

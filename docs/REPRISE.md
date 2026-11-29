@@ -60,6 +60,10 @@ Python : `C:/Users/user/anaconda3/python.exe` avec `PYTHONUTF8=1`.
    navigation par scènes, gradient nord-sud calculé (ρ = 0,30), bande d'objets 3D (page Chocs), **traduction FR/EN**
    (bouton dans le menu ; dictionnaire `assets/i18n/en_0*.json`, 1 474 textes).
 
+12. 2026 intégrée (approche surveillance, voir DECISIONS.md) : décès jusqu'à la date consolidée, canicule de juin 2026,
+   focus été 2026 (page Été), carte « 2026 à ce jour » (page Tendance). Tâche programmée de la nuit : températures
+   90-95 puis 2026 (`scripts/temperatures_recentes.py`), reconstruction et commit.
+
 ## En attente / à faire
 
 - G3 : gradient nord-sud désormais mesuré et testé ; Niveau de vie non monotone (titre conditionné, voir DECISIONS.md).

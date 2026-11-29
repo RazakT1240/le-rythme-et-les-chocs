@@ -9,6 +9,7 @@ RENDER.conclusion = () => {
     <div class="pill rv"><span class="pt">Les chocs</span><p>${nf(M.n_ep)} chocs en 58 ans, surtout hivernaux, aux signatures reconnaissables. Le Covid-19 a duré trois ans${ok("I") ? ` (${nf(I.cum.pt, 2)} pt cumulés)` : ""} et coûté ${ok("S") ? nf(S.k.exc_cov, 0) + " Md€ de soins en plus" : "cher"} : les chocs se <b>provisionnent</b> et se scénarisent.</p></div>
     <div class="pill rv"><span class="pt">La chaleur</span><p>Choc bref, violent, sans effet moisson. ${ok("H") && H.temp ? `Le Plan canicule a réduit l'effet d'un degré de ${nf(H.temp.reduc, 0)} %, ` : ""}mais les jours extrêmes se multiplient : elle doit <b>entrer dans nos modèles</b>.</p></div>
   </div>
+  ${marteauAnnote()}
   <h3 style="margin:26px 0 12px;font-family:var(--serif);font-weight:400;font-size:24px">Recommandations</h3>
   <div class="who">
     <div class="card rv"><h3>${icon("landmark")}Société et pouvoirs publics</h3>${li(["Cibler l'alerte canicule sur les plus de 85 ans et les départements modestes (Effet moisson, Territoires).", "Traiter l'hiver comme un risque majeur : vaccination, capacités hospitalières (Chocs et causes).", "Suivre la mortalité quotidienne en temps réel avec la référence proposée."])}</div>
@@ -23,5 +24,5 @@ RENDER.conclusion = () => {
     "Prolongements : causes médicales de décès (CépiDc), mortalité par catégorie sociale, projections climatiques des vagues de chaleur."])}</div>
   <div class="card rv mt"><h3>Équipe et reproductibilité</h3><p class="s" style="margin:4px 0 0">${MARQUE.nom} : Deselie, Razak, Serges, Nils. Tous les chiffres sont recalculés par <code>recuperer_donnees.py</code> (collecte), <code>analyse.py</code> (modèles) et <code>build.py</code> (ce fichier HTML autonome). Données au ${fmtD(M.fin)}.</p></div>`);
   $("#pdf2").onclick = () => dl("rapport"); if ($("#pdf4")) $("#pdf4").onclick = () => dl("note");
+  oaActiver("oa-marteau");
 };
-

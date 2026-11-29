@@ -352,11 +352,19 @@ const trend = v => { const t = String(v).trim(); return /^\+/.test(t) ? `<span c
 // Cartes KPI (inspiration « Risque routier ») : [valeur, libellé, vedette, options]
 // options : {lire, assur} -> carte retournable (verso « Comment le lire » / « Pour l'assureur ») ;
 //           sp : série pour la mini-courbe ; d : [texte, sens] variation (sens f = favorable, d = défavorable, n = neutre)
+// anneau d'une valeur en pourcentage (|v| ≤ 100) : la part se lit d'un coup d'œil
+function anneauKpi(v, a){
+  const m = String(v).replace(/\u2212/g, "-").match(/^\s*[+-]?\s*([\d\u00a0\u202f ]+(?:,\d+)?)\s*%\s*$/); if (!m) return "";
+  const x = Math.min(100, Math.abs(parseFloat(m[1].replace(/[\u00a0\u202f ]/g, "").replace(",", ".")))); if (!isFinite(x)) return "";
+  const R = 20, L = 2 * Math.PI * R, c = a ? "rgba(255,255,255,.95)" : C.accent, f = a ? "rgba(255,255,255,.25)" : C.line;
+  return `<svg class="kring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="${R}" fill="none" stroke="${f}" stroke-width="6"/>
+    <circle cx="26" cy="26" r="${R}" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(L * x / 100).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 26 26)"/></svg>`;
+}
 const kpis = (arr, notes) => { let N = []; try { N = notes ? notes() : []; } catch(e) {}
   return `<div class="kp">${arr.map(([v, l, a, o = {}], i) => { o = Object.assign({}, N[i] || {}, o);
   const flip = !!(o.lire || o.assur), na = v == null || v === "–";
   const recto = `<b>${na ? "—" : v}${na ? "" : trend(v)}</b><span>${na ? "Donnée indisponible" : l}</span>` +
-    (o.d && !na ? `<em class="kd ${o.d[1] || "n"}">${o.d[0]}</em>` : "") + (o.sp && !na ? spark(o.sp, a ? "#ffffff" : (C.accent)) : "") +
+    (o.d && !na ? `<em class="kd ${o.d[1] || "n"}">${o.d[0]}</em>` : "") + (o.sp && !na ? spark(o.sp, a ? "#ffffff" : (C.accent)) : (!na ? anneauKpi(v, a) : "")) +
     (flip ? `<i class="kt" aria-hidden="true">${icon("repeat")}</i>` : "");
   if (!flip) return `<div class="kpi rv ${a ? "ac" : ""}">${recto}</div>`;
   const verso = (o.lire ? `<h5>Comment le lire</h5><p>${o.lire}</p>` : "") + (o.assur ? `<h5>Pour l'assureur</h5><p>${o.assur}</p>` : "");
