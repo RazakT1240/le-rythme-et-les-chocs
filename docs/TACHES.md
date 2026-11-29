@@ -24,11 +24,11 @@ Références visuelles fournies : tableau de bord « Who Grows » de Gus Bavia (
 - [x] Accueil vivant (bulles, pouls, vignettes qui défilent).
 - [x] Graphiques trop étroits : grilles à 2 colonnes, colonne étroite élargie.
 
-## Lot 5 — Finitions — EN COURS
-- [ ] **Objets 3D** liés aux éléments du tableau de bord (pas forcément un cœur ; l'utilisateur préfère des représentations
-      plus parlantes) : bande « qui pèse dans les chocs » sur la page Chocs avec un objet 3D par cause (coronavirus CDC,
-      domaine public : `SARS-CoV-2 without background.png` ; grippe et chaleur à trouver) et la part calculée de chaque cause.
-      Le cœur 3D (Scientific Animations, CC BY-SA 4.0) est téléchargé dans `assets/photos/coeur3d.jpg` mais pas encore placé.
-- [ ] **Traduction FR/EN** de tout le travail : bouton FR/EN, passe de traduction des textes affichés (dictionnaire
-      `assets/i18n/en.json`), nombres au format anglais, textes des graphiques traduits au dessin.
-      1 700 textes distincts recensés (71 000 caractères).
+## Lot 5 — Finitions — FAIT
+- [x] **Objets 3D** liés aux éléments du tableau de bord : bande « qui pèse dans les chocs » sur la page Chocs
+      (virus, thermomètre, flocon dessinés en SVG avec relief, part de l'excès par cause calculée). Le cœur 3D
+      (`assets/photos/coeur3d.jpg`, crédité) reste disponible mais n'est pas placé : l'utilisateur préfère des objets parlants.
+- [x] **Traduction FR/EN** : bouton FR/EN (menu, couverture, accueil), 1 474 textes dans `assets/i18n/en_01…08.json`
+      (nombres remplacés par « § », remis au format anglais), libellés et séparateurs des graphiques traduits au dessin,
+      test `test_dictionnaire_anglais`. Restent en français : noms propres et noms de fichiers photo.
+      Pour ajouter un texte : l'écrire en français dans la page, puis sa traduction dans un `en_0N.json`.
