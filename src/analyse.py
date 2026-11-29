@@ -1106,6 +1106,37 @@ def axe_M():
                 vgrp={g: r(x, 2) for g, x in v.items()})
 
 
+# =================================================================== T. Tendance : plus de décès, moins de risque
+@axe("T")
+def axe_T():
+    """Résultats du projet mortality-challenge (relus par le démographe et le vérificateur) : décomposition
+    de Das Gupta 2004 -> 2025, taux brut et standardisé (structure 2025), espérance de vie."""
+    R = D / "resultats_projet"
+    dec = pd.read_csv(need(R / "tendance_decomposition.csv", "résultats du projet (tendance)"))
+    dec = dec[(dec.annee_1 == 2004) & (dec.annee_2 == 2025)]
+    ref = dec[dec.decoupage.str.contains("quinquennal")].iloc[0]
+    std = pd.read_csv(R / "tendance_taux_standardise.csv")
+    e0 = pd.read_csv(R / "tendance_esperance_vie.csv")
+    an = pd.read_csv(R / "tendance_deces_annuels.csv")
+    s04 = std.set_index("annee").loc[2004]
+    s25 = std.set_index("annee").loc[2025]
+    return dict(
+        decomp=dict(d04=int(ref.deces_1), d25=int(ref.deces_2), var=int(ref.variation), taille=int(round(ref.effet_taille)),
+                    structure=int(round(ref.effet_structure_age)), risque=int(round(ref.effet_risque)),
+                    sens=[dict(dec=row.decoupage.replace("sexe x ", ""), structure=int(round(row.effet_structure_age)),
+                               risque=int(round(row.effet_risque)), taille=int(round(row.effet_taille))) for row in dec.itertuples()]),
+        taux=dict(an=std.annee.astype(int).tolist(), std=L(std.taux_standardise_ref2025_pour_mille, 2),
+                  brut=L(std.taux_brut_pour_mille, 2), deces=std.nb_deces.astype(int).tolist()),
+        k=dict(hausse_deces=r(100 * (s25.nb_deces / s04.nb_deces - 1), 1),
+               baisse_risque=r(100 * (s25.taux_standardise_ref2025_pour_mille / s04.taux_standardise_ref2025_pour_mille - 1), 1),
+               baisse_risque_ref2004=r(100 * (s25.taux_standardise_ref2004_pour_mille / s04.taux_standardise_ref2004_pour_mille - 1), 1),
+               std04=r(s04.taux_standardise_ref2025_pour_mille, 2), std25=r(s25.taux_standardise_ref2025_pour_mille, 2),
+               brut04=r(s04.taux_brut_pour_mille, 2), brut25=r(s25.taux_brut_pour_mille, 2)),
+        e0={sx: dict(an=g.annee.astype(int).tolist(), v=L(g.e0, 2)) for sx, g in e0.groupby("sexe")},
+        long=dict(an=an.annee.astype(int).tolist(), n=an.nb_deces.astype(int).tolist()),
+        provisoire=[2025])
+
+
 # =================================================================== Synthèse
 def synthese():
     k = {}
@@ -1151,7 +1182,7 @@ def synthese():
 
 
 # =================================================================== Exécution
-for f in (axe_A, axe_B, axe_C, axe_D, axe_E, axe_F, axe_H, axe_G, axe_R, axe_I, axe_N, axe_J, axe_S, axe_M):
+for f in (axe_T, axe_A, axe_B, axe_C, axe_D, axe_E, axe_F, axe_H, axe_G, axe_R, axe_I, axe_N, axe_J, axe_S, axe_M):
     f()
 synthese()
 RES["meta"] = dict(debut=str(Y.index.min().date()), fin=str(Y.index.max().date()), jours=int(len(Y)), total=int(Y.sum()),

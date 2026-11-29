@@ -89,6 +89,24 @@ def deces() -> None:
           f"{len(j)} lignes jour×dép, {len(a)} lignes an×dép×sexe×âge, {len(g)} lignes jour×âge".replace(",", " "))
 
 
+RESULTATS = ROOT.parent / "mortality-challenge" / "outputs" / "tables"
+FICHIERS_RESULTATS = ["tendance_decomposition.csv", "tendance_taux_standardise.csv", "tendance_esperance_vie.csv",
+                      "tendance_deces_annuels.csv", "tendance_taux_brut.csv"]
+
+
+def resultats_projet() -> None:
+    """Résultats déjà calculés et relus dans le projet mortality-challenge (partie 1 : tendance)."""
+    out = OUT / "resultats_projet"
+    out.mkdir(parents=True, exist_ok=True)
+    for f in FICHIERS_RESULTATS:
+        src = RESULTATS / f
+        if src.exists():
+            shutil.copy2(src, out / f)
+        else:
+            print(f"   résultat absent : {f} (lancer le pipeline de mortality-challenge)")
+    print(f"résultats du projet copiés : {sorted(p.name for p in out.iterdir())}")
+
+
 def main() -> int:
     for p in (EXT,):
         if not p.exists():
@@ -98,6 +116,7 @@ def main() -> int:
     print(f"tables du projet lues dans : {table('deces_jour.parquet').parent}")
     temperatures()
     deces()
+    resultats_projet()
     print(f"données d'entrée prêtes dans {OUT.relative_to(ROOT)}")
     return 0
 
