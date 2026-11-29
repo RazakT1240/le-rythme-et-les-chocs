@@ -18,6 +18,7 @@ cd pouls_de_la_france
 python scripts/preparer_donnees.py   # data/entree : nos décès et températures + données de Serges
 python src/analyse.py                # build/data.json (15 axes, dont T = tendance)
 python scripts/unslop_patch.py       # couche de style « unslop » (idempotent)
+python scripts/marque_patch.py       # couche « marque » : menu et en-têtes bordeaux plein, cartes blanches (idempotent)
 python src/build.py                  # dist/ACTUAVIZ_DRS_le_pouls_de_la_France.html
 ```
 Aperçu : le navigateur intégré refuse `file://` ; config `livrable` dans `..\.claude\launch.json` (serveur sur `dist/`, port 8765).
@@ -36,6 +37,9 @@ Python : `C:/Users/user/anaconda3/python.exe` avec `PYTHONUTF8=1`.
 7. Badge « Provisoire » sur les pages qui exploitent la température (chocs, été, plan, territoires, solva, catnat, route) :
    `preparer_donnees.py` écrit `data/entree/temperature_statut.json`, repris dans `meta.temp_proxy` ; il disparaît
    seul quand plus aucun département n'est approché.
+9. Inspiration Crépin (IndabaX) : boutons PDF masqués tant que le PDF n'est pas intégré ; synthèse en tuiles
+   (chiffre + mini-courbe) rangées dans les 5 parties ; bandeau bordeaux plein (`scripts/marque_patch.py`).
+   Reste : photos libres de droits, réorganisation du code façon Crépin (pages/, packages/, assets/), emojis.
 8. Chiffres écrits à la main reliés à `data.json` : légendes des vignettes d'accueil (amplitude, surcoût santé,
    risque chaleur/froid), effet du Plan canicule et SMR Belfort/Yvelines dans l'aide du simulateur.
 
