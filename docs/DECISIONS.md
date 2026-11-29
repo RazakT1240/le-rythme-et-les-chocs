@@ -61,3 +61,4 @@ Rien n'est supprimé : « À retenir » montre trois points sur deux lignes chac
 les phrases des tuiles de la Synthèse sont coupées à deux lignes (entières au survol). Les textes restent identiques,
 donc la traduction et les tests de titres ne bougent pas ; l'impression montre tout. Mots visibles mesurés :
 Territoires ~1 260 → ~580, Chocs ~1 065 → ~580, Solvabilité ~914 → ~530 (lignes coupées comptées entières).
+La note explicative de chaque page ne s'ouvre plus d'elle-même à la première visite : bouton « Note explicative » du bandeau.

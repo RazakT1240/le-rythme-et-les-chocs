@@ -478,8 +478,8 @@ function go(id, anchor){
   try { progression(id); } catch (e) {}
   // rejouer l'apparition à chaque visite
   pg.classList.remove("shown");
-  if (NOTES[id] && !SEEN[id]){ SEEN[id] = true; openNote(id, true); }
-  else requestAnimationFrame(() => reveal(id));
+  // la note explicative s'ouvre au clic seulement (bouton « Note explicative » du bandeau) : la page s'affiche directement
+  requestAnimationFrame(() => reveal(id));
   scrollTo(0, 0);
   if (anchor) setTimeout(() => { const a = document.getElementById(anchor); if (a) a.scrollIntoView({behavior:"smooth"}); }, 250);
   setHash("#" + id);
