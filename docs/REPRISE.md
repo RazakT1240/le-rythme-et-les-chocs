@@ -1,0 +1,52 @@
+# Note de reprise — état au 29/11/2026
+
+À lire en premier dans une nouvelle session Claude Code (ouverte dans `Desktop\mortality-challenge\pouls_de_la_france`).
+Dépôt du concours : **4 décembre 2026, 12 h** (support HTML + code) ; vidéo de 3 à 6 min : 10 décembre, 12 h.
+
+## Deux projets côte à côte (dans `Desktop\mortality-challenge\`)
+
+| Dossier | Rôle |
+| --- | --- |
+| `mortality-challenge/` | données nettoyées, modèles et analyses relus (CLAUDE.md, journal section 13, `outputs/reviews/`) |
+| `pouls_de_la_france/` | **le livrable** : tableau de bord ACTUAVIZ DRS v4, bâti sur le code de Serges |
+| `donnees_projet/` | copie rangée des données + `RAPPORT_DONNEES.md` |
+
+## Construire le livrable
+
+```powershell
+cd pouls_de_la_france
+python scripts/preparer_donnees.py   # data/entree : nos décès et températures + données de Serges
+python src/analyse.py                # build/data.json (15 axes, dont T = tendance)
+python scripts/unslop_patch.py       # couche de style « unslop » (idempotent)
+python src/build.py                  # dist/ACTUAVIZ_DRS_le_pouls_de_la_France.html
+```
+Python : `C:/Users/user/anaconda3/python.exe` avec `PYTHONUTF8=1`.
+
+## Fait (commits de `pouls_de_la_france`)
+
+1. v3 de Serges reproduite à l'identique (aucun écart > 0,5 %).
+2. Nos données branchées : décès nettoyés 1990-2025, températures 96 départements depuis 1968.
+3. Récit en 5 parties, 13 axes conservés (approfondissements marqués « + ») ; nouvelle page « Plus de décès, moins de risque ».
+4. Corrections : Covid comparé au choc SII année par année (pire année 0,07 pt < 0,15 pt) ; SMR « effet hôpital » retirés du simulateur et signalés ; avertissement « modèle interne ».
+5. Passe unslop (skill @heydamir) : fond papier, accent encre, plus de bulles/halos/animations en boucle, mobile corrigé.
+
+## En attente / à faire
+
+- **Températures** : 6 départements (90 à 95) approchés par leurs voisins (11 % de la population), quota Open-Meteo.
+  Relancer après 1 h du matin : `cd ..\mortality-challenge ; python -m src.finalisation` (télécharge, reconstruit, DLNM,
+  figures, et **reconstruit aussi pouls_de_la_france**, puis commite). La tâche programmée de la session d'origine
+  disparaît si cette session est fermée : la reprogrammer.
+- Gabarit identique sur toutes les pages (question → réponse → graphiques → pour l'assureur → à retenir).
+- Badge « provisoire » sur les pages qui utilisent la température tant que l'approximation existe.
+- Écran d'accueil : à retravailler avec le skill **Frontend Design** (activé sur le compte, à charger dans une nouvelle session).
+- Relire les textes et titres de Serges face aux nouveaux chiffres (notamment : la 2e vague Covid devient le plus gros choc en volume).
+- PDF intégrés (rapport, note, guide) : demandent LaTeX (xelatex), optionnels.
+- Tables réglementaires TH/TF 00-02 : dépôt manuel du JORF n° 302 du 29/12/2005 (texte 40) si on veut la comparaison.
+- Confirmer avec les organisateurs le format du dépôt du code (fichier ou archive).
+- Script de la vidéo (phase 7).
+
+## Règles à garder
+
+- Une seule personne travaille sans sous-agents (coût) ; relecture indépendante seulement à la fin (vérificateur factuel).
+- Aucun chiffre écrit à la main : tout vient de `build/data.json`.
+- Dépôt : uniquement le HTML et le code (règle éliminatoire), jamais les données.
