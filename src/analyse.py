@@ -1191,6 +1191,9 @@ for f in (axe_T, axe_A, axe_B, axe_C, axe_D, axe_E, axe_F, axe_H, axe_G, axe_R, 
 synthese()
 RES["meta"] = dict(debut=str(Y.index.min().date()), fin=str(Y.index.max().date()), jours=int(len(Y)), total=int(Y.sum()),
                    phi=r(BASE.phi, 2), n_ep=int(len(EP)), temp=TEMP is not None, flu=FLU is not None,
+                   # départements dont la température est approchée par les voisins (écrit par scripts/preparer_donnees.py)
+                   temp_proxy=(json.loads((D / "temperature_statut.json").read_text(encoding="utf-8"))["proxy"]
+                               if (D / "temperature_statut.json").exists() else []),
                    sources={k: (D / v).exists() for k, v in {
                        "insee": "insee_9053719", "pop": "insee_population", "grippe": "sentinelles_grippe_hebdo.csv",
                        "temp": "temperature_france_quotidienne.csv", "temp_dep": "temperature_departements.csv",

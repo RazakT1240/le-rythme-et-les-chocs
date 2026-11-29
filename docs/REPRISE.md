@@ -1,4 +1,4 @@
-# Note de reprise — état au 29/11/2026
+# Note de reprise — état au 29/11/2026 (après-midi)
 
 À lire en premier dans une nouvelle session Claude Code (ouverte dans `Desktop\mortality-challenge\pouls_de_la_france`).
 Dépôt du concours : **4 décembre 2026, 12 h** (support HTML + code) ; vidéo de 3 à 6 min : 10 décembre, 12 h.
@@ -20,6 +20,7 @@ python src/analyse.py                # build/data.json (15 axes, dont T = tendan
 python scripts/unslop_patch.py       # couche de style « unslop » (idempotent)
 python src/build.py                  # dist/ACTUAVIZ_DRS_le_pouls_de_la_France.html
 ```
+Aperçu : le navigateur intégré refuse `file://` ; config `livrable` dans `..\.claude\launch.json` (serveur sur `dist/`, port 8765).
 Python : `C:/Users/user/anaconda3/python.exe` avec `PYTHONUTF8=1`.
 
 ## Fait (commits de `pouls_de_la_france`)
@@ -29,6 +30,14 @@ Python : `C:/Users/user/anaconda3/python.exe` avec `PYTHONUTF8=1`.
 3. Récit en 5 parties, 13 axes conservés (approfondissements marqués « + ») ; nouvelle page « Plus de décès, moins de risque ».
 4. Corrections : Covid comparé au choc SII année par année (pire année 0,07 pt < 0,15 pt) ; SMR « effet hôpital » retirés du simulateur et signalés ; avertissement « modèle interne ».
 5. Passe unslop (skill @heydamir) : fond papier, accent encre, plus de bulles/halos/animations en boucle, mobile corrigé.
+6. Gabarit commun : en-tête « Question » puis réponse (titre) ; les points « Pour l'assureur » sortent de « À retenir »
+   dans leur propre encadré, placé avant (ligne ajoutée sur chocs, récurrence, été, plan, solvabilité, route).
+   Le simulateur (risque) garde son verdict dynamique.
+7. Badge « Provisoire » sur les pages qui exploitent la température (chocs, été, plan, territoires, solva, catnat, route) :
+   `preparer_donnees.py` écrit `data/entree/temperature_statut.json`, repris dans `meta.temp_proxy` ; il disparaît
+   seul quand plus aucun département n'est approché.
+8. Chiffres écrits à la main reliés à `data.json` : légendes des vignettes d'accueil (amplitude, surcoût santé,
+   risque chaleur/froid), effet du Plan canicule et SMR Belfort/Yvelines dans l'aide du simulateur.
 
 ## En attente / à faire
 
@@ -36,8 +45,7 @@ Python : `C:/Users/user/anaconda3/python.exe` avec `PYTHONUTF8=1`.
   Relancer après 1 h du matin : `cd ..\mortality-challenge ; python -m src.finalisation` (télécharge, reconstruit, DLNM,
   figures, et **reconstruit aussi pouls_de_la_france**, puis commite). La tâche programmée de la session d'origine
   disparaît si cette session est fermée : la reprogrammer.
-- Gabarit identique sur toutes les pages (question → réponse → graphiques → pour l'assureur → à retenir).
-- Badge « provisoire » sur les pages qui utilisent la température tant que l'approximation existe.
+- Relire les 6 nouvelles lignes « Pour l'assureur » (textes sans chiffre, à valider par l'équipe).
 - Écran d'accueil : à retravailler avec le skill **Frontend Design** (activé sur le compte, à charger dans une nouvelle session).
 - Relire les textes et titres de Serges face aux nouveaux chiffres (notamment : la 2e vague Covid devient le plus gros choc en volume).
 - PDF intégrés (rapport, note, guide) : demandent LaTeX (xelatex), optionnels.

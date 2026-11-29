@@ -251,7 +251,11 @@ aside.sb{z-index:2}
 .hero .crumb b{color:var(--gc)}
 .ph{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin:0;flex-wrap:wrap;position:relative;z-index:1}
 .ph h2{font-family:var(--serif);font-weight:400;margin:2px 0 0;font-size:clamp(25px,2.6vw,36px);line-height:1.15;max-width:1000px;letter-spacing:-.005em}
-.ph .q{color:var(--ink2);margin:8px 0 0;max-width:900px;font-size:15.5px}
+.ph .q{color:var(--ink2);margin:0 0 6px;max-width:900px;font-size:15.5px}
+.ph .q .ql{display:inline-block;font-size:11.5px;font-weight:600;color:var(--gc);margin-right:8px}
+.prov{display:inline-flex;align-items:center;gap:5px;margin-left:10px;padding:2px 9px;border:1px solid var(--line);border-radius:999px;font-size:11.5px;color:var(--ink2);background:var(--surface);cursor:help}
+.prov .ic{width:13px;height:13px;color:var(--chaleur)}
+.ins.assur{border-left-color:var(--ink2)}.ins.assur h4{color:var(--ink2)}
 .ph .acts{display:flex;gap:8px}
 .lnk{background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:7px 13px;color:var(--ink);font-weight:600;font-size:13px;display:inline-flex;gap:7px;align-items:center;white-space:nowrap}
 .lnk:hover{border-color:var(--accent);color:var(--accent)}
@@ -465,6 +469,9 @@ body.printing .gauge svg{max-width:170px}
   .card,.ins,.bm,.kpi,.msec,.pill{break-inside:avoid}
   .mth{grid-template-columns:minmax(0,1fr)}
 }
+
+
+
 
 
 
@@ -785,7 +792,7 @@ function thumbs(){
   if (D.B && D.B.weekly){ const W = D.B.weekly, r = W.obs.map((o, i) => o / W.att[i]).slice(-520); T.push(["Le pouls : observé / attendu", sv(line(r, C.accent, 1.3) + `<line x1="4" x2="${W_-4}" y1="${(H_ - 6 - (1 - Math.min(...r))/(Math.max(...r) - Math.min(...r))*(H_ - 14)).toFixed(1)}" y2="${(H_ - 6 - (1 - Math.min(...r))/(Math.max(...r) - Math.min(...r))*(H_ - 14)).toFixed(1)}" stroke="${C.muted}" stroke-dasharray="3 3"/>`), "Décès hebdomadaires, 2016-2025"]); }
   if (D.E && D.E.dec){ const E = D.E.dec, ty = ["hiver","chaleur","covid","autre"], tot = E.dec.map((_, i) => ty.reduce((a, t) => a + E[t][i], 0)), mx = Math.max(...tot), bw = (W_ - 8)/E.dec.length;
     T.push(["Chocs par décennie", sv(E.dec.map((d, i) => { let y = H_ - 4; return ty.map(t => { const hh = E[t][i]/mx*(H_ - 12); y -= hh; return `<rect x="${(4 + i*bw + bw*.15).toFixed(1)}" y="${y.toFixed(1)}" width="${(bw*.7).toFixed(1)}" height="${hh.toFixed(1)}" fill="${C[t]}"/>`; }).join(""); }).join("")), "Diagramme empilé, 1960-2020"]); }
-  if (D.A && D.A.amp_dec) T.push(["Amplitude hiver / été", sv(bars(D.A.amp_dec.v, D.A.amp_dec.dec.map(d => d >= 1990 ? C.accent : C.muted), 1)), "×1,59 → ×1,23 → ×1,33"]);
+  if (D.A && D.A.amp_dec) T.push(["Amplitude hiver / été", sv(bars(D.A.amp_dec.v, D.A.amp_dec.dec.map(d => d >= 1990 ? C.accent : C.muted), 1)), `×${nf(D.A.k.amp50, 2)} → ×${nf(D.A.k.ampmin, 2)} → ×${nf(D.A.k.amp20, 2)}`]);
   if (D.F && D.F.temp && D.F.temp.jours) T.push(["Jours de chaleur extrême", sv(bars(D.F.temp.jours.v, D.F.temp.jours.an.map(a => a >= 2004 ? C.chaleur : C.muted))), "Par an, 1968-2025"]);
   if (D.A && D.A.heat){ const H = D.A.heat, z = H.z.slice(-40), cw = (W_ - 8)/12, ch = (H_ - 6)/z.length;
     T.push(["Calendrier de la mortalité", sv(z.map((row, j) => row.map((v, i) => `<rect x="${(4 + i*cw).toFixed(1)}" y="${(3 + j*ch).toFixed(1)}" width="${(cw + .3).toFixed(1)}" height="${(ch + .3).toFixed(1)}" fill="${div(v, .8, 1, 1.3)}"/>`).join("")).join("")), "Carte de chaleur mois × année"]); }
@@ -793,9 +800,9 @@ function thumbs(){
   if (D.N && D.N.fam){ const f = D.N.fam, ks = Object.keys(f), cs = [C.chaleur, C.hiver, "#8a6d3b", C.froid, C.muted];
     T.push(["Arrêtés CatNat par péril", sv(donut(ks.map(k => f[k].reduce((a, b) => a + b, 0)), cs) + ks.slice(0, 4).map((k, i) => `<g transform="translate(112,${14 + i*20})"><rect width="9" height="9" rx="2" fill="${cs[i]}"/><text x="14" y="8.5" font-size="10" fill="${C.ink2}">${k.split(",")[0]}</text></g>`).join("")), "Géorisques, 1982-2025"]); }
   if (D.R && D.R.quint) T.push(["SMR par quintile de niveau de vie", sv(bars(D.R.quint.smr.m, ["#8f3a34","#c0645a","#d8b4a6","#8fb0cf","#3e6aa8"], 90)), "Q1 modestes → Q5 aisés"]);
-  if (D.S && D.S.tot) T.push(["Dépense de santé et tendance", sv(line(D.S.tot, C.accent, 2, Math.min(...D.S.trend, ...D.S.tot), Math.max(...D.S.tot)) + line(D.S.trend, C.muted, 1.4, Math.min(...D.S.trend, ...D.S.tot), Math.max(...D.S.tot))), "Excès 2020-2022 : 33 Md€"]);
+  if (D.S && D.S.tot) T.push(["Dépense de santé et tendance", sv(line(D.S.tot, C.accent, 2, Math.min(...D.S.trend, ...D.S.tot), Math.max(...D.S.tot)) + line(D.S.trend, C.muted, 1.4, Math.min(...D.S.trend, ...D.S.tot), Math.max(...D.S.tot))), `Excès 2020-2022 : ${nf(D.S.k && D.S.k.exc_cov, 0)} Md€`]);
   if (D.B && D.B.dlnm){ const R = D.B.dlnm, lo = Math.min(...R.rh, ...R.rc), hi = Math.max(...R.rh, ...R.rc);
-    T.push(["Chaleur, froid et risque relatif", sv(line(R.rc, C.hiver, 2, lo, hi) + line(R.rh, C.chaleur, 2, lo, hi)), "Été ×1,13 à +5 °C · hiver ×1,09 à −5 °C"]); }
+    T.push(["Chaleur, froid et risque relatif", sv(line(R.rc, C.hiver, 2, lo, hi) + line(R.rh, C.chaleur, 2, lo, hi)), `Été ×${nf(R.rr_h5, 2)} à +5 °C · hiver ×${nf(R.rr_c5, 2)} à −5 °C`]); }
   if (D.G && D.G.ind && D.G.ind.pauv) T.push(["Taux de pauvreté", sv(mapT(D.G.ind.pauv, v => div(v, 9, 14, 25))), "Insee, par département"]);
   if (D.M && D.M.gpd){ const g = D.M.gpd, xs = Array.from({length:60}, (_, i) => 2 + i), ys = xs.map(T_ => g.u + g.sigma/g.xi*(Math.pow(g.lam*T_, g.xi) - 1));
     T.push(["Période de retour des chocs", sv(line(ys, C.accent, 2.2)), "Modèle Poisson × GPD"]); }
@@ -807,7 +814,7 @@ function splashInit(){
   thumbs(); $("#mk0").innerHTML = icon("pulse");
   const c03 = EPS.find(e => e.lab === "Canicule d'août 2003");
   $("#sp-kpi").innerHTML = [[nf(M.n_ep), "chocs de mortalité détectés depuis 1968"], [c03 ? "+" + nf(c03.pct, 0) + " %" : "–", "de décès pendant la canicule de 2003"],
-    [ok("I") ? nf(D.I.cum.pt_max_an, 2) + " pt" : "–", ok("I") ? `pire année Covid, ${(D.I.cum.pt_max_an < .15 ? "sous le" : "au-dessus du")} choc SII annuel de 0,15 pt` : "Covid et choc SII"], ["×" + nf(D.B && D.B.dlnm ? D.B.dlnm.rr_h5 : 1.13, 2), "risque un jour d'été à +5 °C"]]
+    [ok("I") ? nf(D.I.cum.pt_max_an, 2) + " pt" : "–", ok("I") ? `pire année Covid, ${(D.I.cum.pt_max_an < .15 ? "sous le" : "au-dessus du")} choc SII annuel de 0,15 pt` : "Covid et choc SII"], ["×" + nf(D.B && D.B.dlnm ? D.B.dlnm.rr_h5 : null, 2), "risque un jour d'été à +5 °C"]]
     .map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join("");
   const cv = $("#spbg"), ctx = cv.getContext("2d"), st = {}; let w = 0, h = 0; const t0 = performance.now();
   const size = () => { const r = devicePixelRatio || 1; w = cv.clientWidth; h = cv.clientHeight; cv.width = w*r; cv.height = h*r; ctx.setTransform(r,0,0,r,0,0); };
@@ -964,18 +971,34 @@ function tagOf(s){
   if (/probabilité|risque/i.test(s)) return ["alerte", s];
   return ["info", s];
 }
-const ins = (arr, t="À retenir") => `<div class="ins rv"><h4>${t}</h4><ul>${arr.filter(Boolean).map(x => { const [k, txt] = tagOf(x);
-  return `<li><span class="bdg ${k}" title="${k}">${icon(TAGS[k] || "info")}</span><div>${txt}</div></li>`; }).join("")}</ul></div>`;
+// Gabarit commun : les points « Pour l'assureur … : » sortent de « À retenir » et forment leur propre encadré, placé avant.
+const ASSUR = /^(?:\[\[assur\]\])?(?:<b>)?Pour l'assureur((?: [^:<]+?)?)\s*:\s*(?:<\/b>)?\s*/;
+const insList = arr => `<ul>${arr.map(x => { const [k, txt] = tagOf(x);
+  return `<li><span class="bdg ${k}" title="${k}">${icon(TAGS[k] || "info")}</span><div>${txt}</div></li>`; }).join("")}</ul>`;
+const ins = (arr, t="À retenir") => { arr = arr.filter(Boolean);
+  const as = arr.filter(x => ASSUR.test(x)).map(x => { const q = x.match(ASSUR)[1].trim(), rest = x.replace(ASSUR, "");
+    const lab = /^et /.test(q) ? "Pour " + q.slice(3) + " aussi" : q ? q[0].toUpperCase() + q.slice(1) : "";
+    return "[[assur]]" + (lab ? `<b>${lab} :</b> ${rest}` : rest[0].toUpperCase() + rest.slice(1)); });
+  const rt = arr.filter(x => !ASSUR.test(x));
+  return (as.length ? `<div class="ins assur rv"><h4>Pour l'assureur</h4>${insList(as)}</div>` : "") +
+    (rt.length ? `<div class="ins rv${as.length ? " mt" : ""}"><h4>${t}</h4>${insList(rt)}</div>` : ""); };
 const trend = v => { const t = String(v).trim(); return /^\+/.test(t) ? `<span class="tr" title="hausse">${icon("up")}</span>` : /^[−-]\d/.test(t) ? `<span class="tr" title="baisse">${icon("down")}</span>` : ""; };
 const kpis = arr => `<div class="kp">${arr.map(([v, l, a]) => `<div class="kpi rv ${a ? "ac" : ""}"><b>${v}${trend(v)}</b><span>${l}</span></div>`).join("")}</div>`;
 function miss(id, txt){ const el = document.getElementById(id); if (el) el.outerHTML = `<div class="miss"><b>Données à collecter</b>${txt || "Relancer <code>recuperer_donnees.py</code> puis reconstruire le tableau de bord."}</div>`; }
 const P = id => $("#p-" + id);
 const app = (id, html) => P(id).insertAdjacentHTML("beforeend", html);
 function pband(id){ const P_ = PART_OF[id]; return P_ ? `<div class="pband printonly">Partie ${P_.n} · ${P_.t}</div>` : ""; }
+// pages qui exploitent directement la température : badge « provisoire » tant que des départements sont approchés par leurs voisins
+const TEMP_PAGES = new Set(["chocs", "ete", "plan", "territoires", "solva", "catnat", "route"]);
+function provisoire(id){
+  const px = M.temp_proxy || []; if (!px.length || !TEMP_PAGES.has(id)) return "";
+  return `<span class="prov" title="Températures de ${px.length} département${px.length > 1 ? "s" : ""} (${px.join(", ")}) approchées par celles de leurs voisins, en attendant le téléchargement complet. Les chiffres de cette page peuvent encore bouger légèrement.">${icon("warn")}Provisoire : température de ${px.length} département${px.length > 1 ? "s" : ""} approchée</span>`;
+}
+// gabarit commun : question → réponse (titre) → graphiques → pour l'assureur → à retenir
 function head(id, title, q){
   const p = PG(id), n = NOTES[id];
-  return pband(id) + `<div class="hero"><div class="crumb">${p.grp ? `<span>${p.grp}</span><span>›</span>` : ""}<b>${p.t}</b></div>
-  <div class="ph"><div class="tt"><span class="hico">${icon(p.ic)}</span><div><h2>${title}</h2><p class="q">${q}</p></div></div><div class="acts noprint">
+  return pband(id) + `<div class="hero"><div class="crumb">${p.grp ? `<span>${p.grp}</span><span>›</span>` : ""}<b>${p.t}</b>${provisoire(id)}</div>
+  <div class="ph"><div class="tt"><span class="hico">${icon(p.ic)}</span><div><p class="q"><span class="ql">Question</span>${q}</p><h2>${title}</h2></div></div><div class="acts noprint">
   ${n ? `<button class="lnk" onclick="openNote('${id}', false)">${icon("info")}Note explicative</button>` : ""}
   ${p.ax ? `<button class="lnk" onclick="go('methodo','m-${id}')">${icon("sigma")}Formules</button>` : ""}</div></div></div>` +
   (n ? `<div class="pnote">${n[1].map(([a, b]) => `<div><b>${a}.</b> ${b}</div>`).join("")}</div>` : "");
@@ -1392,7 +1415,8 @@ RENDER.chocs = () => {
       At.total && `<b>Causes (1985-2025) :</b> ${Object.entries(T).map(([k, v]) => `${k} ${nf(100*v/tot, 0)} %`).join(", ")} des décès attribuables. Le modèle explique ${nf(At.dev, 0)} % de la déviance laissée par la référence.`,
       B.dlnm && `<b>Température :</b> un été 5 °C au-dessus de la normale multiplie le risque de décès par ${nf(B.dlnm.rr_h5, 2)} ; un hiver 5 °C en dessous, par ${nf(B.dlnm.rr_c5, 2)}. Début août 2003, l'écart atteignait +${nf(B.dlnm.a03, 1)} °C ; la vague de froid de février 2012, ${nf(B.dlnm.a12, 1)} °C.`,
       `<b>Lecture :</b> la grippe est attribuée par rapport à une incidence nulle (la référence est estimée hors épidémies), la température par rapport à la normale saisonnière. La canicule de 2003, hors norme, dépasse ce que le modèle sait expliquer : une partie de son excès reste « non expliquée ».`,
-      `<b>Régimes :</b> l'état de crise (+${nf(B.hmm.mu[2], 0)} % de décès) dure ${nf(B.hmm.duree[2], 1)} semaines en moyenne ; il occupe ${nf(B.hmm.crise_recent, 0)} % des semaines des cinq dernières années contre ${nf(B.hmm.crise_70s, 0)} % en 1968-1977.`]) + `</div>`);
+      `<b>Régimes :</b> l'état de crise (+${nf(B.hmm.mu[2], 0)} % de décès) dure ${nf(B.hmm.duree[2], 1)} semaines en moyenne ; il occupe ${nf(B.hmm.crise_recent, 0)} % des semaines des cinq dernières années contre ${nf(B.hmm.crise_70s, 0)} % en 1968-1977.`,
+      `Pour l'assureur : un choc n'est pas un aléa sans cause ; attribué à la grippe, au froid, à la chaleur ou au Covid-19, il devient un <b>scénario</b> que l'on peut chiffrer et provisionner à l'avance.`]) + `</div>`);
   const W = B.weekly, big = EPS.filter(e => e.exces > 9000);
   const AN = [["Grippe de Hong Kong 1969-70",.97],["Canicule d'août 2003",.97],["Grippe 2016-17",.88],["Covid-19, 1re vague",.97],["Covid-19, 2e vague",.82],["Canicules 2022",.7],["Triple épidémie 2022-23",.9]];
   plot("b-week", [{x:W.t, y:W.att, type:"scatter", mode:"lines", line:{color:"#cfcac2", width:3}, hovertemplate:"Attendu : %{y:,.0f}<extra></extra>"},
@@ -1502,7 +1526,8 @@ RENDER.recurrence = () => {
     ${card("e-dec", "Nombre de chocs par décennie", "Par type d'épisode", "ch")}</div><div class="mt">` +
     ins([`<b>${m.n} chocs majeurs</b> (au moins 8 000 décès en excès) depuis 1968, un tous les ${nf(1/m.lam, 1)} ans en moyenne.`,
       `La loi de Weibull (k = ${nf(m.k, 2)}) ${m.p_lr < .05 ? "s'ajuste significativement mieux" : "ne s'ajuste pas significativement mieux"} que l'exponentielle (p = ${nf(m.p_lr, 3)}, AIC ${nf(m.aic_w, 1)} contre ${nf(m.aic_e, 1)}). ${m.k > 1 ? "Juste après un choc, le risque d'un nouveau choc est faible, puis il remonte : la population fragile se reconstitue." : ""}`,
-      `Sachant le temps écoulé depuis le dernier choc, la probabilité d'un nouveau choc majeur dans les 12 mois est de <b>${nf(m.p12_weibull, 0)} %</b> (${nf(m.p12_poisson, 0)} % sous l'hypothèse de hasard pur) : une information directement utile au provisionnement.`]) + `</div>`);
+      `Sachant le temps écoulé depuis le dernier choc, la probabilité d'un nouveau choc majeur dans les 12 mois est de <b>${nf(m.p12_weibull, 0)} %</b> (${nf(m.p12_poisson, 0)} % sous l'hypothèse de hasard pur) : une information directement utile au provisionnement.`,
+      `Pour l'assureur : la probabilité d'un choc majeur dans l'année dépend du temps écoulé depuis le dernier ; elle peut moduler chaque année la provision pour sinistres exceptionnels au lieu d'un montant fixe.`]) + `</div>`);
   plot("e-surv", [{x:m.surv_emp.x, y:m.surv_emp.y, type:"scatter", mode:"lines", line:{shape:"hv", color:C.ink, width:2}, hovertemplate:"%{x:.1f} ans : %{y:.0%}<extra>empirique</extra>"},
     {x:m.grid, y:m.surv_w, type:"scatter", mode:"lines", line:{color:C.accent, width:2.2}, hovertemplate:"%{x:.1f} ans : %{y:.0%}<extra>Weibull</extra>"},
     {x:m.grid, y:m.surv_e, type:"scatter", mode:"lines", line:{color:"#c9c4bc", width:2, dash:"dash"}, hovertemplate:"%{x:.1f} ans : %{y:.0%}<extra>exponentielle</extra>"}],
@@ -1528,7 +1553,8 @@ RENDER.ete = () => {
     ${card("f-rr", "Effet d'un degré de chaleur, par période", "% de décès en plus par °C au-dessus du seuil (IC à 95 %)", "ch")}</div><div class="mt">` +
     ins([T && `<b>Exposition :</b> l'été moyen se réchauffe de ${nf(T.tendance, 2)} °C par décennie ; ${nf(T.j_apres, 1)} jours par an dépassent ${nf(T.seuil, 1)} °C depuis 2004, contre ${nf(T.j_avant, 1)} avant.`,
       T && `<b>Vulnérabilité :</b> un degré au-dessus du seuil ajoute ${T.periodes.map(p => `${nf(p.rr, 1)} % (${p.p})`).join(", ")} de décès : l'adaptation est réelle.`,
-      `<b>Bilan :</b> deux étés dominent, 2003 et 2022. Moins de décès par degré, mais davantage de degrés : la chaleur doit entrer dans les tables et les scénarios.`]) + `</div>`);
+      `<b>Bilan :</b> deux étés dominent, 2003 et 2022. Moins de décès par degré, mais davantage de degrés : la chaleur doit entrer dans les tables et les scénarios.`,
+      `Pour l'assureur : l'été n'est plus la saison creuse ; un scénario de canicule doit figurer dans les tests de résistance, à côté de l'épidémie d'hiver.`]) + `</div>`);
   plot("f-ete", [{x:F.an, y:F.ete, type:"bar", marker:{color:F.ete.map((v, i) => v > 0 ? (F.an[i] >= 2004 ? C.chaleur : "#f6c9b3") : "#dcd8d1")}, hovertemplate:"Été %{x} : %{y:+,.0f} décès<extra></extra>"}],
     {annotations:[2003, 1976, 1983, 2006, 2015, 2019, 2022].filter(a => F.an.includes(a)).map(a => ({x:a, y:F.ete[F.an.indexOf(a)], text:String(a), showarrow:false, yanchor:"bottom", font:{size:10.5}})),
      shapes:[{type:"line", x0:2003.5, x1:2003.5, yref:"paper", y0:0, y1:1, line:{color:C.ink, dash:"dot"}}], yaxis:{tickformat:",.0f", zeroline:true, zerolinecolor:"#cfcac2"}, bargap:.2});
@@ -1555,7 +1581,8 @@ RENDER.plan = () => {
     ins([`<b>Par épisode :</b> le bilan moyen d'un épisode de chaleur passe de ${nf(H.avant.moy)} à ${nf(H.apres.moy)} décès en excès.`,
       `<b>Séries interrompues :</b> saut de niveau en 2004 de ${sgn(H.saut, 0)} décès par été (p = ${nf(H.saut_p, 2)}) ; sans contrôle de la température, l'effet n'est pas significatif.`,
       T && `<b>Avec la température :</b> l'effet d'un degré passe de +${nf(T.rr_av, 1)} % à +${nf(T.rr_ap, 1)} % (−${nf(T.reduc, 0)} %, p < 0,001), soit de l'ordre de ${nf(T.evites)} décès évités depuis 2004 si toute cette baisse est attribuée à l'action publique.`,
-      `<b>Prudence :</b> climatisation, progrès des soins et information du public jouent aussi. Ce chiffre est une borne haute de l'effet du dispositif.`]) + `</div>`);
+      `<b>Prudence :</b> climatisation, progrès des soins et information du public jouent aussi. Ce chiffre est une borne haute de l'effet du dispositif.`,
+      `Pour l'assureur : la prévention réduit le coût d'un épisode de chaleur ; un scénario ORSA peut en tenir compte, mais en prenant cet effet comme une borne haute, jamais comme acquis.`]) + `</div>`);
   const pre = H.an.map((a, i) => a < 2004 ? i : -1).filter(i => i >= 0), post = H.an.map((a, i) => a >= 2004 ? i : -1).filter(i => i >= 0);
   plot("h-its", [{x:H.an, y:H.v, type:"scatter", mode:"markers", marker:{color:H.an.map(a => a >= 2004 ? C.chaleur : "#c9c4bc"), size:8}, hovertemplate:"%{x} : %{y:+,.0f}<extra></extra>"},
     {x:pre.map(i => H.an[i]), y:pre.map(i => H.fit[i]), type:"scatter", mode:"lines", line:{color:C.ink, width:2}, hoverinfo:"skip"},
@@ -1642,6 +1669,7 @@ RENDER.solva = () => {
     ins([`<b>Choc ponctuel :</b> le pire choc observé (${I.top[0].lab}, ${nf(I.top[0].pt, 3)} pt) représente ${nf(100*I.top[0].pt/I.seuil, 0)} % du choc réglementaire ; la canicule de 2003, ${nf(100*I.c03.pt/I.seuil, 0)} %.`,
       `<b>Choc persistant :</b> année par année, le Covid-19 reste ${(I.cum.pt_max_an < .15 ? "sous le" : "au-dessus du")} choc catastrophe (${I.cum.annees.map(a => a.an + " : " + nf(a.pt, 2) + " pt").join(" ; ")}) ; cumulé sur 2020-2022, il atteint ${nf(I.cum.ex)} décès (${nf(I.cum.pt, 2)} pt). Un choc qui dure n'est pas un choc catastrophe : il relève du sous-module mortalité (art. 137 : +15 % permanent des taux) et le SCR est recalculé chaque année.`,
       `<b>Modèle collectif :</b> ${nf(g.lam, 2)} chocs par an au-delà du seuil, queue de Pareto ξ = ${nf(g.xi, 2)}. VaR 99,5 % = ${nf(g.var995, 0)} décès pour 100 000, sous les 150 du choc SII ; période de retour d'un choc unique de 0,15 pt ≈ ${nf(g.rp_sii, 0)} ans, celle de 2003 ≈ ${nf(g.rp_2003, 0)} ans.`,
+      `Pour l'assureur : ${I.top[0].pt < I.seuil ? "le choc catastrophe de la formule standard couvre les pires chocs ponctuels observés" : "le pire choc ponctuel observé dépasse le choc catastrophe de la formule standard"} ; c'est la <b>persistance</b> d'un choc, comme le Covid-19, qu'il faut tester dans l'ORSA.`,
       `<b>ORSA :</b> une canicule de l'intensité de 2003 en août 2026 ferait ≈ ${nf(O.s1)} décès, ${nf(O.s2)} en tenant compte de la croissance des 85 ans et plus (×${nf(O.p85, 2)} depuis 2003), ${nf(O.s3)} avec l'effet du Plan canicule (${O.reduc_src}).`,
       I.catnat && `<b>Vie / non-vie :</b> corrélation de rang entre sécheresse CatNat et surmortalité estivale ρ = ${nf(I.catnat.rho, 2)} (p = ${nf(I.catnat.p, 2)}). ${I.catnat.p < .05 && I.catnat.rho > 0 ? "La même chaleur frappe les deux bilans." : "Au niveau annuel national, l'hypothèse de corrélation nulle de la formule standard n'est pas contredite : la sécheresse reconnue suit le sol argileux, pas la chaleur extrême."}`]) + `</div>`);
   const it = [...I.top].reverse();
@@ -1769,10 +1797,10 @@ RENDER.risque = () => {
       <div class="f"><label>Nombre d'assurés</label><select id="s-n">${opt([[10000,"10 000"],[50000,"50 000"],[100000,"100 000"],[500000,"500 000"],[1000000,"1 million"],[5000000,"5 millions"]], 500000)}</select></div>
       <div class="f"><label>Capital décès moyen</label><select id="s-cap">${opt([[10000,"10 000 €"],[30000,"30 000 €"],[50000,"50 000 €"],[100000,"100 000 €"],[200000,"200 000 €"]], 50000)}</select></div>
       <div class="f"><label>Implantation</label><select id="s-dep" disabled><option value="">France entière</option></select>
-        <div class="hint">v4 : pas de modulation par département. Les SMR départementaux sont calculés par département de <b>décès</b> et reflètent en partie l'implantation des hôpitaux (Territoire de Belfort 141, Yvelines 77) : ils ne mesurent pas le risque des habitants d'un territoire.</div></div>
+        <div class="hint">v4 : pas de modulation par département. Les SMR départementaux sont calculés par département de <b>décès</b> et reflètent en partie l'implantation des hôpitaux ${D.G && D.G.ind && D.G.ind.smr ? `(Territoire de Belfort ${nf(D.G.ind.smr["90"], 0)}, Yvelines ${nf(D.G.ind.smr["78"], 0)})` : ""} : ils ne mesurent pas le risque des habitants d'un territoire.</div></div>
       <div class="sec">Scénario</div>
       <div class="f"><label>Fréquence des chocs (climat, épidémies)</label>${rng("s-clim", 1, 2, .25, 1)}<div class="hint">× 1 : fréquence observée depuis 1968 ; × 1,5 : un choc sur deux de plus.</div></div>
-      <div class="f"><label>Prévention (alerte canicule, vaccination)</label>${rng("s-prev", 0, 50, 10, 0)}<div class="hint">Réduction de la sévérité des chocs. Le Plan canicule a réduit l'effet de la chaleur d'environ 70 %.</div></div>
+      <div class="f"><label>Prévention (alerte canicule, vaccination)</label>${rng("s-prev", 0, 50, 10, 0)}<div class="hint">Réduction de la sévérité des chocs. ${D.H && D.H.temp && D.H.temp.reduc ? `Le Plan canicule a réduit l'effet de la chaleur d'environ ${nf(D.H.temp.reduc, 0)} %.` : ""}</div></div>
       <div class="sec">Réassurance</div>
       <div class="f"><label>Traité</label><select id="s-re">${opt([["none","Aucune"],["qp20","Quote-part 20 %"],["qp50","Quote-part 50 %"],["sl1","Stop-loss : priorité 110 %, portée 40 %"],["sl2","Stop-loss : priorité 120 %, portée 100 %"]], "none")}</select>
         <div class="hint">Chargement du réassureur : 35 % de la prime pure ; coût du capital : 6 % (marge de risque Solvabilité II).</div></div>
@@ -1927,7 +1955,8 @@ RENDER.route = () => {
       `<b>Saison :</b> la route culmine en <b>été</b> (×${nf(Math.max(...J.saison), 2)} en juillet) quand la mortalité générale est au plus bas : pour un assureur multirisque, les deux risques se compensent en partie dans l'année.`,
       `<b>Confinement :</b> ${sgn(J.conf, 0)} % de tués en mars-mai 2020 (p < 0,001) : la fréquence suit l'exposition kilométrique, argument pour la tarification à l'usage.`,
       J.chaud != null && `<b>Chaleur :</b> les jours d'été les plus chauds comptent ${sgn(J.chaud, 0)} % de tués par rapport à un jour d'été moyen.`,
-      `<b>Ordre de grandeur :</b> la canicule de 2003 a tué en trois semaines ${nf(cmp.c03/cmp.route_an, 1)} fois plus que la route en un an.`]) + `</div>`);
+      `<b>Ordre de grandeur :</b> la canicule de 2003 a tué en trois semaines ${nf(cmp.c03/cmp.route_an, 1)} fois plus que la route en un an.`,
+      `Pour l'assureur : vie et automobile ne culminent pas à la même saison ; un portefeuille multirisque bénéficie d'une diversification naturelle dans l'année.`]) + `</div>`);
   plot("j-an", [{x:J.an, y:J.v, type:"bar", marker:{color:J.an.map(a => a === 2020 ? "#f6c9b3" : C.chaleur)}, hovertemplate:"%{x} : %{y:,.0f} tués<extra></extra>"}], {yaxis:{tickformat:",.0f"}, bargap:.2});
   plot("j-sais", [{x:MO, y:J.saison, type:"scatter", mode:"lines+markers", line:{color:C.chaleur, width:2.4}, hovertemplate:"route, %{x} : ×%{y:.2f}<extra></extra>"},
     {x:MO, y:J.saison_tot, type:"scatter", mode:"lines+markers", line:{color:C.ink, width:2.4}, hovertemplate:"toutes causes, %{x} : ×%{y:.2f}<extra></extra>"}],

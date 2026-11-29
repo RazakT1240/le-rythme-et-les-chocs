@@ -17,6 +17,7 @@ par analyse.py : elle est laissée vide (la moyenne nationale n'existe que pour 
 """
 from __future__ import annotations
 
+import json
 import shutil
 import sys
 from pathlib import Path
@@ -63,6 +64,8 @@ def temperatures() -> None:
     dep.to_csv(OUT / "temperature_departements.csv", sep=";", index=False)
     src = pd.read_parquet(table("temperature_jour.parquet"), columns=["dep", "source"])
     proxy = sorted(src.loc[src["source"] != "open_meteo", "dep"].astype(str).unique())
+    # lu par src/analyse.py : badge « provisoire » sur les pages qui utilisent la température
+    (OUT / "temperature_statut.json").write_text(json.dumps({"proxy": proxy}), encoding="utf-8")
     print(f"températures : nationale {len(nat)} jours, départementale {len(dep)} lignes"
           + (f" ; PROVISOIRE, départements approchés par leurs voisins : {' '.join(proxy)}" if proxy else ""))
 
