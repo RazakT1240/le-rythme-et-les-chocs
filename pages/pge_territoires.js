@@ -2,7 +2,12 @@
 const QCOL = ["#8f3a34","#c0645a","#d8b4a6","#8fb0cf","#3e6aa8"], QLAB = ["Q1 modestes","Q2","Q3","Q4","Q5 aisés"];
 RENDER.territoires = () => {
   const G = D.G;
-  app("territoires", head("territoires", "La géographie de la mortalité : un gradient nord-sud et social", "À âge égal, où meurt-on davantage, et pourquoi ?"));
+  // titre calculé (G3) : gradient nord-sud (latitude) et social (pauvreté), chacun affirmé seulement s'il est significatif
+  const NS = (D.G && D.G.nord_sud) || {}, PV = (D.G && D.G.cor && D.G.cor.pauv) || {};
+  const ns = NS.p < .05 && NS.rho > 0, so = PV.p < .05 && PV.rho > 0;
+  const TT = ns && so ? "La géographie de la mortalité : un gradient nord-sud et social" : ns ? "La géographie de la mortalité : un gradient nord-sud"
+    : so ? "La géographie de la mortalité suit d'abord le niveau social" : "La mortalité varie d'un département à l'autre, sans gradient simple";
+  app("territoires", head("territoires", TT, "À âge égal, où meurt-on davantage, et pourquoi ?"));
   app("territoires", `<div class="miss" style="border-style:solid"><b>À lire avant les SMR</b>Les décès sont comptés dans le département où ils surviennent, pas dans celui du domicile : une partie des écarts de SMR reflète l'implantation des hôpitaux. On lit donc ces cartes comme des contrastes indicatifs, et les excès pendant les chocs (écart à la mortalité habituelle du même département) comme le signal le plus fiable.</div>`);
   if (!ok("G")){ app("territoires", `<div id="g-x"></div>`); miss("g-x"); return; }
   const cor = G.cor || {};
@@ -47,6 +52,7 @@ RENDER.territoires = () => {
   } else { miss("g-pipe"); }
   const q = G.quartiles;
   $("#g-ins").innerHTML = ins([
+    NS.rho != null && `<b>Nord-sud :</b> la mortalité à âge égal monte avec la latitude (corrélation de rang ρ = ${nf(NS.rho, 2)}, p = ${nf(NS.p, 3)}) : SMR moyen de ${nf(NS.smr_nord, 1)} dans la moitié nord des départements, ${nf(NS.smr_sud, 1)} dans la moitié sud.`,
     G.smr && `<b>À âge et sexe égaux,</b> le SMR va de ${nf(G.k.smr_min, 0)} (${G.k.dep_min}) à ${nf(G.k.smr_max, 0)} (${G.k.dep_max}). Les valeurs isolées peuvent refléter un grand hôpital, les décès étant comptés au lieu de décès.`,
     `<b>Géographie :</b> I de Moran = ${nf(G.moran.I, 2)} (p = ${nf(G.moran.p, 3)}). ${G.moran.p < .05 ? "La surmortalité forme des grappes régionales (Nord et Hauts-de-France au-dessus, Ouest francilien et Alpes en dessous) : voir la carte LISA." : ""}`,
     cor.pauv && `<b>Social :</b> le SMR croît avec le taux de pauvreté (ρ = ${nf(cor.pauv.rho, 2)}, p = ${nf(cor.pauv.p, 3)})${q ? ` ; SMR moyen de ${nf(q["0"], 0)} dans le quart des départements les plus modestes contre ${nf(q["3"], 0)} dans le quart le plus aisé` : ""}.`,

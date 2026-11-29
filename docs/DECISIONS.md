@@ -23,5 +23,5 @@ Format : décision — justification. Les plus récentes en bas.
 - Pas de ruff (dépendance non installée, à accepter par l'utilisateur) ; tests pytest + `node --check` à la place.
 
 ## Constats contraires ou non vérifiés (G3)
-- **Territoires** : le titre parle d'un « gradient nord-sud » ; aucune mesure de latitude n'est calculée, c'est invérifiable en l'état. Le volet « social » est mesuré (ρ SMR-pauvreté = 0,21, p = 0,04). À calculer ou à retirer du titre.
+- **Territoires** : gradient nord-sud **calculé** (latitude du centre de chaque département) : ρ SMR-latitude = 0,30, p = 0,003 ; SMR moyen 102,3 au nord contre 96,5 au sud. Le titre est désormais conditionné aux deux tests (latitude, pauvreté) et vérifié par pytest.
 - **Niveau de vie** : l'écart Q1 / Q5 existe (SMR 102,3 contre 95,9) mais n'est pas monotone (Q4 = 102,8). Le titre reste défendable ; le texte doit le dire.

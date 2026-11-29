@@ -97,6 +97,9 @@ def test_titres_messages(D):
     assert i["top"][0]["pt"] < i["seuil"] and i["cum"]["pt_max_an"] < i["seuil"], "Solvabilité II : « aucun choc n'atteint le choc annuel »"
     assert D["N"]["temp"]["rho"] > 0 and abs(D["N"]["mort"]["rho"]) < D["N"]["temp"]["rho"], "CatNat : « pas au même moment que la mortalité »"
     assert D["S"]["k"]["exc_cov"] > 0, "Santé : « un choc de mortalité est un choc de dépense »"
+    ns, pv = D["G"]["nord_sud"], D["G"]["cor"]["pauv"]
+    assert ns["p"] < 0.05 and ns["rho"] > 0 and ns["smr_nord"] > ns["smr_sud"], "Territoires : « gradient nord-sud »"
+    assert pv["p"] < 0.05 and pv["rho"] > 0, "Territoires : gradient « social »"
     q = D["R"]["quint"]["smr"]["m"]
     assert q[0] > q[-1], "Niveau de vie : « pèse sur la mortalité structurelle »"
 

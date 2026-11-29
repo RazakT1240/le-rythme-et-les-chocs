@@ -764,6 +764,23 @@ def axe_G():
                 ok_ = x.notna() & ind.smr.notna()
                 rho, pv = stats.spearmanr(x[ok_], ind.smr[ok_])
                 cor[c] = dict(rho=r(rho, 2), p=r(pv, 4))
+        # gradient nord-sud : latitude du centre de chaque département (moyenne des sommets de son contour)
+        gj = D / "departements.geojson" if (D / "departements.geojson").exists() else HERE / "geo" / "departements.geojson"
+        lat = {}
+        for f in json.loads(Path(gj).read_text(encoding="utf-8"))["features"]:
+            g_ = f["geometry"]
+            polys = g_["coordinates"] if g_["type"] == "MultiPolygon" else [g_["coordinates"]]
+            pts = [pt for poly in polys for pt in poly[0]]
+            lat[f["properties"]["code"]] = float(np.mean([pt[1] for pt in pts]))
+        la = pd.Series(lat).reindex(ind.index)
+        ok_ = la.notna() & ind.smr.notna()
+        rho, pv = stats.spearmanr(la[ok_], ind.smr[ok_])
+        cor["lat"] = dict(rho=r(rho, 2), p=r(pv, 4))
+        nord = ind.smr[ok_][la[ok_] >= la[ok_].median()].mean()
+        sud = ind.smr[ok_][la[ok_] < la[ok_].median()].mean()
+        out["nord_sud"] = dict(rho=r(rho, 2), p=r(pv, 4), smr_nord=r(nord, 1), smr_sud=r(sud, 1), n=int(ok_.sum()))
+        ind["lat"] = la
+        out["ind"]["lat"] = {k: r(v, 2) for k, v in la.items() if pd.notna(v)}
         out["cor"] = cor
     if "niv" in ind and has_dec and ind.niv.notna().sum() > 40:
         q = pd.qcut(ind.niv, 4, labels=False)
