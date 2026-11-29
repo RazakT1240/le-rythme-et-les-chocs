@@ -3,7 +3,11 @@ const D = /*__DATA__*/null;
 const METHODO_HTML = /*__METHODO__*/"";
 const $ = (s, el=document) => el.querySelector(s);
 const $$ = (s, el=document) => [...el.querySelectorAll(s)];
-const nf = (x, k=0) => (x == null || isNaN(x)) ? "–" : Number(x).toLocaleString("fr-FR", {minimumFractionDigits:k, maximumFractionDigits:k});
+// format unique des nombres : espace insécable pour les milliers (l'espace fine U+202F ne s'affiche pas dans toutes les polices),
+// vrai signe moins, pas de « −0 »
+const nf = (x, k=0) => { if (x == null || x === "" || isNaN(x)) return "–";
+  const t = Number(x).toLocaleString("fr-FR", {minimumFractionDigits:k, maximumFractionDigits:k}).replace(/ /g, " ");
+  return /^-0(,0*)?$/.test(t) ? t.slice(1) : t.replace(/^-/, "−"); };
 const sgn = (x, k=0) => (x > 0 ? "+" : "") + nf(x, k);
 const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const C = {};
@@ -336,7 +340,22 @@ const ins = (arr, t="À retenir") => { arr = arr.filter(Boolean);
   return (as.length ? `<div class="ins assur rv"><h4>Pour l'assureur</h4>${insList(as)}</div>` : "") +
     (rt.length ? `<div class="ins rv${as.length ? " mt" : ""}"><h4>${t}</h4>${insList(rt)}</div>` : ""); };
 const trend = v => { const t = String(v).trim(); return /^\+/.test(t) ? `<span class="tr" title="hausse">${icon("up")}</span>` : /^[−-]\d/.test(t) ? `<span class="tr" title="baisse">${icon("down")}</span>` : ""; };
-const kpis = arr => `<div class="kp">${arr.map(([v, l, a]) => `<div class="kpi rv ${a ? "ac" : ""}"><b>${v}${trend(v)}</b><span>${l}</span></div>`).join("")}</div>`;
+// Cartes KPI (inspiration « Risque routier ») : [valeur, libellé, vedette, options]
+// options : {lire, assur} -> carte retournable (verso « Comment le lire » / « Pour l'assureur ») ;
+//           sp : série pour la mini-courbe ; d : [texte, sens] variation (sens f = favorable, d = défavorable, n = neutre)
+const kpis = (arr, notes) => { let N = []; try { N = notes ? notes() : []; } catch(e) {}
+  return `<div class="kp">${arr.map(([v, l, a, o = {}], i) => { o = Object.assign({}, N[i] || {}, o);
+  const flip = !!(o.lire || o.assur), na = v == null || v === "–";
+  const recto = `<b>${na ? "—" : v}${na ? "" : trend(v)}</b><span>${na ? "Donnée indisponible" : l}</span>` +
+    (o.d && !na ? `<em class="kd ${o.d[1] || "n"}">${o.d[0]}</em>` : "") + (o.sp && !na ? spark(o.sp, a ? "#ffffff" : (C.accent)) : "") +
+    (flip ? `<i class="kt" aria-hidden="true">${icon("repeat")}</i>` : "");
+  if (!flip) return `<div class="kpi rv ${a ? "ac" : ""}">${recto}</div>`;
+  const verso = (o.lire ? `<h5>Comment le lire</h5><p>${o.lire}</p>` : "") + (o.assur ? `<h5>Pour l'assureur</h5><p>${o.assur}</p>` : "");
+  return `<div class="kpi kflip rv ${a ? "ac" : ""}" tabindex="0" role="button" aria-pressed="false" aria-label="${String(na ? "Donnée indisponible" : v + " " + l).replace(/<[^>]+>/g, "").replace(/"/g, "&quot;")}. Retourner la carte pour l'explication.">
+    <div class="kin"><div class="kfa">${recto}</div><div class="kfa kba">${verso}</div></div></div>`; }).join("")}</div>` };
+// retournement : survol (CSS), clic, Entrée / Espace
+document.addEventListener("click", e => { const k = e.target.closest(".kflip"); if (k){ k.classList.toggle("on"); k.setAttribute("aria-pressed", k.classList.contains("on")); } });
+document.addEventListener("keydown", e => { const k = e.target.closest && e.target.closest(".kflip"); if (k && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); k.click(); } });
 function miss(id, txt){ const el = document.getElementById(id); if (el) el.outerHTML = `<div class="miss"><b>Données à collecter</b>${txt || "Relancer <code>recuperer_donnees.py</code> puis reconstruire le tableau de bord."}</div>`; }
 const P = id => $("#p-" + id);
 const app = (id, html) => P(id).insertAdjacentHTML("beforeend", html);

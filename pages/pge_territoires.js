@@ -7,7 +7,7 @@ RENDER.territoires = () => {
   if (!ok("G")){ app("territoires", `<div id="g-x"></div>`); miss("g-x"); return; }
   const cor = G.cor || {};
   app("territoires", kpis([[G.smr ? nf(G.k.smr_max, 0) : "–", "SMR le plus élevé : " + G.k.dep_max, 1], [G.smr ? nf(G.k.smr_min, 0) : "–", "SMR le plus bas : " + G.k.dep_min],
-    [nf(G.moran.I, 2), `I de Moran (p = ${nf(G.moran.p, 3)})`], [cor.pauv ? "ρ = " + nf(cor.pauv.rho, 2) : "–", "corrélation SMR - taux de pauvreté"]]) +
+    [nf(G.moran.I, 2), `I de Moran (p = ${nf(G.moran.p, 3)})`], [cor.pauv ? "ρ = " + nf(cor.pauv.rho, 2) : "–", "corrélation SMR - taux de pauvreté"]], KN.territoires) +
     `<div class="card rv"><h3>Carte interactive des départements</h3><p class="s">Choisissez un thème puis un indicateur ; survolez un département pour le détail</p><div id="g-map"></div></div>
     <div class="g g3 mt">${card("g-cor", "Qu'est-ce qui accompagne la surmortalité ?", "Corrélations de rang (Spearman) avec le SMR, 96 départements", "ch")}
     ${card("g-sc", "Pauvreté et surmortalité", "Chaque point est un département ; couleur : température estivale", "ch")}

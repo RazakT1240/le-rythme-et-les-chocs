@@ -5,7 +5,7 @@ RENDER.ete = () => {
   if (!ok("F")){ app("ete", `<div id="f-x"></div>`); miss("f-x"); return; }
   const T = F.temp;
   app("ete", kpis([[nf(F.ete[F.an.indexOf(2003)]), "décès en excès de juin à septembre 2003", 1], [nf(F.ete[F.an.indexOf(2022)]), "en 2022"],
-    [T ? nf(T.j_apres, 1) + " j" : "–", T ? `de chaleur extrême par an depuis 2004 (${nf(T.j_avant, 1)} avant)` : "jours de chaleur extrême"], [T ? sgn(T.tendance, 2) + " °C" : "–", "réchauffement de l'été moyen par décennie"]]) +
+    [T ? nf(T.j_apres, 1) + " j" : "–", T ? `de chaleur extrême par an depuis 2004 (${nf(T.j_avant, 1)} avant)` : "jours de chaleur extrême"], [T ? sgn(T.tendance, 2) + " °C" : "–", "réchauffement de l'été moyen par décennie"]], KN.ete) +
     `<div class="g g21">${card("f-ete", "Surmortalité de juin à septembre, chaque année", "Somme des écarts à la référence ; couleur vive : après le Plan canicule", "ch lg")}
     ${card("f-share", "Part de la chaleur dans les chocs", "Excès des épisodes de chaleur / total, par décennie", "ch lg")}</div>
     <div class="g g2 mt">${card("f-days", "Jours de chaleur extrême par an", "Température nationale au-dessus du 99e centile estival 1968-1997", "ch")}

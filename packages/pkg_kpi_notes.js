@@ -1,0 +1,60 @@
+// ================================================================ VERSO DES CARTES KPI
+// Une entrée par page du fil principal, une note par carte, dans l'ordre des cartes.
+// Règle : aucun chiffre au verso (les chiffres sont au recto, calculés depuis les données) ; sp = série de la mini-courbe.
+const KN = {
+  tendance: () => [
+    {sp:D.T.long.n.slice(D.T.long.an.indexOf(2004)), lire:"Décès de 2025 rapportés à ceux de 2004, année du point bas de la série.",
+     assur:"Un portefeuille qui vieillit voit ses sinistres monter mécaniquement : ce n'est pas, à lui seul, un signal de dérive du risque."},
+    {sp:D.T.taux.std, lire:"Taux de mortalité recalculé comme si la population avait gardé la structure par âge et par sexe de 2025 : il ne reste que l'évolution du risque.",
+     assur:"C'est l'indicateur à suivre pour juger d'une dérive de mortalité, pas le nombre de décès."},
+    {lire:"Part de la hausse due au seul glissement de la pyramide des âges, d'après la décomposition exacte de Das Gupta.",
+     assur:"L'effet va durer : les générations nombreuses de l'après-guerre arrivent aux grands âges."},
+    {lire:"Décès qui auraient eu lieu en 2025 si les taux par âge étaient restés ceux de 2004.",
+     assur:"Ce gain de longévité est favorable à l'assureur décès et coûteux pour l'assureur de rentes viagères."}],
+  rythme: () => [
+    {sp:D.A.prof["2025"], lire:"Facteur saisonnier de la mortalité attendue au plus fort de l'hiver, comparé à la moyenne de l'année.",
+     assur:"Le risque décès se concentre en décembre-février : une tarification annuelle lisse le masque."},
+    {lire:"Même facteur au point bas de l'année, en fin d'été.",
+     assur:"Les mois creux compensent l'hiver dans le résultat annuel, pas dans la trésorerie mois par mois."},
+    {sp:D.A.amp_dec.v, lire:"Mois le plus meurtrier divisé par le mois le plus calme ; la mini-courbe suit les décennies.",
+     assur:D.A.k.amp20 > D.A.k.ampmin ? "L'écart se creuse de nouveau : la saison redevient un facteur de pilotage." : "L'écart reste au plus bas : la saison pèse moins qu'autrefois."},
+    {lire:"Part des décès de l'année survenus pendant les trois mois d'hiver, sur la dernière décennie.",
+     assur:"Provisions et réassurance gagnent à être calibrées sur l'hiver plutôt que sur la moyenne."}],
+  chocs: () => [
+    {sp:D.E && D.E.dec ? D.E.dec.dec.map((_, i) => ["hiver","chaleur","covid","autre"].reduce((s, t) => s + D.E.dec[t][i], 0)) : null,
+     lire:"Épisodes où les décès dépassent durablement la mortalité attendue (règle de détection en note explicative) ; la mini-courbe suit les décennies.",
+     assur:"Chaque choc devient un scénario chiffrable : durée, ampleur et cause."},
+    {lire:"Part des épisodes d'hiver dans l'ensemble des décès en excès des chocs.",
+     assur:"Le risque de choc reste d'abord un risque d'hiver, devant la chaleur."},
+    {lire:"Part de la grippe dans les décès que le modèle attribue à la grippe, au froid, à la chaleur et au Covid-19.",
+     assur:"La couverture vaccinale des assurés âgés pèse directement sur la sinistralité d'hiver."},
+    {lire:"Risque de décès un jour d'été cinq degrés au-dessus de la normale, cumulé sur les jours suivants (modèle à retards distribués).",
+     assur:"Un scénario de canicule s'exprime en écart à la normale : chaque degré compte."}],
+  territoires: () => [
+    {lire:"Mortalité du département à âge et sexe égaux, base 100 = France. Calculé par département de décès : l'implantation des hôpitaux la gonfle.",
+     assur:"À âge égal, le territoire reste un facteur de tarification, à manier avec cette réserve."},
+    {lire:"Le département le moins exposé, même indicateur.",
+     assur:"L'écart entre les extrêmes mesure ce que vaut une segmentation géographique."},
+    {lire:"Indique si les départements voisins se ressemblent : proche de zéro, le hasard ; positif, des grappes régionales.",
+     assur:"Des grappes concentrent le risque : la diversification géographique d'un portefeuille compte."},
+    {lire:"Corrélation de rang entre la mortalité à âge égal et le taux de pauvreté des départements.",
+     assur:"Le niveau de vie local renseigne sur la mortalité de base, sans prouver une causalité."}],
+  ete: () => [
+    {sp:D.F.ete, lire:"Somme des écarts à la mortalité attendue de juin à septembre ; la mini-courbe suit chaque été.",
+     assur:"L'été 2003 reste l'étalon du scénario canicule de l'ORSA."},
+    {lire:"Même mesure pour l'été 2022.",
+     assur:"Les étés récents rappellent que 2003 n'est pas un accident isolé."},
+    {sp:D.F.temp && D.F.temp.jours ? D.F.temp.jours.v : null, lire:"Jours où la température nationale dépasse le seuil de chaleur extrême, en moyenne par an.",
+     assur:"L'exposition à la chaleur augmente : elle doit entrer dans les scénarios."},
+    {lire:"Tendance de la température moyenne de l'été, par décennie.",
+     assur:"Une tendance de fond, pas un aléa : elle concerne les hypothèses de long terme."}],
+  solva: () => [
+    {lire:"Décès qu'ajouterait le choc catastrophe de la formule standard, appliqué à la population de 2025.",
+     assur:"L'ordre de grandeur que la formule standard demande de supporter en une année."},
+    {lire:"Pire charge annuelle sur deux cents ans, d'après le modèle collectif ajusté sur les chocs observés.",
+     assur:"À comparer au choc réglementaire pour juger de sa prudence."},
+    {lire:"Excès de décès de la pire année Covid, exprimé en points de taux de mortalité.",
+     assur:"Un choc qui dure se mesure année par année : il relève du risque de mortalité, pas du choc catastrophe."},
+    {lire:"Canicule d'intensité 2003 appliquée à la population de 2026, plus âgée.",
+     assur:"Le vieillissement suffit à alourdir le même choc."}],
+};

@@ -5,7 +5,7 @@ RENDER.solva = () => {
   if (!ok("I")){ app("solva", `<div id="i-x"></div>`); miss("i-x"); return; }
   const g = I.gpd, O = I.orsa;
   app("solva", kpis([[nf(I.deces_choc), "décès représentés par le choc SII de 0,15 pt (population 2025)"], [nf(g.var995, 0), `décès / 100 000 : VaR 99,5 % annuelle (IC ${nf(g.var_lo, 0)}-${nf(g.var_hi, 0)})`],
-    [nf(I.cum.pt_max_an, 2) + " pt", `Covid-19, pire année (2020-2022) : ${(I.cum.pt_max_an < .15 ? "sous le" : "au-dessus du")} choc annuel de 0,15 pt`, 1], [nf(O.s2), "décès : canicule 2003 rejouée en 2026 (avec vieillissement)"]]) +
+    [nf(I.cum.pt_max_an, 2) + " pt", `Covid-19, pire année (2020-2022) : ${(I.cum.pt_max_an < .15 ? "sous le" : "au-dessus du")} choc annuel de 0,15 pt`, 1], [nf(O.s2), "décès : canicule 2003 rejouée en 2026 (avec vieillissement)"]], KN.solva) +
     `<div class="g g2">${card("i-sii", "Chocs observés et choc catastrophe Solvabilité II", "Décès en excès en points de taux de mortalité", "ch lg", legend([[C.hiver,"Hiver"],[C.chaleur,"Chaleur"],[C.covid,"Covid-19"]]))}
     ${card("i-gpd", "Modèle collectif Poisson × GPD : charge annuelle des chocs", "200 000 années simulées ; trait rouge : choc SII (150 / 100 000)", "ch lg")}</div>
     <div class="g g2 mt"><div class="card rv"><h3>Scénario ORSA « canicule 2003 en 2026 »</h3><p class="s">Réglez votre portefeuille : le coût se recalcule</p>

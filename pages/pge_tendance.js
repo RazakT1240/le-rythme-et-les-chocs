@@ -4,7 +4,7 @@ RENDER.tendance = () => {
   if (!ok("T")){ app("tendance", `<div id="t-x"></div>`); miss("t-x", "Nécessite les résultats du projet (tendance) : relancer scripts/preparer_donnees.py."); return; }
   const T = D.T, k = T.k, d = T.decomp;
   app("tendance", kpis([["+" + nf(k.hausse_deces, 0) + " %", `de décès entre 2004 et 2025 (${nf(d.d04)} → ${nf(d.d25)})`, 1], [nf(k.baisse_risque, 0) + " %", "de risque individuel (taux standardisé, structure 2025)"],
-    ["+" + nf(d.structure), "décès dus au seul vieillissement"], [nf(d.risque), "décès « évités » par la baisse du risque"]]) +
+    ["+" + nf(d.structure), "décès dus au seul vieillissement"], [nf(d.risque), "décès « évités » par la baisse du risque"]], KN.tendance) +
     `<div class="g g21">${card("t-casc", "D'où viennent les " + nf(d.var) + " décès supplémentaires ?", "Décomposition exacte de Das Gupta, 2004 → 2025, France métropolitaine (classes de 5 ans, par sexe)")}
     ${card("t-e0", "Espérance de vie à la naissance", "Table du moment, France métropolitaine ; 2025 provisoire", "ch", legend([[C.hiver,"Femmes"],[C.accent,"Hommes"]]))}</div>
     <div class="g g2 mt">${card("t-dec", "Le nombre de décès monte…", "Décès annuels, France métropolitaine (Insee, T1DEC)")}
