@@ -7,8 +7,9 @@ RENDER.tendance = () => {
     ["+" + nf(d.structure), "décès dus au seul vieillissement"], [nf(d.risque), "décès « évités » par la baisse du risque"]], KN.tendance) +
     `<div class="g g21">${card("t-casc", "D'où viennent les " + nf(d.var) + " décès supplémentaires ?", "Décomposition exacte de Das Gupta, 2004 → 2025, France métropolitaine (classes de 5 ans, par sexe)")}
     ${card("t-e0", "Espérance de vie à la naissance", "Table du moment, France métropolitaine ; 2025 provisoire", "ch", legend([[C.hiver,"Femmes"],[C.accent,"Hommes"]]))}</div>
-    <div class="g g2 mt">${card("t-dec", "Le nombre de décès monte…", "Décès annuels, France métropolitaine (Insee, T1DEC)")}
-    ${card("t-std", "… mais le risque baisse", "Taux standardisé pour 1 000 (structure par âge et sexe de 2025) et taux brut ; 1997 exclu (fichier incomplet)", "ch")}</div><div class="mt">` +
+    <div class="g g3 mt">${card("t-dec", "Le nombre de décès monte…", "Décès annuels, France métropolitaine (Insee, T1DEC)")}
+    ${card("t-std", "… mais le risque baisse", "Taux standardisé pour 1 000 (structure par âge et sexe de 2025) et taux brut ; 1997 exclu (fichier incomplet)", "ch")}
+    ${card("t-jg", `Le risque de ${T.taux.an[T.taux.an.length - 1]} face à celui de 2004`, "Taux standardisé pour 1 000 ; trait : niveau de 2004", "gx-box")}</div><div class="mt">` +
     ins([`<b>Tendance :</b> les décès augmentent de <b>+${nf(k.hausse_deces, 0)} %</b> depuis 2004, mais à structure par âge égale le taux de mortalité <b>baisse de ${nf(-k.baisse_risque, 0)} %</b> (${nf(k.std04, 1)} → ${nf(k.std25, 1)} ‰).`,
       `[[hausse]]<b>Vieillissement :</b> l'arrivée des générations nombreuses aux grands âges ajoute <b>${nf(d.structure)}</b> décès ; la croissance de la population en ajoute <b>${nf(d.taille)}</b> ; la baisse du risque en retire <b>${nf(-d.risque)}</b>.`,
       `[[info]]<b>Robustesse :</b> le découpage des âges change l'effet de structure (${d.sens.map(x => nf(x.structure)).join(" à ")}), jamais le sens du résultat ; avec la structure de 2004 comme référence, la baisse du risque est de ${nf(-k.baisse_risque_ref2004, 0)} %.`,
@@ -30,5 +31,7 @@ RENDER.tendance = () => {
     {yaxis:{title:T_("décès"), range:[480000, Math.max(...L.n.slice(i0)) * 1.04], tickformat:",.0f"}, bargap:.15});
   plot("t-e0", ["F", "H"].map((sx, i) => ({x:T.e0[sx].an, y:T.e0[sx].v, type:"scatter", mode:"lines", line:{color:[C.hiver, C.accent][i], width:2.2}, name:sx === "F" ? "Femmes" : "Hommes",
     hovertemplate:"%{x} : %{y:.1f} ans<extra>" + (sx === "F" ? "Femmes" : "Hommes") + "</extra>"})), {yaxis:{title:T_("années")}, showlegend:false, hovermode:"x unified"});
+  { const tx = T.taux, v = tx.std[tx.std.length - 1], r04 = tx.std[tx.an.indexOf(2004)];
+    jauge("t-jg", v, {min:0, max:Math.ceil(Math.max(v, r04) * 1.25), ref:r04, refCourt:"2004", refLab:"taux standardisé de 2004", fmt:x => nf(x, 1) + " ‰", lab:"décès pour 1 000, à âge égal", basEstMauvais:true, nom:"taux standardisé"}); }
 };
 
