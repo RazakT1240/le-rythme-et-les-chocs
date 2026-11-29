@@ -285,8 +285,9 @@ const REG = {};
 function plot(id, tr, lay, opt={}){
   const el = typeof id === "string" ? document.getElementById(id) : id; if (!el) return;
   const L = LAY(lay), page = el.closest(".page").id.slice(2);
+  el._r0 = {x:L.xaxis && L.xaxis.range ? [...L.xaxis.range] : null, y:L.yaxis && L.yaxis.range ? [...L.yaxis.range] : null};   // échelle d'origine (filtre de période)
   Plotly.newPlot(el, tr, L, CFG); try { menuGraphique(el); } catch(e) {}
-  if (NOANIM || opt.static) return;
+  if (NOANIM || opt.static){ try { appliquerPeriode(el); } catch(e) {} return; }
   // état initial : séries ramenées à la ligne de base, axes figés, puis animation à l'apparition
   const fl = el._fullLayout, fix = k => fl[k] && fl[k].range ? {range:[...fl[k].range], autorange:false} : {};
   const L2 = Object.assign({}, L, {xaxis:Object.assign({}, L.xaxis, fix("xaxis")), yaxis:Object.assign({}, L.yaxis, fix("yaxis"))});
@@ -303,9 +304,9 @@ function plot(id, tr, lay, opt={}){
 }
 function animatePage(id){
   (REG[id] || []).forEach((p, i) => setTimeout(() => {
-    if (p.fade){ p.el.style.transition = "opacity .7s"; p.el.style.opacity = 1; return; }
+    if (p.fade){ p.el.style.transition = "opacity .7s"; p.el.style.opacity = 1; try { appliquerPeriode(p.el); } catch(e) {} return; }
     Plotly.animate(p.el, {data:p.tr, traces:p.tr.map((_, k) => k), layout:{}}, {transition:{duration:950, easing:"cubic-in-out"}, frame:{duration:950, redraw:false}})
-      .then(() => Plotly.react(p.el, p.tr, p.L, CFG));
+      .then(() => Plotly.react(p.el, p.tr, p.L, CFG)).then(() => { try { appliquerPeriode(p.el); } catch(e) {} });
   }, 160 + i * 110));
   REG[id] = [];
   $$(".needle", P(id)).forEach(spin);
