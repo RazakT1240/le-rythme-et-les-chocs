@@ -194,6 +194,11 @@ def _lab(row):
 
 EP[["libelle", "typ"]] = EP.apply(lambda q: pd.Series(_lab(q)), axis=1)
 EP["pt"] = 100 * EP.exces / EP.debut.dt.year.map(POP)
+# exposition (G5) : excès pour 100 000 personnes exposées, pour comparer les époques à population égale
+EP["t100k"] = 1e5 * EP.exces / EP.debut.dt.year.map(POP)
+# seuils de « choc majeur » exprimés en taux : 8 000 et 1 500 décès à la population moyenne 1968-2025
+SEUIL_MAJEUR_100K = round(1e5 * 8000 / float(POP.loc[1968:2025].mean()))
+SEUIL_CHALEUR_100K = round(1e5 * 1500 / float(POP.loc[1968:2025].mean()), 1)
 EP["pic_pct"] = 100 * (EP.ratio_pic - 1)
 C03 = EP[EP.libelle == "Canicule d'août 2003"].sort_values("exces").iloc[-1]
 
@@ -296,7 +301,7 @@ def axe_B():
     out["weekly"] = dict(t=[x.strftime("%Y-%m-%d") for x in wk.index], obs=wk.obs.round().astype(int).tolist(),
                          att=wk.attendu.round().astype(int).tolist())
     out["episodes"] = [dict(lab=q.libelle, typ=q.typ, debut=str(q.debut.date()), fin=str(q.fin.date()), duree=int(q.duree),
-                            exces=round(q.exces), pct=r(q.exces_pct), pic=r(q.pic_pct), pt=r(q.pt, 4), picd=str(q.pic.date()))
+                            exces=round(q.exces), t100k=r(q.t100k, 1), pct=r(q.exces_pct), pic=r(q.pic_pct), pt=r(q.pt, 4), picd=str(q.pic.date()))
                        for q in EP.itertuples()]
     # 2) Markov caché à 3 régimes sur le log-ratio hebdomadaire observé/attendu
     lr = np.log(wk.obs / wk.attendu)
@@ -404,7 +409,9 @@ def axe_B():
                                                                 offset=np.log(d0.attendu.values[ok])).fit().deviance), 1))
     out["k"] = dict(n=len(EP), n_h=int((EP.typ == "hiver").sum()), n_c=int((EP.typ == "chaleur").sum()),
                     n_v=int((EP.typ == "covid").sum()), n_a=int((EP.typ == "autre").sum()),
-                    part_hiver=r(100 * EP[EP.typ == "hiver"].exces.sum() / EP.exces.sum()))
+                    # part de l'excès des chocs, en taux (chaque choc pèse selon sa population) : G5
+                    part_hiver=r(100 * EP[EP.typ == "hiver"].t100k.sum() / EP.t100k.sum()),
+                    part_hiver_nb=r(100 * EP[EP.typ == "hiver"].exces.sum() / EP.exces.sum()))
     return out
 
 
@@ -512,7 +519,8 @@ def axe_D():
 @axe("E")
 def axe_E():
     out = {}
-    for nom, sel in (("majeurs", EP.exces >= 8000), ("chaleur", (EP.typ == "chaleur") & (EP.exces >= 1500)),
+    out["seuils"] = dict(majeur=SEUIL_MAJEUR_100K, chaleur=SEUIL_CHALEUR_100K)
+    for nom, sel in (("majeurs", EP.t100k >= SEUIL_MAJEUR_100K), ("chaleur", (EP.typ == "chaleur") & (EP.t100k >= SEUIL_CHALEUR_100K)),
                      ("tous", EP.exces > 0)):
         t = EP[sel].sort_values("debut").debut
         gaps = (t.diff().dt.days.dropna() / 365.25).values
@@ -1181,7 +1189,8 @@ def axe_V():
         dispo=True, an=int(dernier.year), dernier=str(dernier.date()), conso=str(conso.date()), delai=DELAI_CONSOLIDATION,
         croissance=r(100 * (g - 1), 2), deces=int(R[ok].sum()), att=round(float(att[ok].sum())), exces=round(ex),
         pct=r(100 * ex / float(att[ok].sum()), 1), prec=int(prec), var_prec=r(100 * (R[ok].sum() / prec - 1), 1),
-        jour_moy=round(float(R[ok].mean())), reste=round(att_reste), estime=round(float(R[ok].sum()) + att_reste),
+        jour_moy=round(float(R[ok].mean())), reste=round(att_reste),
+        t100k=r(1e5 * float(R[ok].sum()) / float(POP[dernier.year]), 0), ex100k=r(1e5 * ex / float(POP[dernier.year]), 1), estime=round(float(R[ok].sum()) + att_reste),
         jours_reste=int(len(reste)),
         sem=dict(t=[str(x.date()) for x in sem.index], obs=L(sem.obs, 0), att=L(sem.att, 0), conso=[bool(x) for x in sem_conso]),
         ctx=dict(t=[str(x.date()) for x in ctx.index], obs=L(ctx.obs, 0), att=L(ctx.attendu, 0)),
@@ -1204,7 +1213,7 @@ def _ete_en_cours(an):
     deps = sorted(G.get("ind", {}).get(ev, {}).items(), key=lambda kv: -kv[1])[:5] if ev else []
     ag = Dm.get("ages", {}).get("ev", {}).get(q.libelle, {})
     chocs = EP.sort_values("exces", ascending=False).reset_index(drop=True)
-    return dict(lab=q.libelle, debut=str(q.debut.date()), fin=str(q.fin.date()), duree=int(q.duree), exces=round(q.exces),
+    return dict(lab=q.libelle, debut=str(q.debut.date()), fin=str(q.fin.date()), duree=int(q.duree), exces=round(q.exces), t100k=r(q.t100k, 1),
                 pic=r(q.pic_pct), picd=str(q.pic.date()), rang_choc=int(chocs.index[chocs.libelle == q.libelle][0]) + 1, n_chocs=len(chocs),
                 rang_pic=int((EP.pic_pct > q.pic_pct).sum()) + 1,
                 ete=dict(an=an, v=round(dict((a, v) for v, a in etes).get(an, 0)), rang=rang,

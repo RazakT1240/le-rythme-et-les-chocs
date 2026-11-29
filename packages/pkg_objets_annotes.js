@@ -60,7 +60,7 @@ const oaImg = (k, alt, h, cadre) => PHOTOS[k] ? `<img class="obj${cadre ? " cadr
 // libellé d'épisode : traduit par la liste de mots en anglais (les noms d'épisodes viennent des données)
 const oaLib = l => LANGUE === "en" ? libelleEN(l) : l;
 const dateFR_ = s => { const [a, m] = s.split("-"); return ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."][+m - 1] + " " + a; };
-const oaEp = t => EPS.filter(e => e.typ === t).sort((a, b) => b.exces - a.exces);
+const oaEp = t => EPS.filter(e => e.typ === t).sort((a, b) => b.t100k - a.t100k);   // classés en taux (G5)
 const oaHebdo = (d0, d1) => { const W = (D.B || {}).weekly; if (!W) return null;
   const ys = W.t.map((t, i) => t >= d0 && t <= d1 ? W.obs[i] : null).filter(v => v != null); return ys.length > 3 ? ys : null; };
 // le cœur : le pouls de la France (synthèse)
@@ -81,7 +81,7 @@ function coeurAnnote(){
     {nom:"Les chocs", media:oaImg("obj_moniteur", "Un moniteur cardiaque", 62) || img, ecg:ecg && {lab:`Décès par semaine, ${debE} → ${finE}`, val:nf(M.total / M.jours, 0) + " / jour", ys:ecg},
      tags:[{ax:.2, ay:.3, cote:"g", ty:.06, val:nf(B.n), lab:`chocs de mortalité détectés depuis ${M.debut.slice(0, 4)}`, col:C.accent},
        {ax:.3, ay:.58, cote:"g", ty:.40, val:`${nf(B.part_hiver, 0)} %`, lab:"de l'excès vient des épidémies d'hiver", col:C.hiver},
-       {ax:.6, ay:.32, cote:"d", ty:.30, val:h ? nf(h.exces) : "—", lab:h ? `décès en excès :<i> ${oaLib(h.lab)}</i>` : "Donnée indisponible", col:C.chaleur},
+       {ax:.6, ay:.32, cote:"d", ty:.30, val:h ? `${nf(h.t100k, 0)} / 100 000` : "—", lab:h ? `décès en excès :<i> ${oaLib(h.lab)} (${nf(h.exces)} décès)</i>` : "Donnée indisponible", col:C.chaleur},
        {ax:.78, ay:.62, cote:"d", ty:.66, val:nf(cvt), lab:`décès en excès en ${cv.length} vagues de Covid-19`, col:C.covid}]}];
   return objetAnnote({id:"oa-coeur", titre:"Le pouls de la France", sous:`${nf(M.total)} décès quotidiens lus comme un électrocardiogramme, ${PERIODE}${PROV}`, jeux});
 }
@@ -92,9 +92,9 @@ function virusAnnote(){
     const pos = couronne ? [[.2, .3, "g", .08], [.8, .28, "d", .08], [.2, .7, "g", .40], [.75, .74]] : [[.28, .28, "g", .08], [.82, .3, "d", .08], [.3, .62, "g", .40], [.72, .7]];
     const media = oaImg(couronne ? "obj_covid" : "obj_grippe", couronne ? "Le coronavirus SARS-CoV-2" : "Le virus de la grippe", 82) || virus3d(col, couronne);
     return {nom, media, ecg:ys && {lab:`Décès par semaine, ${d0.slice(0, 4)}-${d1.slice(0, 4)}`, val:nf(tot) + " en excès", ys, col},
-      tags:e.slice(0, 3).map((x, i) => ({ax:pos[i][0], ay:pos[i][1], cote:pos[i][2], ty:pos[i][3], val:nf(x.exces), lab:`${oaLib(x.lab)}<i> · +${nf(x.pct, 0)}\u00a0%</i>`, col}))
+      tags:e.slice(0, 3).map((x, i) => ({ax:pos[i][0], ay:pos[i][1], cote:pos[i][2], ty:pos[i][3], val:`${nf(x.t100k, 0)} / 100 000`, lab:`${oaLib(x.lab)}<i> · ${nf(x.exces)} décès · +${nf(x.pct, 0)}\u00a0%</i>`, col}))
         .concat([{ax:pos[3][0], ay:pos[3][1], cote:"d", ty:.52, val:nf(e.length), lab:`épisodes de ce type depuis ${M.debut.slice(0, 4)}`, col:C.ink2}])}; };
-  return objetAnnote({id:"oa-virus", titre:"Covid-19 et grippe : les plus gros épisodes", sous:"Les trois plus gros épisodes de chaque type, en décès en excès ; la courbe suit les décès hebdomadaires",
+  return objetAnnote({id:"oa-virus", titre:"Covid-19 et grippe : les plus gros épisodes", sous:"Les trois plus gros épisodes de chaque type, en décès en excès pour 100 000 habitants ; la courbe suit les décès hebdomadaires",
     jeux:[jeu("covid", "Covid-19", true, "2020-01-01", "2022-12-31"), jeu("hiver", "Épidémies d'hiver", false, "2014-07-01", "2017-06-30")]});
 }
 // le thermomètre : exposition et vulnérabilité (page Été)

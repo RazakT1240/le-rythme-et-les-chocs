@@ -94,3 +94,9 @@ chaque point est une phrase simple (réécrites à la main, chiffres inchangés)
 (fini les formules en miroir « Deux virus, deux profils »). Visuel : plus d'emojis (icônes au trait dans la note explicative),
 plus de petites capitales espacées, plus de pictogrammes décoratifs dans les KPI, ombres allégées. Restent volontairement
 les étiquettes « Pour l'assureur » et les trois publics de l'introduction (Société, Assureur, Régulateur).
+
+## Exposition : des taux pour 100 000 (30/11/2026)
+Les chocs sont classés et comparés en décès en excès pour 100 000 habitants (population Insee de l'année), le nombre restant
+affiché en second. Seuils du choc majeur et du choc de chaleur exprimés en taux (14 et 2,6 pour 100 000 = 8 000 et 1 500
+décès à la population moyenne 1968-2025). Conséquence : la grippe de Hong Kong 1969-70 (67 pour 100 000) passe devant
+la 2e vague de Covid-19 (53) ; part de l'hiver dans l'excès des chocs : 67,6 % en taux (66,3 % en nombre).

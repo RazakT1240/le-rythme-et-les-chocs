@@ -8,7 +8,7 @@ function veilleCarte(){
   return `<div class="card rv mt veille"><div class="vh"><div><span class="vlive" aria-hidden="true"></span><h3>${V.an} à ce jour : ${sgn(V.pct, 1)} % de décès par rapport à l'attendu</h3>
     <p class="s">Décès par semaine jusqu'au ${dateFR(V.dernier)} (dernière publication de l'Insee, provisoire). Les ${nf(V.delai)} derniers jours, pas encore complets, sont en pointillé et hors des totaux.</p></div>
     <div class="vk"><div><b>${nf(V.deces)}</b><span>décès du 1er janvier au ${dateFR(V.conso)}</span></div>
-      <div><b>${sgn(V.exces)}</b><span>par rapport à l'attendu (${sgn(V.pct, 1)} %)</span></div>
+      <div><b>${sgn(V.exces)}</b><span>par rapport à l'attendu (${sgn(V.pct, 1)} %), soit ${sgn(V.ex100k, 1)} pour 100 000 habitants</span></div>
       <div><b>${sgn(V.var_prec, 1)} %</b><span>par rapport à la même période de ${V.an - 1}</span></div></div></div>
     <div id="t-veille" class="ch"></div><div id="t-vmois" class="vmois"></div></div>`;
 }

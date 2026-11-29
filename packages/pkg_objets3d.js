@@ -32,10 +32,10 @@ function thermo3d(col){
 // bande « qui pèse dans les chocs » : un objet par cause, sa part de l'excès et le nombre d'épisodes (calculés)
 function bandeCauses(){
   const ty = [["hiver", "Épidémies d'hiver", () => virus3d(C.hiver, false)], ["chaleur", "Chaleur", () => thermo3d(C.chaleur)], ["covid", "Covid-19", () => virus3d(C.covid, true)]];
-  const tot = EPS.reduce((t, e) => t + e.exces, 0) || 1, part = t => 100 * EPS.filter(e => e.typ === t).reduce((a, e) => a + e.exces, 0) / tot;
+  const tot = EPS.reduce((t, e) => t + e.t100k, 0) || 1, part = t => 100 * EPS.filter(e => e.typ === t).reduce((a, e) => a + e.t100k, 0) / tot;   // en taux (G5)
   const tri = [...ty].sort((a, b) => part(b[0]) - part(a[0])), tete = tri[0];
   return `<div class="card rv b3d"><h3>${tete[1]} : ${nf(part(tete[0]), 0)} % de l'excès de mortalité des chocs depuis 1968</h3>
-    <p class="s">Part des décès en excès des ${nf(EPS.length)} chocs détectés, par cause ; le reste relève d'épisodes d'été sans chaleur marquée</p>
+    <p class="s">Part de l'excès des ${nf(EPS.length)} chocs détectés, en décès pour 100 000 habitants, par cause ; le reste relève d'épisodes d'été sans chaleur marquée</p>
     <div class="b3d-row">${ty.map(([t, nom, f]) => `<div class="b3d-it${t === tete[0] ? " fort" : ""}" style="--c:${C[t]}">${f()}<b>${nf(part(t), 0)} %</b><span>${nom}</span>
       <em>${nf(EPS.filter(e => e.typ === t).length)} épisodes</em></div>`).join("")}</div></div>`;
 }

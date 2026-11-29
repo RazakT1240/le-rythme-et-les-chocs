@@ -3,7 +3,7 @@
 function eteEnCours(){
   const E = D.V && D.V.ete; if (!E) return "";
   const dmy = s => s.split("-").reverse().join("/"), ag = E.ages || {}, vieux = (ag["75-84"] || 0) + (ag["85+"] || 0);
-  return `<div class="card rv mt e26"><div class="e26-h"><span class="vlive" aria-hidden="true"></span><h3>${E.lab} : ${nf(E.exces)} décès en excès, ${E.rang_pic === 1 ? "le pic le plus haut" : `le ${E.rang_pic}e pic le plus haut`} depuis ${M.debut.slice(0, 4)}</h3></div>
+  return `<div class="card rv mt e26"><div class="e26-h"><span class="vlive" aria-hidden="true"></span><h3>${E.lab} : ${nf(E.exces)} décès en excès (${nf(E.t100k, 1)} pour 100 000), ${E.rang_pic === 1 ? "le pic le plus haut" : `le ${E.rang_pic}e pic le plus haut`} depuis ${M.debut.slice(0, 4)}</h3></div>
     <p class="s">Du ${dmy(E.debut)} au ${dmy(E.fin)} ; décès ${E.ete.an} provisoires (fichier des personnes décédées), comparés à la référence ajustée sur ${M.debut.slice(0, 4)}-${AN_OFF}.</p>
     <div class="e26-g"><div class="e26-k"><b>+${nf(E.pic, 0)} %</b><span>de décès au plus fort, le ${dmy(E.picd)}</span></div>
       <div class="e26-k"><b>${nf(E.ete.v)}</b><span>décès en excès sur l'été ${E.ete.an} : ${E.ete.rang === 1 ? "le plus lourd" : `${E.ete.rang}e été le plus lourd`} depuis ${M.debut.slice(0, 4)}</span></div>

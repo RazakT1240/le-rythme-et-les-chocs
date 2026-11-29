@@ -9,7 +9,7 @@ RENDER.recurrence = () => {
     `<div class="g g3">${card("e-surv", "Durée entre deux chocs majeurs", "Survie empirique et lois ajustées", "ch", legend([[C.ink,"Empirique"],[C.accent,"Weibull"],["#c9c4bc","Exponentielle"]]))}
     ${card("e-haz", "Risque instantané après un choc", "Fonction de hasard : Weibull contre constante (exponentielle)", "ch")}
     ${card("e-dec", "Nombre de chocs par décennie", "Par type d'épisode", "ch")}</div><div class="mt">` +
-    ins([`<b>${m.n} chocs majeurs</b> (au moins 8 000 décès en excès) depuis 1968, un tous les ${nf(1/m.lam, 1)} ans en moyenne.`,
+    ins([`<b>${m.n} chocs majeurs</b> (au moins ${nf(D.E.seuils.majeur)} décès en excès pour 100 000 habitants) depuis 1968, un tous les ${nf(1/m.lam, 1)} ans en moyenne.`,
       `La loi de Weibull (k = ${nf(m.k, 2)}) ${m.p_lr < .05 ? "s'ajuste significativement mieux" : "ne s'ajuste pas significativement mieux"} que l'exponentielle (p = ${nf(m.p_lr, 3)}, AIC ${nf(m.aic_w, 1)} contre ${nf(m.aic_e, 1)}). ${m.k > 1 ? "Juste après un choc, le risque d'un nouveau choc est faible, puis il remonte : la population fragile se reconstitue." : ""}`,
       `Sachant le temps écoulé depuis le dernier choc, la probabilité d'un nouveau choc majeur dans les 12 mois est de <b>${nf(m.p12_weibull, 0)} %</b> (${nf(m.p12_poisson, 0)} % sous l'hypothèse de hasard pur) : une information directement utile au provisionnement.`,
       `Pour l'assureur : la probabilité d'un choc majeur dans l'année dépend du temps écoulé depuis le dernier ; elle peut moduler chaque année la provision pour sinistres exceptionnels au lieu d'un montant fixe.`]) + `</div>`);

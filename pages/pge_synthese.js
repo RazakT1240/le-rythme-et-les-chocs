@@ -87,16 +87,16 @@ RENDER.synthese = () => {
       const lien = `<div class="tlien rv" aria-hidden="false"><svg viewBox="0 0 300 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0,40 H70 L82,40 L92,14 L104,58 L116,6 L128,40 H180 L190,40 L198,24 L208,52 L216,40 H300"/></svg>
         <p>${(typeof PONTS !== "undefined" && PONTS.tendance) || ""}</p><span class="fl" aria-hidden="true">→</span></div>`;
       return `<div class="tpair">${part(PARTIES[0])}${lien}${part(PARTIES[1])}</div>` + PARTIES.slice(2).map(part).join(""); })()}</div>` + `
-    <div class="card rv mt"><h3>Cinquante-huit ans de chocs, une seule carte</h3><p class="s">Chaque nom est un choc de mortalité depuis 1968 ; taille = décès en excès ; couleur = type (hiver, chaleur, Covid-19). Survolez un nom pour le détail</p>
+    <div class="card rv mt"><h3>Cinquante-huit ans de chocs, une seule carte</h3><p class="s">Chaque nom est un choc de mortalité depuis 1968 ; taille = décès en excès pour 100 000 habitants ; couleur = type (hiver, chaleur, Covid-19). Survolez un nom pour le détail</p>
       ${legend([[C.hiver,"Épidémie d'hiver"],[C.chaleur,"Chaleur"],[C.covid,"Covid-19"],[C.ink2,"Autre"]])}<div id="s-nuage" class="nf"></div></div>
     <div class="g g3 mt">${card("s-pie1", "D'où vient la surmortalité ?", "Décès attribuables par cause, 1985-2025", "ch sm")}
-      ${card("s-pie2", "Quels chocs ?", `Décès en excès par type d'épisode, ${PERIODE}${PROV}`, "ch sm")}
+      ${card("s-pie2", "Quels chocs ?", `Excès pour 100 000 habitants, par type d'épisode, ${PERIODE}${PROV}`, "ch sm")}
       ${card("s-pie3", "Où va la dépense de santé ?", `Dépense courante par fonction, ${ok("S") ? D.S.last : ""}`, "ch sm")}</div>
     <div class="card rv mt"><h3>Carte de synthèse des risques par département</h3><p class="s">Filtrez par thème puis par indicateur : mortalité, chocs, exposition, socio-économie, climat, non-vie, route</p><div id="s-map"></div></div>`);
   $$(".tcard", P("synthese")).forEach(el => el.onclick = () => go(el.dataset.p));
   dessinerJauges(); oaActiver("oa-coeur");
   $$(".tcard", P("synthese")).forEach(t => { if (!t.querySelector(".spk, .tj")) t.insertAdjacentHTML("beforeend", `<span class="kpic" aria-hidden="true">${icon((PG(t.dataset.p) || {}).ic || "pulse")}</span>`); });
-  nuageFrance("s-nuage", EPS.map(e => ({t:e.lab, w:e.exces, c:e.typ === "autre" ? C.ink2 : C[e.typ], tip:`${e.lab} : ${nf(e.exces)} décès en excès, +${nf(e.pct, 0)} %`})));
+  nuageFrance("s-nuage", EPS.map(e => ({t:e.lab, w:e.t100k, c:e.typ === "autre" ? C.ink2 : C[e.typ], tip:`${e.lab} : ${nf(e.t100k, 1)} décès en excès pour 100 000 (${nf(e.exces)} décès), +${nf(e.pct, 0)} %`})));
   const pc = {chaleur:C.chaleur, froid:C.froid, grippe:C.grippe, covid:C.covid}, nm = k => k[0].toUpperCase() + k.slice(1);
   // part de chaque catégorie, en barres classées avec étiquettes directes (plus lisible qu'un anneau à 4-5 parts)
   const pie = (id, labels, values, colors) => { const tot = values.reduce((a, b) => a + Math.max(0, b), 0) || 1, o = labels.map((l, i) => i).sort((a, b) => values[a] - values[b]);
@@ -104,7 +104,7 @@ RENDER.synthese = () => {
       text:o.map(i => nf(100 * Math.max(0, values[i]) / tot, 0) + " %"), textposition:"outside", cliponaxis:false, customdata:o.map(i => values[i]),
       hovertemplate:"%{y} : %{customdata:,.0f} (%{x:.0f} %)<extra></extra>"}], {xaxis:{visible:false, range:[0, 112]}, yaxis:{automargin:true}, bargap:.35, margin:{l:8,r:16,t:6,b:6}}); };
   if (ok("B") && D.B.attrib){ const T = D.B.attrib.total, ks = Object.keys(T); pie("s-pie1", ks.map(nm), ks.map(k => T[k]), ks.map(k => pc[k])); } else miss("s-pie1");
-  if (EPS.length){ const ty = ["hiver","chaleur","covid","autre"]; pie("s-pie2", ty.map(t => TYP[t]), ty.map(t => EPS.filter(e => e.typ === t).reduce((s, e) => s + e.exces, 0)), ty.map(t => C[t])); }
+  if (EPS.length){ const ty = ["hiver","chaleur","covid","autre"]; pie("s-pie2", ty.map(t => TYP[t]), ty.map(t => EPS.filter(e => e.typ === t).reduce((s, e) => s + e.t100k, 0)), ty.map(t => C[t])); }
   if (ok("S")){ const st = D.S.struct, short = {"Soins curatifs":"Curatif","Soins de réadaptation":"Réadaptation","Soins de longue durée (santé)":"Longue durée (santé)",
       "Soins de longue durée (social)":"Longue durée (social)","Services auxiliaires (non spécifiés par fonction)":"Services auxiliaires","Biens médicaux (non spécifiés par fonction)":"Biens médicaux",
       "Soins préventifs":"Prévention","Gouvernance et administration des systèmes de santé et du financement":"Gouvernance"}, ks = Object.keys(st);

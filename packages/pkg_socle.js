@@ -425,7 +425,7 @@ const NOTES = {
     ["Modèle","Taux de compensation : part de l'excès cumulé « rendue » dans les 30, 60 et 90 jours qui suivent la fin de l'épisode."],
     ["Lecture","Si la courbe cumulée redescend après le point, une partie des décès n'a été qu'avancée. Si elle continue de monter, la surmortalité se prolonge."]]],
   recurrence:["Rythme des chocs", [["Question","Les chocs majeurs arrivent-ils au hasard, par grappes, ou à intervalles réguliers ?"],
-    ["Données","Dates de début des chocs majeurs (au moins 8 000 décès en excès) et des épisodes de chaleur."],
+    ["Données",`Dates de début des chocs majeurs (au moins ${D.E && D.E.seuils ? nf(D.E.seuils.majeur) : "—"} décès en excès pour 100 000 habitants) et des épisodes de chaleur.`],
     ["Modèle","Durées entre chocs : comparaison d'une loi exponentielle (processus de Poisson) et d'une loi de Weibull, test du rapport de vraisemblance."],
     ["Lecture","Paramètre de forme k > 1 : après un choc, le risque est d'abord faible puis remonte ; k < 1 : chocs en grappes."]]],
   ete:["Déplacement vers l'été", [["Question","Les étés deviennent-ils plus meurtriers ? Le climat change-t-il l'exposition ?"],

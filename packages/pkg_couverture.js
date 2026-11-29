@@ -18,9 +18,9 @@ function splashInit(){
     // les plus gros chocs, assez espacés pour que leurs étiquettes se lisent ; deux voisins proches (les vagues de Covid) s'empilent
     // la plus forte grippe du XXIe siècle est toujours montrée (repère récent pour le lecteur), quitte à empiler son étiquette
     // et le plus gros choc de l'année en cours (provisoire), pour montrer l'actualité
-    const big = [], fl = EPS.filter(e => e.typ === "hiver" && e.picd >= "2000").sort((a, b) => b.exces - a.exces)[0];
-    const cur = AN_FIN > AN_OFF ? EPS.filter(e => +e.picd.slice(0, 4) === AN_FIN).sort((a, b) => b.exces - a.exces)[0] : null;
-    const cand = [...EPS].sort((a, b) => b.exces - a.exces).slice(0, 10), prio = [cur, fl].filter(Boolean);
+    const big = [], fl = EPS.filter(e => e.typ === "hiver" && e.picd >= "2000").sort((a, b) => b.t100k - a.t100k)[0];
+    const cur = AN_FIN > AN_OFF ? EPS.filter(e => +e.picd.slice(0, 4) === AN_FIN).sort((a, b) => b.t100k - a.t100k)[0] : null;
+    const cand = [...EPS].sort((a, b) => b.t100k - a.t100k).slice(0, 10), prio = [cur, fl].filter(Boolean);
     [...prio, ...cand.filter(e => !prio.includes(e))].forEach(e => {
       e._f = (new Date(e.picd).getTime() - t0) / (t1 - t0); e._dy = 0;
       const v = big.filter(b => Math.abs(b._f - e._f) < .07);
@@ -33,7 +33,7 @@ function splashInit(){
       const f = e._f, i = Math.round(f * (n - 1)), ax = f < .1 ? 12 : f > .9 ? 88 : 50;   // bords : l'étiquette s'ancre vers l'intérieur
       const yv = Math.max(lo, Math.min(hi, Math.max(...r.slice(Math.max(0, i - 3), i + 4))));
       return `<div class="cv-mk" style="left:${(100 * f).toFixed(2)}%;top:${(100 * (1 - (yv - lo) / (hi - lo))).toFixed(1)}%;--c:${C[e.typ] || C.accent};transition-delay:${Math.round(delay + f * tr)}ms;--ax:-${ax}%;--ix:${ax}%;--dy:${e._dy}px">
-        <b>${e.lab}</b><span>+${nf(e.exces)} décès</span><em></em><i></i></div>`; }).join("");
+        <b>${e.lab}</b><span>${nf(e.t100k, 0)} pour 100 000 · ${nf(e.exces)} décès</span><em></em><i></i></div>`; }).join("");
     $("#cv-years").innerHTML = [1968, 1980, 1990, 2000, 2010, 2020, AN_FIN].map(a => `<span>${a}</span>`).join("");
   }
 

@@ -40,7 +40,7 @@ Références visuelles fournies : tableau de bord « Who Grows » de Gus Bavia (
 - [x] Photos d'objets réels à la place des dessins (sept objets, crédités).
 
 ## À faire — Exposition (noté le 30/11/2026)
-- [ ] Ramener les comparaisons entre époques au même niveau : exprimer les décès et les excès **pour 100 000 personnes exposées**
+- [x] Ramener les comparaisons entre époques au même niveau : exprimer les décès et les excès **pour 100 000 personnes exposées**
       (population Insee par âge et sexe, déjà dans les bases, 1968-2026) au lieu des nombres bruts : classement des chocs,
       courbe de la couverture, décès annuels, nuage, veille 2026, focus été 2026, effet moisson. Règle G5.
 - [ ] En option, taux standardisés sur l'âge (retirer l'effet du vieillissement), possible à partir de 1990 (décès par âge).
