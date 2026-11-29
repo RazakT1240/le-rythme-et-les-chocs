@@ -6,10 +6,12 @@ let LANGUE = "fr"; try { LANGUE = localStorage.getItem("systole_langue") || "fr"
 const DICT_EN = /*__I18N_EN__*/{};
 const NUM_RE = /[+−\-]?\d[\d   ]*(?:,\d+)?/g;
 const normI18n = t => t.replace(/\s+/g, " ").trim().replace(NUM_RE, "§");
-const nombreEN = n => n.replace(/[   ](?=\d{3})/g, ",").replace(/[   ]+$/, "").replace(/,(\d+)$/, ".$1").replace(/(\d),(\d{1,2})(?!\d)/, "$1.$2");
+const nombreEN = n => n.trim().replace(/,(\d+)$/, ".$1").replace(/[   ](?=\d{3}(?:\D|$))/g, ",");   // décimale dabord, puis milliers
 function traduireTexte(t){
-  if (LANGUE !== "en" || !t || !/[A-Za-zÀ-ÿ]{2}/.test(t)) return t;
-  const k = normI18n(t), en = DICT_EN[k]; if (!en) return t;
+  if (LANGUE !== "en" || !t) return t;
+  const k = normI18n(t), en = DICT_EN[k];
+  // nombre seul avec une unité courte (« 32,2 M », « 0,07 pt », « ×1,33 », « +56 % ») : on convertit juste le nombre
+  if (!en){ return /\d/.test(t) && /^[^A-Za-zÀ-ÿ]*(?:[A-Za-zÀ-ÿ€‰]{1,3}\.?)?[^A-Za-zÀ-ÿ]*$/.test(t.replace(/\s+/g, " ").trim()) ? t.replace(NUM_RE, m => nombreEN(m.trim()) + (/\s$/.test(m) ? " " : "")) : t; }
   const nums = t.replace(/\s+/g, " ").trim().match(NUM_RE) || [], parts = en.split("§");
   if (parts.length - 1 !== nums.length) return t;   // nombre de nombres différent : on garde l'original
   const out = parts.reduce((a, p, i) => a + p + (i < nums.length ? nombreEN(nums[i].trim()) : ""), "");
