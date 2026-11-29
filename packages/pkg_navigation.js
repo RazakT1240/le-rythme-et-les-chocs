@@ -19,8 +19,15 @@ const PONTS = {
 const parentFil = id => { const p = PG(id); if (!p || !p.grp) return null; const g = NAV.find(n => n.g === p.grp); return g ? (g.items.find(i => FIL.includes(i.id)) || {}).id : null; };
 const lienNav = (id, sens) => id && PG(id) ? `<button class="sn-b ${sens}" onclick="go('${id}')">${sens === "prec" ? icon("menu") : ""}<span><small>${sens === "prec" ? "Scène précédente" : sens === "retour" ? "Retour à" : sens === "page" ? "Page suivante" : "Scène suivante"}</small>${PG(id).t}</span>${sens !== "prec" && sens !== "retour" ? icon("chev") : ""}</button>` : "<span></span>";
 
+// pictogramme choisi d'après le libellé du KPI (aucun emoji : icônes au trait du jeu de l'application)
+const PICTO = [[/€|coût|dépense|PIB/i, "euro"], [/route|tués sur|automobil/i, "car"], [/départ|SMR|Moran|territ|pauvret|quintile/i, "pin"],
+  [/chaleur|°C|canicule|été|température|degré/i, "thermo"], [/assur|SII|Solvabilit|capital|VaR|ORSA|réassur/i, "shield"],
+  [/choc|épisode|pic/i, "zap"], [/jour|an\b|ans\b|semaine|durée|décennie/i, "clock"], [/risque|taux|probabilit/i, "gauge"], [/décès|mort|vie/i, "heart"]];
+function pictos(id){ $$(".kpi", P(id)).forEach(k => { if (k.querySelector(".spk, .kpic")) return; const txt = k.textContent, m = PICTO.find(([re]) => re.test(txt));
+  const face = k.querySelector(".kfa") || k; face.insertAdjacentHTML("beforeend", `<span class="kpic" aria-hidden="true">${icon(m ? m[1] : (PG(id) || {}).ic || "pulse")}</span>`); }); }
 function navScene(id){
   const pg = P(id); if (!pg || pg.querySelector(".snav")) return;
+  try { pictos(id); } catch(e) {}
   const k = FIL.indexOf(id);
   let html;
   if (k >= 0){

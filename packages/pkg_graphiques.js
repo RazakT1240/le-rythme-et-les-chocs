@@ -124,7 +124,7 @@ function jauge(el, v, o){
   el = typeof el === "string" ? document.getElementById(el) : el; if (!el) return;
   const W = 260, cx = W / 2, cy = 132, R = 104, mn = o.min ?? 0, mx = o.max, t = x => Math.max(0, Math.min(1, (x - mn) / (mx - mn)));
   const P = (f, rr) => [cx - rr * Math.cos(Math.PI * f), cy - rr * Math.sin(Math.PI * f)];
-  const arc = (f0, f1, rr) => { const [x0, y0] = P(f0, rr), [x1, y1] = P(f1, rr); return `M${x0.toFixed(1)},${y0.toFixed(1)} A${rr},${rr} 0 ${f1 - f0 > .5 ? 1 : 0} 1 ${x1.toFixed(1)},${y1.toFixed(1)}`; };
+  const arc = (f0, f1, rr) => { const [x0, y0] = P(f0, rr), [x1, y1] = P(f1, rr); return `M${x0.toFixed(1)},${y0.toFixed(1)} A${rr},${rr} 0 0 1 ${x1.toFixed(1)},${y1.toFixed(1)}`; };   // un demi-cercle ne dépasse jamais 180° : petit arc
   const col = o.col || (o.ref != null && v > o.ref === !o.basEstMauvais ? C.accent : C.ink2);
   let s = `<path d="${arc(0, 1, R)}" fill="none" stroke="${C.line}" stroke-width="16" stroke-linecap="round"/>`;
   s += `<path d="${arc(0, Math.max(.005, t(v)), R)}" fill="none" stroke="${col}" stroke-width="16" stroke-linecap="round"/>`;

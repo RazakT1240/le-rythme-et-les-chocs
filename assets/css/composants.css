@@ -120,4 +120,16 @@ html body .page.shown .rv{transition-delay:var(--d,0ms)!important}
 .g.g12{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
 @media (max-width:1100px){.g.g12{grid-template-columns:1fr}}
 .gx.anneau{max-height:250px}.gx.flux{max-height:320px}.gx.jauge{max-height:190px}
+/* --- synthèse : compteurs, nuage France ; pictogrammes des KPI ----------- */
+.tcard .tj{margin:6px 0 2px}.tcard .tj .gx.jauge{max-height:150px}
+.nf{position:relative;margin:6px auto 0;max-width:760px}
+.nf .nf-fond{position:absolute;inset:0;margin:auto;display:block}
+.nf .nf-fond path{fill:var(--bg2,var(--bg));stroke:var(--surface);stroke-width:1.2}
+.nf .nf-mots{position:absolute;left:0;right:0;margin:auto;top:0}
+.nf .nf-mots span{position:absolute;font-weight:600;line-height:1;white-space:nowrap;cursor:default;font-family:"Segoe UI",system-ui,sans-serif;transition:opacity .2s}
+.nf:hover .nf-mots span{opacity:.45}.nf .nf-mots span:hover{opacity:1}
+html body .kpi,.tcard{overflow:hidden}.tcard{position:relative}
+.kpic{position:absolute;right:10px;bottom:6px;color:var(--brand,var(--accent));opacity:.13;pointer-events:none}
+.kpic .ic{width:58px;height:58px;stroke-width:1.4}
+html body .kpi.ac .kpic{color:#fff;opacity:.18}
 /* === COMPOSANTS : fin === */
