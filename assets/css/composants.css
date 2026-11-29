@@ -92,4 +92,8 @@ body.has-full{overflow:hidden}
 .gx-leg em{font-style:normal;color:var(--muted);margin-left:4px}
 .gx-cap{text-align:center;font-size:12px;color:var(--muted)}
 .card.full .gx{max-height:calc(100vh - 200px)}
+/* --- mobile -------------------------------------------------------------- */
+select{max-width:100%}
+@media (max-width:820px){.card table.t{display:block;overflow-x:auto;max-width:100%}.card table.t a{word-break:break-all}}
+@media (max-width:620px){html body .kp:has(.kflip){grid-template-columns:1fr!important}}
 /* === COMPOSANTS : fin === */
