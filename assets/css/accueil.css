@@ -1,0 +1,44 @@
+/* === ACCUEIL ET ÉQUIPE (inspiration : The World of Peaches, Gus Bavia) === */
+/* accueil : la colonne de présentation devient une grande carte sur photo, texte clair */
+html body #home .h-main{align-items:stretch}
+html body #home .h-hero{position:relative;border-radius:20px;overflow:hidden;padding:44px 44px 36px;color:#fff;
+  background:linear-gradient(180deg,rgba(24,10,8,.55),rgba(24,10,8,.82) 55%,rgba(16,7,6,.95)),var(--photo,none) center/cover no-repeat,#1c0f0c}
+html body #home .h-hero h1,html body #home .h-hero h1 em{color:#fff!important}
+html body #home .h-hero h1 em{color:#f0a497!important}
+html body #home .h-hero .h-kick{color:rgba(255,255,255,.6)!important}
+html body #home .h-hero .h-lede{color:rgba(255,255,255,.86)!important}
+html body #home .h-hero .team{border-top-color:rgba(255,255,255,.16)!important}
+html body #home .h-hero .team .lab{color:rgba(255,255,255,.55)!important}
+html body #home .h-hero .team .grp{color:#fff!important}html body #home .h-hero .team .grp span{color:#f0a497!important}
+html body #home .h-hero .btn.pri{background:#fff!important;color:#7d2018!important;border:0!important}
+html body #home .h-hero .btn.sec{background:rgba(255,255,255,.08)!important;color:#fff!important;border:1px solid rgba(255,255,255,.28)!important}
+html body #home .h-hero .h-dl,html body #home .h-hero .h-dl span{color:rgba(255,255,255,.6)!important}
+html body #home .h-hero .h-dl button{color:#fff!important;border-color:rgba(255,255,255,.28)!important;background:transparent!important}
+html body #home .h-hero .h-kpi{border-color:rgba(255,255,255,.16)!important}
+html body #home .h-hero .h-kpi div{border-color:rgba(255,255,255,.16)!important;background:transparent!important}
+html body #home .h-hero .h-kpi b{color:#fff!important}html body #home .h-hero .h-kpi span{color:rgba(255,255,255,.6)!important}
+html body #home .h-hero .h-credit{position:absolute;right:14px;bottom:10px;font-size:10px;color:rgba(255,255,255,.35)}
+/* membres : avatar + prénom, mènent à la page équipe */
+.mem .mb{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:30px;padding:4px 14px 4px 4px;
+  font-weight:500;font-size:14px;color:#fff;cursor:pointer;transition:background-color .15s ease}
+.mem .mb:hover{background:rgba(255,255,255,.16)}
+.mem .mb i{width:30px;height:30px;border-radius:50%;overflow:hidden;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:600;color:#7d2018;background:#fff}
+.mem .mb i img{width:100%;height:100%;object-fit:cover;display:block}
+/* page équipe */
+.eq-grid{align-items:stretch}
+.eq-card{display:flex;flex-direction:column;align-items:center;text-align:center;padding:28px 20px 24px!important}
+.eq-ph{width:132px;height:132px;border-radius:50%;overflow:hidden;margin-bottom:16px;background:var(--accent-soft);display:grid;place-items:center;
+  box-shadow:0 0 0 4px var(--surface),0 0 0 5px var(--line)}
+.eq-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.eq-ph span{font-family:"Cormorant Garamond",var(--serif);font-size:44px;color:var(--accent)}
+.eq-card h3{margin:0 0 6px;font-size:19px}
+.eq-role{margin:0 0 10px;color:var(--ink);font-size:14px}
+.eq-form{margin:0 0 14px;color:var(--ink2);font-size:13px;display:flex;gap:6px;align-items:center;justify-content:center}
+.eq-form .ic{width:15px;height:15px;flex:0 0 15px}
+.eq-st{margin-top:auto;font-size:12.5px;color:var(--ink2);border-top:1px solid var(--line);padding-top:12px;width:100%}
+.eq-st b{display:inline-block;font-weight:600;color:var(--accent);margin-right:2px}
+.eq-st.recherche b{color:#15803d}
+.eq-st span{display:block;margin-top:4px;color:var(--muted)}
+.eq-li{margin-top:12px;font-size:12.5px;color:var(--accent)}
+@media (max-width:820px){html body #home .h-hero{padding:28px 20px}}
+/* === ACCUEIL ET ÉQUIPE : fin === */

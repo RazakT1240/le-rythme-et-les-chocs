@@ -50,6 +50,7 @@ const IC = {
   chev:"M9 6l6 6-6 6",
   menu:"M15 6l-6 6 6 6",
   dl:"M12 3v12M7 10l5 5 5-5M4 21h16",
+  users:"M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 20v-2a4 4 0 0 0-3-3.87M16 2.13a4 4 0 0 1 0 7.75",
   info:"M12 8h.01M11 12h1v5h1M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18z",
 };
 const icon = (k, cls="ic") => `<svg class="${cls}" viewBox="0 0 24 24"><path d="${IC[k]}"/></svg>`;
@@ -70,11 +71,12 @@ const NAV = [
      {id:"catnat", t:"CatNat et non-vie", ic:"warn", ax:"N", ap:true}, {id:"sante", t:"Santé et coût sociétal", ic:"heart", ax:"S", ap:true}]},
   {sep:true},
   {id:"conclusion", t:"Recommandations", ic:"flag"},
-  {id:"methodo", t:"Méthodologie", ic:"sigma"}];
+  {id:"methodo", t:"Méthodologie", ic:"sigma"},
+  {id:"equipe", t:"L'équipe", ic:"users"}];
 const PAGES = NAV.flatMap(n => n.items ? n.items.map(i => Object.assign({grp:n.g, gc:n.gc}, i)) : (n.id ? [n] : []));
 const PARTS = [["Introduction",["intro"]],["Synthèse",["synthese"]],["Plus de décès, moins de risque",["tendance"]],["Le rythme",["rythme"]],
   ["Les chocs",["chocs","signature","moisson","recurrence"]],["Qui, où, avec quoi",["territoires","ete","plan","niveau","route"]],
-  ["Ce que ça coûte, et à qui",["solva","risque","catnat","sante"]],["Recommandations",["conclusion"]],["Annexe : méthodologie",["methodo"]]];
+  ["Ce que ça coûte, et à qui",["solva","risque","catnat","sante"]],["Recommandations",["conclusion"]],["Annexe : méthodologie",["methodo"]],["L'équipe",["equipe"]]];
 const PART_OF = {}; PARTS.forEach(([t, ids], i) => ids.forEach((id, j) => PART_OF[id] = {n:i + 1, t, first:j === 0}));
 const PG = id => PAGES.find(p => p.id === id);
 const AXDESC = {tendance:"Décès en hausse, risque individuel en baisse", risque:"Portefeuille, capital, réassurance", rythme:"Saisonnalité, amplitude, calendrier", chocs:"Détection et attribution des causes", signature:"Typologie automatique des épisodes",
@@ -111,6 +113,8 @@ function setTheme(k){
 const PDFS = /*__PDFS__*/{};
 // photos libres (Wikimedia Commons, NASA), intégrées par build.py ; une par page, plus l'ouverture et l'accueil
 const PHOTOS = /*__PHOTOS__*/{};
+// fiches de l'équipe (assets/equipe/equipe.json), avec leurs photos
+const EQUIPE = /*__EQUIPE__*/[];
 const photoOf = id => PHOTOS[id];   // une photo par page (clé = identifiant de la page)
 const heroAttr = id => { const p = photoOf(id); return p ? ` style="--photo:url('${p.src}')"` : ""; };
 const DOCS = {rapport:["ACTUAVIZ_DRS_rapport_complet.pdf", "Rapport complet"], note:["ACTUAVIZ_DRS_note_de_synthese.pdf", "Note de synthèse"], guide:["ACTUAVIZ_DRS_guide_utilisation.pdf", "Guide d'utilisation"]};
@@ -176,7 +180,9 @@ function thumbs(){
 // splashInit : voir packages/pkg_couverture.js
 
 // ================================================================ ACCUEIL
-["Serges", "Deselie", "Razak", "Nils"].forEach(n => $("#members").insertAdjacentHTML("beforeend", `<div><i>${n[0]}</i>${n}</div>`));
+if (PHOTOS.accueil){ $("#h-hero").style.setProperty("--photo", `url('${PHOTOS.accueil.src}')`); $("#h-credit").textContent = `Photo : ${PHOTOS.accueil.auteur}, ${PHOTOS.accueil.licence}`; }
+(EQUIPE.length ? EQUIPE : ["Serges", "Deselie", "Razak", "Nils"].map(nom => ({nom}))).forEach(m => $("#members").insertAdjacentHTML("beforeend",
+  `<button class="mb" onclick="enter('equipe')" title="${m.nom}${m.role ? " · " + m.role : ""}"><i>${m.src ? `<img src="${m.src}" alt="">` : m.nom[0]}</i>${m.nom.split(" ")[0]}</button>`));
 { let k = 0; const grps = NAV.filter(n => n.items);
   $("#home-axes").innerHTML = grps.map(g => `<div class="axgrp wide" style="--gc:${g.gc}"><div class="axgh"><i>${icon(g.ic)}</i><b>${g.g}</b><span>${g.items.filter(i => !i.ap).length} principal${g.items.filter(i => !i.ap).length > 1 ? "aux" : ""}${g.items.some(i => i.ap) ? ` · ${g.items.filter(i => i.ap).length} approf.` : ""}</span></div>
     <div class="axit">${g.items.map(i => `<button class="axi" data-p="${i.id}"><span class="n">${String(++k).padStart(2, "0")}</span><span class="tx"><b>${i.t}${i.ap ? ` <em class="apt" title="approfondissement">+</em>` : ""}</b><small>${AXDESC[i.id] || ""}</small></span><span class="go">${icon("chev")}</span></button>`).join("")}</div></div>`).join("");

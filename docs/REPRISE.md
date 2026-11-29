@@ -45,10 +45,19 @@ Python : `C:/Users/user/anaconda3/python.exe` avec `PYTHONUTF8=1`.
    Passe unslop finale (mode retouche) : voile de photo uniforme et badge « Provisoire » court sur mobile,
    signe moins typographique dans les tuiles. Choix assumés contre l'avis du skill : emojis dans la note
    explicative, mini-courbes dans les tuiles de synthèse.
+10. Inspiration Gus Bavia (The World of Peaches, champion du monde Power BI 2026) : couverture cinématographique
+   (`assets/css/couverture.css`, `packages/pkg_couverture.js` : Paris la nuit vu de l'ISS, titre révélé par un flou,
+   pouls 1968-2025 qui se trace, chocs annotés) ; accueil en grande carte photo (`assets/css/accueil.css`) ;
+   une photo distincte par page (21 photos, `scripts/recuperer_photos.py`) ; page « L'équipe » (`pages/pge_equipe.js`).
 8. Chiffres écrits à la main reliés à `data.json` : légendes des vignettes d'accueil (amplitude, surcoût santé,
    risque chaleur/froid), effet du Plan canicule et SMR Belfort/Yvelines dans l'aide du simulateur.
 
 ## En attente / à faire
+
+- **Équipe** : remplir `assets/equipe/equipe.json` (rôle, master, alternance / recherche de stage, LinkedIn) et déposer
+  les photos dans `assets/equipe/photos/`, puis `python src/build.py`. Tant que c'est vide, la page « L'équipe » montre
+  les initiales ; `build.py` liste les fiches incomplètes.
+- Poids du HTML : 7 Mo (21 photos). Si le dépôt impose une limite, baisser la qualité JPEG dans `scripts/recuperer_photos.py`.
 
 - **Températures** : 6 départements (90 à 95) approchés par leurs voisins (11 % de la population), quota Open-Meteo.
   Relancer après 1 h du matin : `cd ..\mortality-challenge ; python -m src.finalisation` (télécharge, reconstruit, DLNM,

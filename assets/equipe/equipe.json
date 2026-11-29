@@ -1,0 +1,10 @@
+{
+ "_mode_d_emploi": "Une fiche par personne, dans l'ordre d'affichage. Déposer la photo dans assets/equipe/photos/ (jpg ou png, idéalement carrée, visage centré) et mettre son nom de fichier dans « photo ». « statut » vaut « alternance », « stage » (en poste) ou « recherche ». Laisser une valeur vide (\"\") si on ne veut pas l'afficher. Puis : python src/build.py",
+ "membres": [
+  {"nom": "Serges", "role": "", "formation": "", "statut": "", "entreprise": "", "recherche": "", "photo": "", "linkedin": ""},
+  {"nom": "Deselie", "role": "", "formation": "", "statut": "", "entreprise": "", "recherche": "", "photo": "", "linkedin": ""},
+  {"nom": "Razak", "role": "", "formation": "", "statut": "", "entreprise": "", "recherche": "", "photo": "", "linkedin": ""},
+  {"nom": "Nils", "role": "", "formation": "", "statut": "", "entreprise": "", "recherche": "", "photo": "", "linkedin": ""}
+ ],
+ "_exemple": {"nom": "Prénom Nom", "role": "Modélisation des chocs et Solvabilité II", "formation": "Master 2 Actuariat, Université …", "statut": "alternance", "entreprise": "Nom de l'entreprise", "recherche": "", "photo": "prenom.jpg", "linkedin": "https://www.linkedin.com/in/…"}
+}

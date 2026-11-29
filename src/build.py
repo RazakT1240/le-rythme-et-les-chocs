@@ -58,10 +58,10 @@ import sys
 src = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "build" / "data.json"
 out = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "dist" / "ACTUAVIZ_DRS_le_pouls_de_la_France.html"
 # Organisation façon Crépin (IndabaX) : un gabarit, des feuilles de style, des modules communs, un fichier par page.
-CSS = ["style", "unslop", "marque", "couverture"]                       # assets/css/*.css, dans cet ordre (les couches l'emportent)
+CSS = ["style", "unslop", "marque", "couverture", "accueil"]                       # assets/css/*.css, dans cet ordre (les couches l'emportent)
 PACKAGES_DEBUT = ["pkg_socle", "pkg_graphiques", "pkg_couverture"]          # packages/ : outils communs (icônes, navigation, cartes, graphiques)
 PAGES = ["intro", "synthese", "tendance", "rythme", "chocs", "signature", "moisson", "recurrence", "ete", "plan",
-         "territoires", "solva", "niveau", "catnat", "risque", "sante", "route", "methodo", "conclusion"]   # pages/pge_*.js
+         "territoires", "solva", "niveau", "catnat", "risque", "sante", "route", "methodo", "conclusion", "equipe"]   # pages/pge_*.js
 PACKAGES_FIN = ["pkg_rapport_pdf", "pkg_demarrage"]       # export PDF, puis démarrage de l'application
 
 
@@ -120,6 +120,25 @@ if cr.exists():
         if fp.exists():
             photos[k] = dict(c, src="data:image/jpeg;base64," + base64.b64encode(fp.read_bytes()).decode())
 html = html.replace("/*__PHOTOS__*/{}", json.dumps(photos, ensure_ascii=False))
+# fiches de l'équipe (assets/equipe/equipe.json) : photo recadrée en carré 360 px, intégrée en base64
+equipe = []
+fe = ROOT / "assets" / "equipe" / "equipe.json"
+if fe.exists():
+    import io
+    from PIL import Image, ImageOps
+    for m in json.loads(fe.read_text(encoding="utf-8")).get("membres", []):
+        m = {k: (v.strip() if isinstance(v, str) else v) for k, v in m.items()}
+        fp = fe.parent / "photos" / m.get("photo", "") if m.get("photo") else None
+        if fp and fp.is_file():
+            im = ImageOps.fit(ImageOps.exif_transpose(Image.open(fp)).convert("RGB"), (360, 360), Image.LANCZOS, centering=(.5, .4))
+            buf = io.BytesIO(); im.save(buf, "JPEG", quality=82, optimize=True)
+            m["src"] = "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
+        elif fp:
+            print(f"   photo introuvable pour {m.get('nom')} : {fp.name}")
+        equipe.append(m)
+html = html.replace("/*__EQUIPE__*/[]", json.dumps(equipe, ensure_ascii=False))
+manque = [m["nom"] for m in equipe if not (m.get("role") and m.get("formation") and m.get("statut"))]
+print(f"   équipe : {len(equipe)} fiches" + (f" (à compléter : {', '.join(manque)})" if manque else ""))
 print(f"   photos intégrées : {len(photos)} ({sum(len(p['src']) for p in photos.values()) * 3 / 4 / 1e6:.2f} Mo)")
 html = html.replace("/*__DRSN__*/", (H / "drsn.js").read_text(encoding="utf-8"))
 out.write_text(html, encoding="utf-8")
