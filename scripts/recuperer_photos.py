@@ -27,12 +27,27 @@ UA = {"User-Agent": "dashboard-build/1.0 (educational project)"}
 
 # clé (utilisée par la page) : (fichier Commons, ce que la photo illustre, ratio largeur/hauteur du bandeau, point focal vertical 0-1)
 MANIFESTE = {
+    # couverture et accueil : la France vue de nuit depuis la Station spatiale internationale
+    "ouverture": ("Paris, France's capital and largest city, pictured at night from the space station", "Paris la nuit depuis la Station spatiale : le pouls d'un pays", 1.78, .5),
+    "accueil": ("ISS-35 Night image of Paris, France.jpg", "Paris la nuit depuis l'espace", 3.2, .5),
+    # une photo par page, choisie pour son idée
     "intro": ("Heart monitor, 1965 (51854680168).jpg", "Un moniteur cardiaque : lire la mortalité comme un pouls", 3.2, .45),
+    "synthese": ("ISS-64 Paris, France at night.jpg", "La France d'un seul regard", 3.2, .5),
     "tendance": ("Elderly man sitting on a bench, Avenida de Paris, Lisbon, Portugal julesvernex2.jpg", "Le vieillissement de la population", 3.2, .6),
-    "rythme": ("La Pitie-Salpetriere under snow 2013-03-12.jpg", "L'hiver, saison de la surmortalité (hôpital de la Pitié-Salpêtrière)", 3.2, .55),
+    "rythme": ("La Pitie-Salpetriere under snow 2013-03-12.jpg", "L'hiver, saison de la surmortalité (Pitié-Salpêtrière)", 3.2, .55),
     "chocs": ("Covid-19 San Salvatore 09.jpg", "Un choc : service hospitalier pendant le Covid-19", 3.2, .45),
-    "qui": ("Paris Plages 2013 DSC 0822w.jpg", "L'été en ville : la chaleur, risque montant", 3.2, .5),
-    "cout": ("Panorama La Défense.jpg", "La Défense, siège des assureurs : ce que coûtent les chocs", 3.2, .5),
+    "signature": ("2013-365-17 Printed (8390841733).jpg", "Une empreinte : la forme d'un choc trahit sa cause", 3.2, .5),
+    "moisson": ("Moisson dans le Lauragais, 2015-2.jpg", "L'effet moisson : des décès avancés ou des années perdues", 3.2, .5),
+    "recurrence": ("Wave on a rock in Biarritz.jpg", "Les chocs reviennent comme des vagues : au hasard ou non", 3.2, .5),
+    "ete": ("Paris Plages 2013 DSC 0822w.jpg", "L'été en ville : la chaleur, risque montant", 3.2, .5),
+    "plan": ("DSCF1936 Paris IV allee Celestin-Hennion fontaine Wallace rwk.jpg", "Boire, se rafraîchir : le Plan canicule", 3.2, .22),
+    "territoires": ("City Lights at Night along the France-Italy Border.JPG", "Où vivent les Français : les lumières d'un territoire", 3.2, .5),
+    "niveau": ("Roubaix cite flipo.jpg", "Une cité ouvrière de Roubaix : niveau de vie et mortalité", 3.2, .5),
+    "route": ("Autoroute du soleil près d'Ampuis.jpg", "L'autoroute du Soleil : la route culmine en été", 3.2, .5),
+    "solva": ("Panorama La Défense.jpg", "La Défense, siège des assureurs : Solvabilité II", 3.2, .5),
+    "risque": ("Casino de Montecarlo, Mónaco, 2016-06-23, DD 06.jpg", "Monte-Carlo : le simulateur tire 20 000 années au hasard", 3.2, .5),
+    "catnat": ("Drought.jpg", "La sécheresse : la même chaleur, côté non-vie", 3.2, .5),
+    "sante": ("Croix verte - Pharmacie - Route de la Reine - (Boulogne-Billancourt, FR92) - 27-12-2023.jpg", "La croix verte : ce que coûtent les chocs à la santé", 3.2, .5),
     "methodo": ("Medical mercury thermometer with velvet-lined cardboard box - focus stack.jpg", "Mesurer avant de conclure", 3.2, .5),
     "conclusion": ("Panoramic view on the illuminated 7th arrondissement of Paris at sunset in France.jpg", "Recommandations", 3.2, .5),
 }
@@ -69,11 +84,11 @@ def main() -> int:
     credits = {}
     for cle, (fichier, sujet, ratio, fy) in MANIFESTE.items():
         titre = fichier if fichier.startswith("File:") else "File:" + fichier
-        r = api(action="query", titles=titre, prop="imageinfo", iiprop="url|extmetadata", iiurlwidth=1600)
+        r = api(action="query", titles=titre, prop="imageinfo", iiprop="url|extmetadata", iiurlwidth=2400 if cle == "ouverture" else 1600)
         page = next(iter(r["query"]["pages"].values()))
         if "imageinfo" not in page:
             titre = chercher(fichier)
-            r = api(action="query", titles=titre, prop="imageinfo", iiprop="url|extmetadata", iiurlwidth=1600)
+            r = api(action="query", titles=titre, prop="imageinfo", iiprop="url|extmetadata", iiurlwidth=2400 if cle == "ouverture" else 1600)
             page = next(iter(r["query"]["pages"].values()))
         ii = page["imageinfo"][0]
         m = ii.get("extmetadata", {})
@@ -87,14 +102,18 @@ def main() -> int:
         hh = min(h, round(w / ratio))
         y0 = max(0, min(h - hh, round(fy * h - hh / 2)))
         im = im.crop((0, y0, w, y0 + hh))
-        if im.width > 1600:
-            im = im.resize((1600, round(1600 * im.height / im.width)), Image.LANCZOS)
+        if im.width > (2400 if cle == "ouverture" else 1600):
+            lw = 2400 if cle == "ouverture" else 1600
+            im = im.resize((lw, round(lw * im.height / im.width)), Image.LANCZOS)
         dest = OUT / f"{cle}.jpg"
         im.save(dest, "JPEG", quality=72, optimize=True, progressive=True)
         credits[cle] = dict(fichier=dest.name, titre=page["title"][5:], sujet=sujet, auteur=texte(m.get("Artist", {}).get("value", "")),
                             licence=lic, url_licence=m.get("LicenseUrl", {}).get("value", ""), source=ii["descriptionurl"])
         print(f"   {cle:10s} {dest.stat().st_size // 1024:4d} Ko  {lic:14s} {credits[cle]['auteur'][:40]}")
         time.sleep(2)
+    for f in OUT.glob("*.jpg"):
+        if f.stem not in credits:
+            f.unlink()   # photo retirée du manifeste
     (OUT / "credits.json").write_text(json.dumps(credits, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{len(credits)} photos dans {OUT.relative_to(ROOT)}, {sum(p.stat().st_size for p in OUT.glob('*.jpg')) // 1024} Ko")
     return 0 if credits else 1

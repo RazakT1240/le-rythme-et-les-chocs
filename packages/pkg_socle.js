@@ -109,11 +109,9 @@ function setTheme(k){
 
 // ================================================================ DOCUMENTS EMBARQUÉS (rapport LaTeX, note Beamer, guide)
 const PDFS = /*__PDFS__*/{};
-// photos libres (Wikimedia Commons), intégrées par build.py ; une par partie du récit
+// photos libres (Wikimedia Commons, NASA), intégrées par build.py ; une par page, plus l'ouverture et l'accueil
 const PHOTOS = /*__PHOTOS__*/{};
-const PHOTO_OF = {intro:"intro", synthese:"intro", tendance:"tendance", rythme:"rythme", chocs:"chocs", signature:"chocs", moisson:"chocs", recurrence:"chocs",
-  territoires:"qui", ete:"qui", plan:"qui", niveau:"qui", route:"qui", solva:"cout", risque:"cout", catnat:"cout", sante:"cout", conclusion:"conclusion", methodo:"methodo"};
-const photoOf = id => PHOTOS[PHOTO_OF[id]];
+const photoOf = id => PHOTOS[id];   // une photo par page (clé = identifiant de la page)
 const heroAttr = id => { const p = photoOf(id); return p ? ` style="--photo:url('${p.src}')"` : ""; };
 const DOCS = {rapport:["ACTUAVIZ_DRS_rapport_complet.pdf", "Rapport complet"], note:["ACTUAVIZ_DRS_note_de_synthese.pdf", "Note de synthèse"], guide:["ACTUAVIZ_DRS_guide_utilisation.pdf", "Guide d'utilisation"]};
 function dl(k){
@@ -173,25 +171,9 @@ function thumbs(){
     T.push(["Période de retour des chocs", sv(line(ys, C.accent, 2.2)), "Modèle Poisson × GPD"]); }
   const card = ([t, svg, s]) => `<div class="sp-th"><b>${t}</b>${svg}<span>${s}</span></div>`;
   const rows = [[], [], []]; T.forEach((x, i) => rows[i % 3].push(card(x)));
-  $("#sp-rows").innerHTML = rows.map(r => `<div class="sp-row"><div class="sp-track">${r.join("")}${r.join("")}${r.join("")}${r.join("")}</div></div>`).join("");
+  if ($("#sp-rows")) $("#sp-rows").innerHTML = rows.map(r => `<div class="sp-row"><div class="sp-track">${r.join("")}${r.join("")}${r.join("")}${r.join("")}</div></div>`).join("");
 }
-function splashInit(){
-  thumbs(); $("#mk0").innerHTML = icon("pulse");
-  const c03 = EPS.find(e => e.lab === "Canicule d'août 2003");
-  $("#sp-kpi").innerHTML = [[nf(M.n_ep), "chocs de mortalité détectés depuis 1968"], [c03 ? "+" + nf(c03.pct, 0) + " %" : "–", "de décès pendant la canicule de 2003"],
-    [ok("I") ? nf(D.I.cum.pt_max_an, 2) + " pt" : "–", ok("I") ? `pire année Covid, ${(D.I.cum.pt_max_an < .15 ? "sous le" : "au-dessus du")} choc SII annuel de 0,15 pt` : "Covid et choc SII"], ["×" + nf(D.B && D.B.dlnm ? D.B.dlnm.rr_h5 : null, 2), "risque un jour d'été à +5 °C"]]
-    .map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join("");
-  const cv = $("#spbg"), ctx = cv.getContext("2d"), st = {}; let w = 0, h = 0; const t0 = performance.now();
-  const size = () => { const r = devicePixelRatio || 1; w = cv.clientWidth; h = cv.clientHeight; cv.width = w*r; cv.height = h*r; ctx.setTransform(r,0,0,r,0,0); };
-  size(); addEventListener("resize", size);
-  (function frame(now){ requestAnimationFrame(frame); if ($("#splash").classList.contains("hidden") || document.hidden) return;
-    ctx.clearRect(0, 0, w, h); drawBubbles(ctx, w, h, (now - t0)/1000, hex(C.accent), st); })(t0);
-  const fit = () => { const c = $(".sp-card"); c.style.setProperty("--spk", 1); const k = Math.min(1, (innerHeight - 96) / c.offsetHeight, (innerWidth - 32) / c.offsetWidth); c.style.setProperty("--spk", k.toFixed(3)); };
-  fit(); addEventListener("resize", fit); if (document.fonts) document.fonts.ready.then(fit);
-  const go_ = () => { $("#splash").classList.add("out"); setTimeout(() => $("#splash").classList.add("hidden"), 700); };
-  $("#start").onclick = go_; if ($("#sp-guide")) $("#sp-guide").onclick = () => dl("guide");
-  addEventListener("keydown", e => { if (e.key === "Enter" && !/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName) && !$("#splash").classList.contains("hidden")) go_(); });
-}
+// splashInit : voir packages/pkg_couverture.js
 
 // ================================================================ ACCUEIL
 ["Serges", "Deselie", "Razak", "Nils"].forEach(n => $("#members").insertAdjacentHTML("beforeend", `<div><i>${n[0]}</i>${n}</div>`));

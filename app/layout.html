@@ -11,23 +11,23 @@
 <body>
 
 <!-- ================= PAGE D'OUVERTURE ================= -->
-<section id="splash">
-  <div class="sp-rows" id="sp-rows"></div>
-  <canvas id="spbg"></canvas>
-  <div class="sp-veil"></div>
-  <div class="sp-top"><div class="mark"><i id="mk0"></i><span>ACTUAVIZ DRS</span></div><div class="themes" id="themes0"></div></div>
-  <div class="sp-card">
-    <div class="sp-inst">Institut des Actuaires</div>
-    <div class="sp-chal">Challenge Data Visualisation en Actuariat · 2026</div>
-    <svg class="sp-ecg" viewBox="0 0 700 46" preserveAspectRatio="none"><path d="M0 26 H120 l8 -4 l6 4 H170 l6 -20 l7 38 l6 -22 H250 l10 -6 l8 6 H300 l5 -12 l6 24 l5 -12 H318 l6 -18 l7 34 l6 -16 H420 l9 -5 l7 5 H470 l8 -22 l8 40 l7 -18 H560 l9 -4 l7 4 H700"/></svg>
-    <h1 class="sp-title">Le pouls de la France</h1>
-    <p class="sp-sub">58 ans de décès quotidiens lus par un assureur : ce qui revient chaque hiver, et ce qui coûte quand le rythme casse</p>
-    <div class="sp-kpi" id="sp-kpi"></div>
-    <div class="sp-team"><span class="brand">ACTUAVIZ <span>DRS</span></span> Serges · Deselie · Razak · Nils</div>
-    <div class="sp-cta"><button class="btn start" id="start">Entrer dans l'étude <svg class="ic" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z" fill="currentColor"/></svg></button>
+<section id="splash" class="cv">
+  <div class="cv-photo"></div><div class="cv-grad"></div><div class="cv-vig"></div>
+  <div class="cv-top"><div class="mark"><i id="mk0"></i><span>ACTUAVIZ DRS</span></div><div class="themes" id="themes0"></div></div>
+  <div class="cv-credit" id="cv-credit"></div>
+  <div class="cv-center">
+    <div class="cv-tag cv-in" style="transition-delay:.3s">Institut des actuaires · Challenge Data Visualisation en Actuariat 2026</div>
+    <h1 class="cv-title cv-in" style="transition-delay:.6s">Le pouls de la France</h1>
+    <p class="cv-sub cv-in" style="transition-delay:1.2s">58 ans de décès quotidiens lus par un assureur : ce qui revient chaque hiver, et ce qui coûte quand le rythme casse</p>
+    <div class="cv-line cv-in" style="transition-delay:1.6s"></div>
+    <div class="cv-meta cv-in" style="transition-delay:1.8s"><b>1968 → 2025</b> · France métropolitaine · Insee, Sentinelles, Copernicus, Eurostat</div>
+    <div class="cv-cta cv-in" style="transition-delay:2.2s"><button class="btn start" id="start">Entrer dans l'étude <svg class="ic" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z" fill="currentColor"/></svg></button>
       <button class="btn ghost" id="sp-guide"><svg class="ic" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Guide d'utilisation (PDF)</button></div>
   </div>
-  <div class="sp-foot">Insee · Réseau Sentinelles · Copernicus ERA5 · Géorisques · ONISR · Eurostat — 58 ans de décès quotidiens, France métropolitaine</div>
+  <div class="cv-pulse"><svg id="cv-svg" viewBox="0 0 1000 100" preserveAspectRatio="none"></svg><div id="cv-mks"></div></div>
+  <div class="cv-years" id="cv-years"></div>
+  <div class="cv-stats"><div class="cv-row" id="sp-kpi"></div>
+    <div class="cv-team"><b>ACTUAVIZ DRS</b>Serges · Deselie · Razak · Nils</div></div>
 </section>
 
 <!-- ================= ACCUEIL ================= -->
