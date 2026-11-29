@@ -819,7 +819,11 @@ def axe_I():
     out = dict(
         seuil=SII, pop25=round(pop25), deces_choc=round(SII / 100 * pop25),
         top=[dict(lab=q.libelle, typ=q.typ, pt=r(q.pt, 4), ex=round(q.exces)) for q in top.itertuples()],
-        cum=dict(pt=r(100 * cum / POP[2021], 3), ex=round(cum)),
+        # v4 : le choc SII (art. 143) porte sur 12 mois ; le Covid est comparé année par année. Un choc qui dure
+        # relève du sous-module mortalité (art. 137 : +15 % permanent), pas du choc catastrophe.
+        cum=dict(pt=r(100 * cum / POP[2021], 3), ex=round(cum),
+                 annees=[dict(an=a, pt=r(float(ann.loc[a, "pt"]), 3), ex=round(float(ann.loc[a, "ex"]))) for a in (2020, 2021, 2022)],
+                 pt_max_an=r(float(ann.loc[2020:2022, "pt"].max()), 3)),
         ann=dict(an=ann.index.tolist(), pt=L(ann.pt, 4)),
         gpd=dict(xi=r(cr.xi, 3), sigma=r(cr.sigma, 2), u=r(cr.u, 2), lam=r(cr.lam, 2), var995=r(var995, 1),
                  var_lo=r(np.quantile(boot, 0.05), 1), var_hi=r(np.quantile(boot, 0.95), 1),
