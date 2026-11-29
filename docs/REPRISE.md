@@ -1,6 +1,6 @@
 # Note de reprise — état au 29/11/2026 (soir)
 
-Lire aussi :  (règles) et  (choix faits).
+Lire aussi : `CLAUDE.md` (règles) et `docs/DECISIONS.md` (choix faits).
 
 À lire en premier dans une nouvelle session Claude Code (ouverte dans `Desktop\mortality-challenge\pouls_de_la_france`).
 Dépôt du concours : **4 décembre 2026, 12 h** (support HTML + code) ; vidéo de 3 à 6 min : 10 décembre, 12 h.
@@ -57,8 +57,8 @@ Python : `C:/Users/user/anaconda3/python.exe` avec `PYTHONUTF8=1`.
 ## En attente / à faire
 
 - **G3 à trancher** (voir DECISIONS.md) : « gradient nord-sud » du titre Territoires non mesuré ; Niveau de vie non monotone.
-- Reste du plan « Risque routier » non fait : seuil d'effectif G6 dans ,  (G8),
-  baisse des couleurs en dur (140), script de captures Playwright,  (base du script vidéo).
+- Reste du plan « Risque routier » non fait : seuil d'effectif G6 dans `src/analyse.py`, `config/references.yaml` (G8),
+  baisse des couleurs en dur (140), script de captures Playwright, `docs/SYNTHESE.md` (base du script vidéo).
 
 - **Équipe** (à faire à la fin) : fiches actuellement par défaut (« provisoire »). Remplir `assets/equipe/equipe.json` (rôle, master, alternance / recherche de stage, LinkedIn) et déposer
   les photos dans `assets/equipe/photos/`, puis `python src/build.py`. Tant que c'est vide, la page « L'équipe » montre
