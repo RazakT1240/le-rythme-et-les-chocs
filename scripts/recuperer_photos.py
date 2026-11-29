@@ -49,6 +49,8 @@ MANIFESTE = {
     "catnat": ("Drought.jpg", "La sécheresse : la même chaleur, côté non-vie", 3.2, .5),
     "sante": ("Croix verte - Pharmacie - Route de la Reine - (Boulogne-Billancourt, FR92) - 27-12-2023.jpg", "La croix verte : ce que coûtent les chocs à la santé", 3.2, .5),
     "methodo": ("Medical mercury thermometer with velvet-lined cardboard box - focus stack.jpg", "Mesurer avant de conclure", 3.2, .5),
+    # objet 3D (rendu médical) : le cœur en coupe, pour l'introduction
+    "coeur3d": ("Human Heart.jpg", "Le cœur, organe du pouls : rendu médical en 3D", 0.9, .5),
     "conclusion": ("Panoramic view on the illuminated 7th arrondissement of Paris at sunset in France.jpg", "Recommandations", 3.2, .5),
 }
 LIBRES = re.compile(r"^(public domain|cc0|cc by(-sa)? [0-9.]+( [a-z]+)?|cc-by(-sa)?-[0-9.]+)$", re.I)
