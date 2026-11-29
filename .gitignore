@@ -1,0 +1,15 @@
+# Données : jamais versionnées ni déposées (retéléchargées / reconstruites)
+data/
+build/
+dist/
+docs/pdf/out/
+docs/pdf/build/
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Système
+.DS_Store
+Thumbs.db

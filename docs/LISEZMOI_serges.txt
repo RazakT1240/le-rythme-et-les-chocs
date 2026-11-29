@@ -1,0 +1,27 @@
+ACTUAVIZ DRS - « Le pouls de la France » - tableau de bord HTML
+
+1. Collecte (une fois) : double-clic sur Recuperer_les_donnees.bat
+   -> dossier donnees_actuaviz/ (Insee, population, grippe, CatNat, santé, revenus,
+      fichier des décès agrégé, accidents de la route, températures)
+2. Tableau de bord : double-clic sur Construire_le_tableau_de_bord.bat
+   -> ACTUAVIZ_DRS_le_pouls_de_la_France.html (un seul fichier, fonctionne hors ligne)
+
+Fichiers :
+  recuperer_donnees.py  collecte (Python standard uniquement)
+  analyse.py            modèles des 10 axes A-J -> data.json
+  modele.py             modèle de référence quasi-Poisson, détection des chocs, modèle collectif
+  build.py              assemble template.html + data.json + Plotly + carte -> HTML autonome
+  template.html         interface (accueil, barre latérale, synthèse à jauges, pages par axe, PDF)
+  methodo.html          page Méthodologie (formules LaTeX converties en MathML)
+Bibliothèques : pip install numpy pandas scipy statsmodels patsy openpyxl scikit-learn latex2mathml
+
+DOCUMENTS PDF (rapport LaTeX, note Beamer, guide) - optionnel
+--------------------------------------------------------------
+Prérequis : une distribution LaTeX avec xelatex (TeX Live ou MiKTeX), qpdf, Playwright + Chrome, rsvg-convert.
+  1. python build.py data.json                 (HTML sans documents)
+  2. python docs/extract.py                    (graphiques vectoriels et textes extraits du HTML)
+  3. python docs/shots_guide.py                (captures pour le guide)
+  4. python docs/rapport.py ; python docs/note.py ; copier docs/guide.tex dans docs/build
+  5. dans docs/build : xelatex rapport.tex (3 fois), xelatex note.tex (2 fois), xelatex guide.tex (2 fois)
+  6. copier rapport.pdf, note.pdf, guide.pdf dans docs/out, puis relancer python build.py data.json
+Les trois PDF sont alors intégrés au fichier HTML (boutons de téléchargement).

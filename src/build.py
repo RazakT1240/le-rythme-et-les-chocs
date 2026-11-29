@@ -1,0 +1,97 @@
+"""Assemble le rapport HTML autonome : template + données + Plotly (basic) + carte SVG."""
+import html as _html
+import json
+import math
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]   # racine du projet
+APP = ROOT / "app"                           # interface : gabarit, scripts, vendor, carte
+H = APP
+
+
+def rdp(pts, eps):
+    """Simplification Ramer-Douglas-Peucker."""
+    if len(pts) < 3:
+        return pts
+    (x1, y1), (x2, y2) = pts[0], pts[-1]
+    dx, dy = x2 - x1, y2 - y1
+    n = math.hypot(dx, dy)
+    dmax, idx = 0, 0
+    for i in range(1, len(pts) - 1):
+        d = (abs(dy * pts[i][0] - dx * pts[i][1] + x2 * y1 - y2 * x1) / n if n > 1e-6
+             else math.hypot(pts[i][0] - x1, pts[i][1] - y1))  # anneau fermé : distance au point
+        if d > dmax:
+            dmax, idx = d, i
+    if dmax > eps:
+        return rdp(pts[: idx + 1], eps)[:-1] + rdp(pts[idx:], eps)
+    return [pts[0], pts[-1]]
+
+
+def carte(path, W=440):
+    g = json.loads(path.read_text(encoding="utf-8"))
+    k = math.cos(math.radians(46.5))
+    proj = lambda lon, lat: (lon * k, -lat)
+    rings = []
+    for f in g["features"]:
+        geom = f["geometry"]
+        polys = geom["coordinates"] if geom["type"] == "MultiPolygon" else [geom["coordinates"]]
+        rings.append((f["properties"]["code"], f["properties"]["nom"], [[proj(*p) for p in poly[0]] for poly in polys]))
+    xs = [p[0] for _, _, rs in rings for r in rs for p in r]
+    ys = [p[1] for _, _, rs in rings for r in rs for p in r]
+    s = W / (max(xs) - min(xs))
+    Hh = (max(ys) - min(ys)) * s
+    out = {}
+    for code, nom, rs in rings:
+        d = []
+        for r in rs:
+            pts = [((x - min(xs)) * s, (y - min(ys)) * s) for x, y in r]
+            pts = rdp(pts, 0.35)
+            if len(pts) < 4:
+                continue
+            d.append("M" + "L".join(f"{x:.1f},{y:.1f}" for x, y in pts) + "Z")
+        out[code] = "".join(d)
+    return dict(w=W, h=round(Hh), p=out)
+
+
+import sys
+src = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "build" / "data.json"
+out = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "dist" / "ACTUAVIZ_DRS_le_pouls_de_la_France.html"
+html = (H / "template.html").read_text(encoding="utf-8")
+data = json.loads(src.read_text(encoding="utf-8"))
+data["carte"] = carte(H / "geo" / "departements.geojson")
+plotly = (H / "vendor" / "plotly-cartesian.min.js").read_text(encoding="utf-8")
+def tex(src):
+    """LaTeX -> MathML (rendu natif des navigateurs, sans bibliothèque)."""
+    from latex2mathml.converter import convert
+    def conv(m, display):
+        t = _html.unescape(m.group(1)).strip()
+        t = re.sub(r"(\d+)\{,\}(\d+)", r"\\mathrm{\1,\2}", t)  # virgule décimale française sans espace
+        try:
+            return convert(t, display="block" if display else "inline")
+        except Exception as e:  # noqa: BLE001
+            print("   formule non convertie :", t[:60], e)
+            return f"<code>{_html.escape(t)}</code>"
+    src = re.sub(r"\$\$(.+?)\$\$", lambda m: conv(m, True), src, flags=re.S)
+    return re.sub(r"\\\((.+?)\\\)", lambda m: conv(m, False), src, flags=re.S)
+
+
+meth = tex((H / "methodo.html").read_text(encoding="utf-8"))
+html = html.replace('/*__METHODO__*/""', json.dumps(meth, ensure_ascii=False).replace("</", "<\\/"))
+html = html.replace("/*__PLOTLY__*/", plotly.replace("</script", "<\\/script"))
+html = html.replace("/*__DATA__*/null", json.dumps(data, ensure_ascii=False, separators=(",", ":")))
+import base64
+for k, f in (("SYNE", "syne.woff2"), ("CORM", "cormorant.woff2")):
+    html = html.replace(f"/*__{k}__*/", base64.b64encode((H / "vendor" / "fonts" / f).read_bytes()).decode())
+# documents PDF embarqués (rapport LaTeX, note Beamer, guide), s'ils ont été compilés
+docs = {}
+for k, f in (("rapport", "rapport.pdf"), ("note", "note.pdf"), ("guide", "guide.pdf")):
+    fp = ROOT / "docs" / "pdf" / "out" / f
+    if fp.exists():
+        docs[k] = base64.b64encode(fp.read_bytes()).decode()
+html = html.replace("/*__PDFS__*/{}", json.dumps(docs))
+html = html.replace("/*__DRSN__*/", (H / "drsn.js").read_text(encoding="utf-8"))
+out.write_text(html, encoding="utf-8")
+print("   documents embarqués :", ", ".join(f"{k} {len(v) * 3 / 4 / 1e6:.2f} Mo" for k, v in docs.items()) or "aucun")
+print(f"{out.name} : {out.stat().st_size / 1e6:.2f} Mo (dont Plotly {len(plotly) / 1e6:.2f} Mo, carte "
+      f"{len(json.dumps(data['carte'])) / 1e3:.0f} Ko)")

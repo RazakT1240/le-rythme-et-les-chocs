@@ -1,0 +1,131 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}\setmainfont{Latin Modern Roman}[SmallCapsFont={Latin Modern Roman Caps}]\setsansfont{Latin Modern Sans}
+\usepackage{polyglossia}\setdefaultlanguage{french}
+\usepackage[a4paper,top=2.2cm,bottom=2.2cm,left=2.3cm,right=2.3cm,headheight=14pt]{geometry}
+\usepackage{graphicx,xcolor,booktabs,tabularx,enumitem,fancyhdr,titlesec,caption,float,tikz}
+\usepackage[most]{tcolorbox}
+\definecolor{accent}{RGB}{163,39,29}\definecolor{ink}{RGB}{29,31,35}\definecolor{muted}{RGB}{110,114,120}\definecolor{soft}{RGB}{248,244,238}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={Gestion du risque de mortalité journalière - Guide d'utilisation - ACTUAVIZ DRS}]{hyperref}
+\captionsetup{font=small,labelfont={bf,color=accent},labelsep=endash}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}
+\titleformat{\section}{\normalfont\Large\bfseries}{\color{accent}\thesection}{0.7em}{}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{muted}Guide d'utilisation}\fancyhead[R]{\small\color{muted}ACTUAVIZ DRS \textperiodcentered{} Risque de mortalité journalière}\fancyfoot[C]{\small\thepage}
+\newtcolorbox{astuce}{enhanced,colback=soft,colframe=accent,boxrule=0pt,leftrule=3pt,arc=2pt,left=8pt,top=4pt,bottom=4pt,fontupper=\small}
+\newcommand{\capture}[2]{\begin{figure}[H]\centering\includegraphics[width=0.92\linewidth]{guide/#1}\caption{#2}\end{figure}}
+\newcommand{\bouton}[1]{\tikz[baseline=(b.base)]\node[draw=accent,fill=accent!8,rounded corners=3pt,inner sep=2.5pt,font=\small\sffamily\bfseries,text=accent](b){#1};}
+\setlist[enumerate]{itemsep=2pt}\setlist[itemize]{itemsep=2pt,label={\color{accent}\textbullet}}
+\begin{document}
+\thispagestyle{empty}
+{\scshape\large Institut des Actuaires}\par{\small\color{accent}CHALLENGE DATA VISUALISATION EN ACTUARIAT 2026}\par\vspace{1.2cm}
+{\small\color{muted}GUIDE D'UTILISATION DE L'APPLICATION}\par\vspace{4pt}
+{\fontsize{28}{32}\selectfont\bfseries Gestion du risque de\\ mortalité journalière}\par\vspace{6pt}
+{\large Analyse des chocs de mortalité en France, 1968--2025 : causes, populations exposées, coûts et capital de solvabilité}\par\vspace{6pt}
+{\color{accent}\rule{2.5cm}{1pt}}\par\vspace{2pt}
+{\bfseries ACTUAVIZ {\color{accent}DRS}} \textperiodcentered{} Serges, Deselie, Razak, Nils
+\vspace{0.6cm}
+
+\begin{astuce}
+\textbf{En bref.} L'application est un \textbf{fichier HTML unique et autonome}. Il suffit de l'ouvrir par un double-clic dans un navigateur récent (Chrome, Edge, Firefox ou Safari) :
+aucune installation, aucune connexion Internet, aucun fichier annexe. Les données, les graphiques, les formules, le rapport complet, la note de synthèse et ce guide sont intégrés au fichier.
+\end{astuce}
+
+\tableofcontents
+
+\section{La page d'ouverture}
+Au lancement, une page d'ouverture présente le \textbf{thème de l'étude}, \emph{la gestion du risque de mortalité journalière}, dans un panneau central : la problématique, quatre chiffres clés et l'équipe.
+En arrière-plan défilent des vignettes des résultats (diagrammes circulaires, cartes, séries, tuyaux d'orgue) calculées sur les données, au milieu de bulles animées.
+\begin{itemize}
+\item \bouton{START} (ou la touche \textsf{Entrée}) ouvre la page d'accueil.
+\item \bouton{Guide d'utilisation (PDF)} télécharge le présent document.
+\item Les pastilles de couleur en haut à droite changent le thème (section~\ref{sec:themes}).
+\end{itemize}
+\capture{01_ouverture.jpg}{Page d'ouverture : le thème de l'étude, les chiffres clés et le bouton START.}
+
+\section{La page d'accueil}
+L'accueil présente le projet, l'équipe et les \textbf{13 axes} de l'étude, regroupés en cinq thèmes. \textbf{Chaque axe est cliquable} et ouvre directement l'analyse correspondante.
+\begin{itemize}
+\item \bouton{Consulter l'étude} ouvre l'introduction ; \bouton{Méthodologie et modèles} ouvre les formules.
+\item La ligne \emph{Télécharger} donne accès au \textbf{rapport complet}, à la \textbf{note de synthèse} et au \textbf{guide}, au format PDF.
+\item En fond, le tracé qui défile est le rapport entre décès observés et attendus, semaine par semaine, depuis 1968.
+\end{itemize}
+\capture{02_accueil.jpg}{Page d'accueil : présentation, équipe, axes cliquables et téléchargements.}
+
+\section{Naviguer dans l'étude}
+\subsection*{Le menu latéral}
+Le menu de gauche regroupe les pages par thème : \emph{Rythme et chocs}, \emph{Nature des chocs}, \emph{Chaleur et action publique}, \emph{Territoires}, \emph{Assurance et régulation},
+puis \emph{Gestion des risques}, \emph{Méthodologie} et \emph{Conclusion}. Cliquez sur un thème pour le déplier ; la flèche en haut du menu le réduit à ses icônes.
+En bas : choix du thème de couleur, retour à l'accueil, téléchargement du rapport complet et de la note de synthèse.
+
+\subsection*{La note explicative}
+À la première ouverture de chaque page, une \textbf{note explicative} précise la question, les données, le modèle et la manière de lire les graphiques.
+\bouton{Afficher les résultats} la referme et lance l'animation des graphiques ; le bouton \bouton{Note explicative} de l'en-tête la rouvre, et le lien \emph{Voir les formules} mène à la méthodologie.
+\capture{04_note.jpg}{Note explicative affichée à l'ouverture d'une page.}
+
+\subsection*{Lire une page}
+Chaque page suit la même structure : un titre qui énonce le résultat, quatre \textbf{indicateurs clés} (avec une flèche de tendance), les graphiques, puis l'encadré \textbf{À retenir}
+dont les icônes signalent une hausse, une baisse, une alerte, un coût ou une implication pour l'assureur.
+\capture{05_page.jpg}{Une page d'analyse : indicateurs clés, graphiques interactifs.}
+
+\begin{astuce}
+\textbf{Graphiques interactifs.} Survolez un graphique pour lire les valeurs exactes ; cliquez-glissez pour zoomer, double-cliquez pour revenir à la vue initiale.
+Sur la série hebdomadaire des décès, la barre du bas permet de remonter jusqu'en 1968. Survolez un mot des nuages de mots ou un département des cartes pour son détail.
+\end{astuce}
+
+\section{Synthèse et cartes}
+La page \emph{Synthèse} résume chaque axe par un \textbf{cadran à aiguille} ; un clic sur un cadran ouvre l'analyse détaillée. Trois diagrammes circulaires montrent d'où vient la surmortalité,
+quels chocs la portent et où va la dépense de santé.
+\capture{06_synthese.jpg}{Synthèse : un cadran par axe, cliquable.}
+La \textbf{carte de synthèse} se filtre en deux temps : choisissez un \emph{thème} (mortalité, chocs, exposition, socio-économie, climat, non-vie, route) puis un \emph{indicateur}.
+Le classement à droite liste les départements les plus et les moins exposés.
+\capture{07_carte.jpg}{Carte filtrable des départements.}
+
+\section{Le simulateur de gestion des risques}
+La page \emph{Gestion des risques} est un petit modèle interne de risque de mortalité.
+\begin{enumerate}
+\item \textbf{Décrivez le portefeuille} : profil d'assurés, nombre d'assurés, capital décès moyen, département d'implantation.
+\item \textbf{Choisissez un scénario} : fréquence des chocs (×1 à ×2) et prévention (0 à 50~\%).
+\item \textbf{Choisissez un traité} de réassurance : quote-part ou stop-loss.
+\item Cliquez sur \bouton{Lancer la simulation}. Tant que le calcul n'est pas relancé, les résultats précédents restent grisés et le bouton clignote.
+\end{enumerate}
+L'outil simule 20\,000 années et affiche les décès attendus, la charge moyenne, la VaR à 99,5~\% (la pire année sur 200), le capital du modèle interne comparé à la formule standard,
+la distribution des charges, la courbe de période de retour, les tests de résistance sur les chocs historiques et un \textbf{verdict} sur la rentabilité de la réassurance.
+\capture{08_simulateur.jpg}{Simulateur : paramètres modifiés, résultats grisés en attente du bouton « Lancer la simulation ».}
+
+\section{DRSN, l'assistant de l'étude}
+Le bouton \bouton{DRSN} en bas à droite, présent sur toutes les pages, ouvre l'assistant de l'étude (son nom reprend les initiales de Deselie, Razak, Serges et Nils).
+Il fonctionne sans connexion Internet et répond en français :
+\begin{itemize}
+\item aux questions sur les \textbf{résultats} : chocs, causes, canicule de 2003, Covid-19, chaleur, Plan canicule, territoires, niveau de vie, Solvabilité~II, ORSA, CatNat, santé, route, simulateur, réassurance ;
+\item aux demandes de \textbf{définitions} : SMR, VaR, SCR, formule standard, DLNM, chaîne de Markov cachée, effet moisson, loi de Weibull, GPD, I de Moran, stop-loss, quote-part, etc. ;
+\item aux questions sur un \textbf{département} (« le SMR de la Creuse », « département 93 ») ou une \textbf{année} (« les chocs de 1969 »).
+\end{itemize}
+Chaque réponse cite les chiffres de l'étude et propose un bouton \bouton{Ouvrir la page} qui mène à l'analyse correspondante ; des suggestions de questions s'affichent sous la conversation.
+\capture{11_drsn.jpg}{DRSN répond à une question sur un département et à une demande de définition.}
+
+\section{Méthodologie et conclusion}
+La page \emph{Méthodologie} rassemble les modèles mathématiques (formules et notations), avec un sommaire cliquable. La \emph{Conclusion} reprend le fil rouge de l'étude
+et les recommandations pour la société, les assureurs et le régulateur.
+\capture{09_methodo.jpg}{Méthodologie : les formules de chaque modèle.}
+
+\section{Thèmes de couleur et documents}\label{sec:themes}
+Quatre thèmes sont proposés : \emph{Ardoise de nuit} (sombre, par défaut), \emph{Ivoire et bordeaux}, \emph{Ardoise et sarcelle}, \emph{Sauge et forêt}. Le choix est mémorisé par le navigateur.
+\capture{10_theme.jpg}{La même page avec le thème « Sauge et forêt ».}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{l>{\raggedright\arraybackslash}X}\toprule
+\textbf{Document} & \textbf{Contenu} \\ \midrule
+Rapport complet (PDF) & Rapport rédigé en \LaTeX{} : résumé, sommaire cliquable, listes des figures et des tableaux, neuf chapitres dont la gestion des risques, bibliographie, annexes méthodologiques. \\
+Note de synthèse (PDF) & L'étude résumée en 8 pages au format présentation (Beamer). \\
+Guide d'utilisation (PDF) & Le présent document. \\
+\bottomrule\end{tabularx}
+\end{center}
+
+\section{Questions fréquentes}
+\begin{description}[leftmargin=0pt,font=\bfseries\color{accent}]
+\item[Le fichier s'ouvre mais reste vide.] Utilisez un navigateur récent ; certains lecteurs intégrés à une messagerie bloquent les scripts : enregistrez d'abord le fichier sur le disque.
+\item[Un téléchargement ne démarre pas.] Autorisez les téléchargements pour les fichiers locaux dans les réglages du navigateur.
+\item[Comment revenir à la page d'ouverture ?] Rechargez la page (touche F5).
+\item[DRSN ne comprend pas ma question.] Reformulez avec un mot-clé de l'étude (par exemple « VaR », « canicule », « pauvreté ») ou cliquez sur une suggestion.
+\item[Les chiffres sont-ils réels ?] Oui : tous sont calculés sur les données publiques (Insee, Sentinelles, ERA5, Géorisques, Eurostat, ONISR) par les scripts fournis avec le projet.
+\end{description}
+\end{document}
