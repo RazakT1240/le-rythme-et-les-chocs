@@ -286,6 +286,7 @@ function plot(id, tr, lay, opt={}){
   const el = typeof id === "string" ? document.getElementById(id) : id; if (!el) return;
   const L = LAY(lay), page = el.closest(".page").id.slice(2);
   el._r0 = {x:L.xaxis && L.xaxis.range ? [...L.xaxis.range] : null, y:L.yaxis && L.yaxis.range ? [...L.yaxis.range] : null};   // échelle d'origine (filtre de période)
+  try { traduirePlot(tr, L); } catch(e) {}
   Plotly.newPlot(el, tr, L, CFG); try { menuGraphique(el); } catch(e) {}
   if (NOANIM || opt.static){ try { appliquerPeriode(el); } catch(e) {} return; }
   // état initial : séries ramenées à la ligne de base, axes figés, puis animation à l'apparition

@@ -167,4 +167,8 @@ html body .kpi.ac .kpic{color:#fff;opacity:.18}
 @media (max-width:620px){.b3d .b3d-row{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.b3d-it .o3{transition:none}}
 :root{--o3-noir:#000000;--o3-blanc:#ffffff;--o3-verre:#e9edf1;--o3-verre-ombre:#b9c2cc;--o3-verre-bord:#c9d1d9;--o3-graduation:#9aa4ae;--corail:#e0786a}
+.langue{display:inline-flex;border:1px solid currentColor;border-radius:8px;overflow:hidden;margin-right:10px;opacity:.85}
+.langue button{border:0;background:transparent;color:inherit;font-size:11.5px;font-weight:600;padding:3px 8px;cursor:pointer}
+.langue button.on{background:currentColor}.langue button.on{color:var(--brand,#7d2018)}
+aside.sb .langue{color:#fff;margin:0 0 8px 6px}#splash .langue{color:#fff}
 /* === COMPOSANTS : fin === */

@@ -1,0 +1,47 @@
+// ================================================================ TRADUCTION FRANÇAIS / ANGLAIS
+// Le français est la langue source. En anglais, chaque texte affiché est cherché dans un dictionnaire
+// (assets/i18n/en.json, intégré par build.py) après avoir remplacé ses nombres par « § » ; les nombres sont
+// remis dans l'ordre, au format anglais (1,234.5). Un texte absent du dictionnaire reste en français.
+let LANGUE = "fr"; try { LANGUE = localStorage.getItem("systole_langue") || "fr"; } catch(e) {}
+const DICT_EN = /*__I18N_EN__*/{};
+const NUM_RE = /[+−\-]?\d[\d   ]*(?:,\d+)?/g;
+const normI18n = t => t.replace(/\s+/g, " ").trim().replace(NUM_RE, "§");
+const nombreEN = n => n.replace(/[   ](?=\d{3})/g, ",").replace(/[   ]+$/, "").replace(/,(\d+)$/, ".$1").replace(/(\d),(\d{1,2})(?!\d)/, "$1.$2");
+function traduireTexte(t){
+  if (LANGUE !== "en" || !t || !/[A-Za-zÀ-ÿ]{2}/.test(t)) return t;
+  const k = normI18n(t), en = DICT_EN[k]; if (!en) return t;
+  const nums = t.replace(/\s+/g, " ").trim().match(NUM_RE) || [], parts = en.split("§");
+  if (parts.length - 1 !== nums.length) return t;   // nombre de nombres différent : on garde l'original
+  const out = parts.reduce((a, p, i) => a + p + (i < nums.length ? nombreEN(nums[i].trim()) : ""), "");
+  const deb = t.match(/^\s*/)[0], fin = t.match(/\s*$/)[0]; return deb + out + fin;
+}
+function traduire(root){
+  if (LANGUE !== "en" || !root) return;
+  const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {acceptNode:n => { const p = n.parentElement;
+    return !p || /^(SCRIPT|STYLE)$/.test(p.tagName) || p.closest(".js-plotly-plot") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; }});
+  const nodes = []; let n; while ((n = tw.nextNode())) nodes.push(n);
+  nodes.forEach(x => { const v = traduireTexte(x.nodeValue); if (v !== x.nodeValue) x.nodeValue = v; });
+  (root.querySelectorAll ? root.querySelectorAll("[title],[aria-label],[placeholder]") : []).forEach(e => ["title", "aria-label", "placeholder"].forEach(a => {
+    const v = e.getAttribute(a); if (v){ const w = traduireTexte(v); if (w !== v) e.setAttribute(a, w); } }));
+}
+// graphiques Plotly : titres d'axes, légendes, annotations et noms de séries traduits avant le dessin
+function traduirePlot(tr, lay){
+  if (LANGUE !== "en") return;
+  const t = o => { if (!o) return; if (typeof o.text === "string") o.text = traduireTexte(o.text.replace(/<[^>]+>/g, m => m)); };
+  tr.forEach(x => { if (typeof x.name === "string") x.name = traduireTexte(x.name); });
+  if (lay){ ["xaxis", "yaxis", "yaxis2", "xaxis2"].forEach(a => { if (lay[a] && lay[a].title) { if (typeof lay[a].title === "string") lay[a].title = traduireTexte(lay[a].title); else t(lay[a].title); } });
+    (lay.annotations || []).forEach(a => { if (typeof a.text === "string") a.text = traduireTexte(a.text); }); }
+}
+// tout ce qui apparaît ensuite (pages, fenêtres, infobulles) est traduit au vol
+if (LANGUE === "en"){
+  document.documentElement.lang = "en";
+  new MutationObserver(ms => ms.forEach(m => { m.addedNodes.forEach(n => { if (n.nodeType === 1) traduire(n); else if (n.nodeType === 3 && n.parentElement && !n.parentElement.closest(".js-plotly-plot")) { const v = traduireTexte(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; } });
+    if (m.type === "characterData" && m.target.parentElement && !m.target.parentElement.closest(".js-plotly-plot")) { const v = traduireTexte(m.target.nodeValue); if (v !== m.target.nodeValue) m.target.nodeValue = v; } }))
+    .observe(document.body, {childList:true, subtree:true, characterData:true});
+}
+// bouton de langue (menu latéral, couverture, accueil)
+function boutonLangue(){
+  const b = `<div class="langue" role="group" aria-label="Langue"><button data-l="fr" class="${LANGUE === "fr" ? "on" : ""}">FR</button><button data-l="en" class="${LANGUE === "en" ? "on" : ""}">EN</button></div>`;
+  ["#themes0", "#themes1", "#themes2"].forEach(s => { const e = document.querySelector(s); if (e && !e.parentElement.querySelector(".langue")) e.insertAdjacentHTML("beforebegin", b); });
+  document.querySelectorAll(".langue button").forEach(x => x.onclick = () => { try { localStorage.setItem("systole_langue", x.dataset.l); } catch(e) {} location.reload(); });
+}
