@@ -57,7 +57,28 @@ def carte(path, W=440):
 import sys
 src = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "build" / "data.json"
 out = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "dist" / "ACTUAVIZ_DRS_le_pouls_de_la_France.html"
-html = (H / "template.html").read_text(encoding="utf-8")
+# Organisation façon Crépin (IndabaX) : un gabarit, des feuilles de style, des modules communs, un fichier par page.
+CSS = ["style", "unslop", "marque"]                       # assets/css/*.css, dans cet ordre (les couches l'emportent)
+PACKAGES_DEBUT = ["pkg_socle", "pkg_graphiques"]          # packages/ : outils communs (icônes, navigation, cartes, graphiques)
+PAGES = ["intro", "synthese", "tendance", "rythme", "chocs", "signature", "moisson", "recurrence", "ete", "plan",
+         "territoires", "solva", "niveau", "catnat", "risque", "sante", "route", "methodo", "conclusion"]   # pages/pge_*.js
+PACKAGES_FIN = ["pkg_rapport_pdf", "pkg_demarrage"]       # export PDF, puis démarrage de l'application
+
+
+def lire(p):
+    return p.read_text(encoding="utf-8").rstrip("\n")
+
+
+def assembler():
+    """Gabarit app/layout.html + CSS + JS -> une seule page HTML (encore avec ses marqueurs de données)."""
+    css = "\n".join(lire(ROOT / "assets" / "css" / f"{c}.css") for c in CSS)
+    js = "\n".join([lire(ROOT / "packages" / f"{p}.js") for p in PACKAGES_DEBUT]
+                   + [lire(ROOT / "pages" / f"pge_{p}.js") for p in PAGES]
+                   + [lire(ROOT / "packages" / f"{p}.js") for p in PACKAGES_FIN])
+    return lire(H / "layout.html").replace("/*__CSS__*/", css, 1).replace("/*__JS__*/", js, 1) + "\n"
+
+
+html = assembler()
 data = json.loads(src.read_text(encoding="utf-8"))
 data["carte"] = carte(H / "geo" / "departements.geojson")
 plotly = (H / "vendor" / "plotly-cartesian.min.js").read_text(encoding="utf-8")

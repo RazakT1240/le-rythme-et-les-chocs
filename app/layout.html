@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le pouls de la France · ACTUAVIZ DRS</title>
+<style>
+/*__CSS__*/
+</style>
+</head>
+<body>
+
+<!-- ================= PAGE D'OUVERTURE ================= -->
+<section id="splash">
+  <div class="sp-rows" id="sp-rows"></div>
+  <canvas id="spbg"></canvas>
+  <div class="sp-veil"></div>
+  <div class="sp-top"><div class="mark"><i id="mk0"></i><span>ACTUAVIZ DRS</span></div><div class="themes" id="themes0"></div></div>
+  <div class="sp-card">
+    <div class="sp-inst">Institut des Actuaires</div>
+    <div class="sp-chal">Challenge Data Visualisation en Actuariat · 2026</div>
+    <svg class="sp-ecg" viewBox="0 0 700 46" preserveAspectRatio="none"><path d="M0 26 H120 l8 -4 l6 4 H170 l6 -20 l7 38 l6 -22 H250 l10 -6 l8 6 H300 l5 -12 l6 24 l5 -12 H318 l6 -18 l7 34 l6 -16 H420 l9 -5 l7 5 H470 l8 -22 l8 40 l7 -18 H560 l9 -4 l7 4 H700"/></svg>
+    <h1 class="sp-title">Le pouls de la France</h1>
+    <p class="sp-sub">58 ans de décès quotidiens lus par un assureur : ce qui revient chaque hiver, et ce qui coûte quand le rythme casse</p>
+    <div class="sp-kpi" id="sp-kpi"></div>
+    <div class="sp-team"><span class="brand">ACTUAVIZ <span>DRS</span></span> Serges · Deselie · Razak · Nils</div>
+    <div class="sp-cta"><button class="btn start" id="start">Entrer dans l'étude <svg class="ic" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z" fill="currentColor"/></svg></button>
+      <button class="btn ghost" id="sp-guide"><svg class="ic" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Guide d'utilisation (PDF)</button></div>
+  </div>
+  <div class="sp-foot">Insee · Réseau Sentinelles · Copernicus ERA5 · Géorisques · ONISR · Eurostat — 58 ans de décès quotidiens, France métropolitaine</div>
+</section>
+
+<!-- ================= ACCUEIL ================= -->
+<section id="home">
+  <canvas id="bg"></canvas>
+  <div class="h-top">
+    <div class="mark"><i id="mk1"></i><span>ACTUAVIZ DRS</span></div>
+    <div style="display:flex;gap:22px;align-items:center"><div class="hch"><b>Challenge Data Visualisation en Actuariat 2026</b> · <span class="inst">Institut des Actuaires</span></div><div class="themes" id="themes2"></div></div>
+  </div>
+  <div class="h-main">
+    <div>
+      <div class="h-kick">Challenge Data Visualisation</div>
+      <h1>Le pouls<br>de la <em>France</em></h1>
+      <p class="h-lede">Cinquante-huit ans de décès quotidiens lus comme un électrocardiogramme : un rythme saisonnier prévisible, brisé par des chocs.
+        Pourquoi surviennent-ils, qui frappent-ils, et que coûtent-ils à la société, aux assureurs et au régulateur&nbsp;?</p>
+      <div class="team"><div class="lab">Équipe</div><div class="grp">ACTUAVIZ <span>DRS</span></div><div class="mem" id="members"></div></div>
+      <div class="h-cta">
+        <button class="btn pri" id="enter">Consulter l'étude <svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <button class="btn sec" id="enter-m">Méthodologie et modèles</button>
+      </div>
+      <div class="h-dl" id="home-dl"></div>
+      <div class="h-kpi" id="home-k"></div>
+    </div>
+    <div class="h-axes"><div class="hd"><div><h3>Les axes de l'étude</h3><p>Cliquez sur un axe pour l'ouvrir directement.</p></div><span class="cnt" id="ax-cnt"></span></div>
+      <div class="axg" id="home-axes"></div>
+      <div class="ft"><button id="go-synth"></button><button id="go-meth"></button></div></div>
+  </div>
+  <div class="h-foot"><span>Tracé en fond : rapport entre décès hebdomadaires observés et attendus, France métropolitaine, 1968-2025 (Insee).</span>
+    <span>Sources : Insee · Réseau Sentinelles · Copernicus ERA5 · Géorisques · ONISR · Eurostat</span></div>
+</section>
+
+<!-- ================= APPLICATION ================= -->
+<div id="app" class="hidden">
+  <aside class="sb">
+    <div class="sb-h"><div class="mark" id="brand"><i id="mk2"></i><span>ACTUAVIZ DRS</span></div>
+      <button class="tg" id="toggle" title="Réduire / déployer le menu"></button></div>
+    <nav class="sn" id="nav"></nav>
+    <div class="sb-f"><div class="themes" id="themes1"><span>Thème</span></div>
+      <button class="ni" id="go-home" title="Retour à l'accueil"></button>
+      <button class="ni" id="pdf1" title="Télécharger le rapport complet (PDF)"></button>
+      <button class="ni" id="pdf3" title="Télécharger la note de synthèse (PDF)"></button>
+    </div>
+  </aside>
+  <canvas id="pbg"></canvas><main id="main"></main>
+</div>
+<div id="tip"></div>
+<div id="modal" class="hidden"><div class="box"><div id="m-ph" class="mph" hidden></div>
+  <div class="mh"><i id="m-i"></i><div><small id="m-k"></small><h3 id="m-t"></h3></div></div>
+  <div class="mb" id="m-b"></div>
+  <div class="mf"><a id="m-meth">Voir les formules dans la méthodologie</a><button class="btn pri" id="m-ok" style="padding:10px 18px">Afficher les résultats</button></div>
+</div></div>
+
+<script>/*__PLOTLY__*/</script>
+<script>
+/*__JS__*/
+</script>
+</body>
+</html>
+

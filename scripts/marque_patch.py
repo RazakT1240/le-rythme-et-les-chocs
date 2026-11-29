@@ -1,20 +1,18 @@
 """
-Couche « marque » sur app/template.html (choix du 29/11/2026, inspiré du tableau de bord IndabaX de Crépin).
+Couche « marque » : écrit assets/css/marque.css (choix du 29/11/2026, inspiré du tableau de bord IndabaX de Crépin).
 
 - Une couleur de marque pleine par thème (bordeaux par défaut) : menu latéral et en-tête de page en aplat,
   texte blanc ; cartes blanches sur fond clair.
 - Les couleurs des données (hiver, chaleur, Covid…) ne changent pas.
 
-Idempotent : retire l'ancienne couche avant d'écrire la nouvelle. Sélecteurs préfixés par « html body »
+Idempotent : réécrit le fichier à chaque fois. Sélecteurs préfixés par « html body »
 pour l'emporter sur la couche unslop, quel que soit l'ordre d'exécution des deux scripts.
 """
 import re
 from pathlib import Path
 
-P = Path(__file__).resolve().parents[1] / "app" / "template.html"
-s = P.read_text(encoding="utf-8")
+SORTIE = Path(__file__).resolve().parents[1] / "assets" / "css" / "marque.css"
 DEB, FIN = "/* === MARQUE : début === */", "/* === MARQUE : fin === */"
-s = re.sub(r"\n?" + re.escape(DEB) + ".*?" + re.escape(FIN), "", s, flags=re.S)
 
 CSS = r"""
 :root,[data-theme="ivoire"]{--brand:#9e2a1f;--brand-2:#7d2018}
@@ -56,6 +54,5 @@ html body .card{background:var(--surface)!important;border-color:var(--line)!imp
 html body .kpi.ac{border-top:3px solid var(--brand)!important}
 @media print{html body aside.sb{display:none}html body .hero{background:none!important;color:var(--ink)}html body .hero h2,html body .hero .crumb b{color:var(--ink)!important}}
 """
-s = s.replace("</style>", DEB + CSS + FIN + "\n</style>", 1)
-P.write_text(s, encoding="utf-8")
+SORTIE.write_text(DEB + CSS + FIN + "\n", encoding="utf-8")
 print("couche marque : menu et en-têtes en aplat, cartes blanches")

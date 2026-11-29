@@ -1,5 +1,5 @@
 """
-Passe « unslop » sur app/template.html (direction validée le 29/11/2026).
+Passe « unslop » : écrit assets/css/unslop.css (et retouche quelques textes de app/layout.html).
 
 Direction
 - Produit : 58 ans de décès quotidiens lus pour un comité d'assureur : ce qui est prévisible, ce qui coûte.
@@ -14,12 +14,12 @@ Méthode et valeurs : skill unslop de Damir Sokolovsky (@heydamir), CC BY 4.0.
 import re
 from pathlib import Path
 
-P = Path(__file__).resolve().parents[1] / "app" / "template.html"
-s = P.read_text(encoding="utf-8")
+ROOT = Path(__file__).resolve().parents[1]
+STYLE, SORTIE = ROOT / "assets" / "css" / "style.css", ROOT / "assets" / "css" / "unslop.css"
+TEXTES = [ROOT / "app" / "layout.html", ROOT / "packages" / "pkg_socle.js"]   # retouches de texte idempotentes
 DEB, FIN = "/* === UNSLOP : début === */", "/* === UNSLOP : fin === */"
-s = re.sub(re.escape(DEB) + ".*?" + re.escape(FIN), "", s, flags=re.S)
 
-css = s[s.index("<style"):s.index("</style>")]
+css = STYLE.read_text(encoding="utf-8")
 
 
 def selecteurs(motif):
@@ -138,7 +138,7 @@ couche.append("""
 """)
 couche.append(FIN)
 
-s = s.replace("</style>", "\n".join(couche) + "\n</style>", 1)
+SORTIE.write_text("\n".join(couche) + "\n", encoding="utf-8")
 
 # 4. Textes : un seul titre de produit, plus de citation décorative, un bouton qui dit ce qu'il fait
 rep = [
@@ -152,11 +152,11 @@ rep = [
     ('localStorage.getItem("actuaviz_theme_v2") || "nuit"', 'localStorage.getItem("actuaviz_theme_v3") || "ivoire"'),
     ('localStorage.setItem("actuaviz_theme_v2", k)', 'localStorage.setItem("actuaviz_theme_v3", k)'),
 ]
-for a, b in rep:
-    if a in s:
-        s = s.replace(a, b)
-    else:
-        print("   introuvable (déjà appliqué ?) :", a[:70])
+for f in TEXTES:
+    s = t = f.read_text(encoding="utf-8")
+    for a, b in rep:
+        t = t.replace(a, b)
+    if t != s:
+        f.write_text(t, encoding="utf-8")
 
-P.write_text(s, encoding="utf-8")
 print(f"couche unslop : {len(lourds)} règles en graisse lourde, {len(majuscules)} en majuscules, corrigées")
