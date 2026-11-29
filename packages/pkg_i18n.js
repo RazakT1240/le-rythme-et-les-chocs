@@ -17,12 +17,15 @@ function traduireTexte(t){
   const out = parts.reduce((a, p, i) => a + p + (i < nums.length ? nombreEN(nums[i].trim()) : ""), "");
   const deb = t.match(/^\s*/)[0], fin = t.match(/\s*$/)[0]; return deb + out + fin;
 }
+// un nœud déjà traduit n'est pas retraduit (« 34,207 » se lirait sinon comme une décimale française)
+const DEJA_EN = new WeakMap();
+function trNoeud(x){ if (DEJA_EN.get(x) === x.nodeValue) return; const v = traduireTexte(x.nodeValue); if (v !== x.nodeValue) x.nodeValue = v; DEJA_EN.set(x, x.nodeValue); }
 function traduire(root){
   if (LANGUE !== "en" || !root) return;
   const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {acceptNode:n => { const p = n.parentElement;
     return !p || /^(SCRIPT|STYLE)$/.test(p.tagName) || p.closest(".js-plotly-plot") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; }});
   const nodes = []; let n; while ((n = tw.nextNode())) nodes.push(n);
-  nodes.forEach(x => { const v = traduireTexte(x.nodeValue); if (v !== x.nodeValue) x.nodeValue = v; });
+  nodes.forEach(trNoeud);
   (root.querySelectorAll ? root.querySelectorAll("[title],[aria-label],[placeholder]") : []).forEach(e => ["title", "aria-label", "placeholder"].forEach(a => {
     const v = e.getAttribute(a); if (v){ const w = traduireTexte(v); if (w !== v) e.setAttribute(a, w); } }));
 }
@@ -48,8 +51,8 @@ function traduirePlot(tr, lay){
 // tout ce qui apparaît ensuite (pages, fenêtres, infobulles) est traduit au vol
 if (LANGUE === "en"){
   document.documentElement.lang = "en";
-  new MutationObserver(ms => ms.forEach(m => { m.addedNodes.forEach(n => { if (n.nodeType === 1) traduire(n); else if (n.nodeType === 3 && n.parentElement && !n.parentElement.closest(".js-plotly-plot")) { const v = traduireTexte(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; } });
-    if (m.type === "characterData" && m.target.parentElement && !m.target.parentElement.closest(".js-plotly-plot")) { const v = traduireTexte(m.target.nodeValue); if (v !== m.target.nodeValue) m.target.nodeValue = v; } }))
+  new MutationObserver(ms => ms.forEach(m => { m.addedNodes.forEach(n => { if (n.nodeType === 1) traduire(n); else if (n.nodeType === 3 && n.parentElement && !n.parentElement.closest(".js-plotly-plot")) trNoeud(n); });
+    if (m.type === "characterData" && m.target.parentElement && !m.target.parentElement.closest(".js-plotly-plot")) trNoeud(m.target); }))
     .observe(document.body, {childList:true, subtree:true, characterData:true});
 }
 // bouton de langue (menu latéral, couverture, accueil)

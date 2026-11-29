@@ -83,7 +83,7 @@ RENDER.synthese = () => {
     ["4. Qui, où, avec quoi", [["G","territoires","Territoires"],["F","ete","Déplacement vers l'été"],["H","plan","Plan canicule"],["R","niveau","Niveau de vie"],["J","route","Route"]]],
     ["5. Ce que ça coûte, et à qui", [["I","solva","Solvabilité II"],["I2","solva","Choc persistant"],["N","catnat","CatNat"],["S","sante","Santé"]]]];
   app("synthese", simpleHead("synthese", "Les chiffres clés, dans l'ordre du récit", "Un chiffre par axe, rangé dans les cinq parties de l'étude ; cliquez sur une tuile pour ouvrir l'analyse détaillée.") +
-    `<div class="tparts">${PARTIES.map(([t, ks]) => { const n = Math.min(ks.length, 4);
+    coeurAnnote() + `<div class="tparts mt">${PARTIES.map(([t, ks]) => { const n = Math.min(ks.length, 4);
       return `<div class="tpart" style="--n:${n}"><h3>${t}</h3><div class="tgrid">${ks.map(([k, pid, nom]) => tile(k, pid, nom)).join("")}</div></div>`; }).join("")}</div>` + `
     <div class="card rv mt"><h3>Cinquante-huit ans de chocs, une seule carte</h3><p class="s">Chaque nom est un choc de mortalité depuis 1968 ; taille = décès en excès ; couleur = type (hiver, chaleur, Covid-19). Survolez un nom pour le détail</p>
       ${legend([[C.hiver,"Épidémie d'hiver"],[C.chaleur,"Chaleur"],[C.covid,"Covid-19"],[C.ink2,"Autre"]])}<div id="s-nuage" class="nf"></div></div>
@@ -92,7 +92,7 @@ RENDER.synthese = () => {
       ${card("s-pie3", "Où va la dépense de santé ?", `Dépense courante par fonction, ${ok("S") ? D.S.last : ""}`, "ch sm")}</div>
     <div class="card rv mt"><h3>Carte de synthèse des risques par département</h3><p class="s">Filtrez par thème puis par indicateur : mortalité, chocs, exposition, socio-économie, climat, non-vie, route</p><div id="s-map"></div></div>`);
   $$(".tcard", P("synthese")).forEach(el => el.onclick = () => go(el.dataset.p));
-  dessinerJauges();
+  dessinerJauges(); oaActiver("oa-coeur");
   $$(".tcard", P("synthese")).forEach(t => { if (!t.querySelector(".spk, .tj")) t.insertAdjacentHTML("beforeend", `<span class="kpic" aria-hidden="true">${icon((PG(t.dataset.p) || {}).ic || "pulse")}</span>`); });
   nuageFrance("s-nuage", EPS.map(e => ({t:e.lab, w:e.exces, c:e.typ === "autre" ? C.ink2 : C[e.typ], tip:`${e.lab} : ${nf(e.exces)} décès en excès, +${nf(e.pct, 0)} %`})));
   const pc = {chaleur:C.chaleur, froid:C.froid, grippe:C.grippe, covid:C.covid}, nm = k => k[0].toUpperCase() + k.slice(1);

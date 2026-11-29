@@ -32,3 +32,7 @@ Références visuelles fournies : tableau de bord « Who Grows » de Gus Bavia (
       (nombres remplacés par « § », remis au format anglais), libellés et séparateurs des graphiques traduits au dessin,
       test `test_dictionnaire_anglais`. Restent en français : noms propres et noms de fichiers photo.
       Pour ajouter un texte : l'écrire en français dans la page, puis sa traduction dans un `en_0N.json`.
+
+## Lot 6 — Objets annotés (demande du 29/11 au soir) — FAIT
+- [x] Cœur en coupe dans une carte, étiquettes reliées, courbe de pouls, interrupteur rythme / chocs (Synthèse).
+- [x] Même forme pour le virus (Chocs) et le thermomètre (Été).

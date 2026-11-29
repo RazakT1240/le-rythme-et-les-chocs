@@ -31,3 +31,12 @@ Dictionnaire plutôt que double rédaction : le français reste la source ; chaq
 cherché dans `DICT_EN`, puis les nombres sont réinsérés au format anglais (point décimal, virgule des milliers).
 Un texte absent du dictionnaire reste en français (jamais de texte vide). Les libellés de données (épisodes, mois)
 passent aussi par une liste de mots (`MOTS_EN`). La langue est mémorisée dans le navigateur (`systole_langue`).
+
+## Objets annotés (29/11/2026, soir)
+Sur le modèle des maquettes « cœur 3D » fournies par l'utilisateur : un objet en relief (photo du cœur en coupe,
+virus et thermomètre en SVG) dans un panneau clair, des étiquettes reliées par un trait à un point de l'objet,
+une mini-courbe « pouls » et un interrupteur entre deux jeux d'indicateurs (`packages/pkg_objets_annotes.js`).
+Placés sur Synthèse (cœur : rythme / chocs), Chocs (virus : Covid-19 / épidémies d'hiver), Été (thermomètre :
+exposition / vulnérabilité). Compatible avec G11 : l'objet n'encode aucune donnée (pas de graphique en 3D) ;
+chaque chiffre est dans l'étiquette et vient de data.json. Animations coupées si `prefers-reduced-motion`.
+La traduction ne repasse plus sur un nœud déjà traduit (sinon « 34,207 » redevenait « 34.207 »).

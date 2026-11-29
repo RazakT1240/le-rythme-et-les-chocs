@@ -10,7 +10,7 @@ RENDER.chocs = () => {
     return {s, cum, k80, titre:`${k80} chocs sur ${s.length} font 80 % de l'excès de mortalité`}; })();
   app("chocs", kpis([[nf(B.k.n), "chocs détectés, 1968-2025", 1], [nf(B.k.part_hiver, 0) + " %", "de l'excès dû aux épidémies d'hiver"],
     [T.grippe ? nf(100*T.grippe/tot, 0) + " %" : "–", "des décès attribuables liés à la grippe (1985-2025)"], [B.dlnm ? "×" + nf(B.dlnm.rr_h5, 2) : "–", "risque de décès un jour d'été 5 °C au-dessus de la normale"]], KN.chocs) +
-    bandeCauses() + `<div class="card rv mt"><h3>Décès hebdomadaires observés et attendus, 1968-2025</h3><p class="s">Vue 2001-2025 par défaut : faites glisser la barre du bas pour remonter jusqu'en 1968. Bandes : chocs majeurs.</p>
+    bandeCauses() + virusAnnote() + `<div class="card rv mt"><h3>Décès hebdomadaires observés et attendus, 1968-2025</h3><p class="s">Vue 2001-2025 par défaut : faites glisser la barre du bas pour remonter jusqu'en 1968. Bandes : chocs majeurs.</p>
       ${legend([[C.ink,"Observé"],["#c9c4bc","Attendu (référence)"],[C.hiver,"Hiver"],[C.chaleur,"Chaleur"],[C.covid,"Covid-19"]])}<div id="b-week" class="ch lg"></div></div>
     <div class="g g2 mt">${card("b-attr", "Attribution annuelle de la surmortalité", "Décès attribuables par cause et par an", "ch lg", `<div id="b-leg"></div>`)}
     ${card("b-rr", "Chaleur et froid : écart à la normale et mortalité", "Risque relatif cumulé sur les retards (été : 0-5 jours ; hiver : 0-21 jours), IC à 95 %", "ch lg", legend([[C.chaleur,"Été (mai-septembre)"],[C.hiver,"Hiver (octobre-avril)"]]))}</div>
@@ -26,6 +26,7 @@ RENDER.chocs = () => {
       `Pour l'assureur : un choc n'est pas un aléa sans cause ; attribué à la grippe, au froid, à la chaleur ou au Covid-19, il devient un <b>scénario</b> que l'on peut chiffrer et provisionner à l'avance.`]) + `</div>`);
   const W = B.weekly, big = EPS.filter(e => e.exces > 9000);
   const AN = [["Grippe de Hong Kong 1969-70",.97],["Canicule d'août 2003",.97],["Grippe 2016-17",.88],["Covid-19, 1re vague",.97],["Covid-19, 2e vague",.82],["Canicules 2022",.7],["Triple épidémie 2022-23",.9]];
+  oaActiver("oa-virus");
   plot("b-week", [{x:W.t, y:W.att, type:"scatter", mode:"lines", line:{color:"#cfcac2", width:3}, hovertemplate:"Attendu : %{y:,.0f}<extra></extra>"},
     {x:W.t, y:W.obs, type:"scatter", mode:"lines", line:{color:C.ink, width:1.2}, hovertemplate:"Semaine du %{x|%d/%m/%Y}<br>Observé : %{y:,.0f}<extra></extra>"}],
     {hovermode:"x unified", margin:{l:52,r:12,t:20,b:20}, shapes:big.map(e => ({type:"rect", yref:"paper", x0:e.debut, x1:e.fin, y0:0, y1:1, fillcolor:C[e.typ], opacity:.15, line:{width:0}})),
