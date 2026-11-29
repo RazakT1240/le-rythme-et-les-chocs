@@ -117,4 +117,7 @@ html body .page.shown .rv{transition-delay:var(--d,0ms)!important}
 .logos.carte{margin-top:10px}
 #splash.cv .cv-logos{display:flex;justify-content:center}
 @media (max-width:820px){.logos.petit{display:none}.logos.couv{padding:8px 12px;gap:12px}.logos.couv .lg-i img{height:26px}.logos.couv .lg-u svg{height:22px}}
+.g.g12{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+@media (max-width:1100px){.g.g12{grid-template-columns:1fr}}
+.gx.anneau{max-height:250px}.gx.flux{max-height:320px}.gx.jauge{max-height:190px}
 /* === COMPOSANTS : fin === */
