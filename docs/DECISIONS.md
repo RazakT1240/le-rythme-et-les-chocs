@@ -1,0 +1,27 @@
+# Décisions
+
+Format : décision — justification. Les plus récentes en bas.
+
+## 29/11/2026 — gabarit, rigueur
+- Encadré « Pour l'assureur » séparé et placé avant « À retenir » ; question puis réponse dans l'en-tête — gabarit unique du récit.
+- Badge « Provisoire » sur les 7 pages qui exploitent la température tant que 6 départements (90 à 95) sont approchés par leurs voisins — l'approximation reste visible.
+- Six chiffres écrits en dur reliés à `data.json` (vignettes d'accueil, simulateur) — G1.
+- Format des nombres : espace insécable au lieu de l'espace fine U+202F, invisible dans la police d'interface (même choix que « Risque routier ») ; vrai signe moins.
+
+## 29/11/2026 — inspirations (Crépin, Gus Bavia, Risque routier)
+- Organisation du code façon Crépin (pages/, packages/, assets/) mais **un seul HTML** à la sortie — règlement éliminatoire.
+- Bandeau bordeaux plein, cartes blanches — demande de l'utilisateur (inspiration IndabaX).
+- Photos libres (Wikimedia Commons, NASA), une par page, crédits en introduction — demande de l'utilisateur ; pas de photo d'IndabaX (droits).
+- Couverture cinématographique façon Gus Bavia **sans vidéo** : animation en code (pouls 1968-2025 tracé, chocs annotés) — hors ligne, léger.
+- Emojis conservés dans la note explicative — choix de l'utilisateur, **contre** l'avis du skill unslop et la règle G11 de « Risque routier ».
+- Mini-courbes dans les tuiles de synthèse et les KPI — accord de l'utilisateur (« Risque routier » en a aussi).
+- Cinq graphiques remplacés à information égale (courbe annotée, Pareto, radar, double rose, treemap + barres classées) — « sans en faire trop » : pas d'ajout, des remplacements.
+- Rose, radar, treemap dessinés en SVG maison : le Plotly embarqué (version « cartesian ») ne les a pas ; la version complète coûterait +3 Mo.
+- Filtre de **période** seulement (pas de filtre de département global) : la plupart des analyses sont nationales ; une puce dit ce qui est filtré ; les KPI ne bougent pas.
+- Verso des KPI écrit pour les 6 pages du fil principal seulement (24 cartes) — les autres gardent des tuiles simples.
+- Pareto : deux panneaux superposés partageant l'axe des x (et non un double axe Y superposé) — G11.
+- Pas de ruff (dépendance non installée, à accepter par l'utilisateur) ; tests pytest + `node --check` à la place.
+
+## Constats contraires ou non vérifiés (G3)
+- **Territoires** : le titre parle d'un « gradient nord-sud » ; aucune mesure de latitude n'est calculée, c'est invérifiable en l'état. Le volet « social » est mesuré (ρ SMR-pauvreté = 0,21, p = 0,04). À calculer ou à retirer du titre.
+- **Niveau de vie** : l'écart Q1 / Q5 existe (SMR 102,3 contre 95,9) mais n'est pas monotone (Q4 = 102,8). Le titre reste défendable ; le texte doit le dire.
