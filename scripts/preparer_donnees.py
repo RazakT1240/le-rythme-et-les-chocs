@@ -1,0 +1,106 @@
+"""
+Prépare data/entree/ : les données d'entrée de src/analyse.py, au format attendu par le code de Serges.
+
+    python scripts/preparer_donnees.py
+
+Principe : on part des données collectées par Serges (data/externe/) et on REMPLACE celles qui sont
+moins bonnes par les tables nettoyées du projet mortality-challenge (data/projet/) :
+
+| Fichier attendu                                  | Source retenue | Pourquoi |
+| temperature_france_quotidienne.csv (date;tmoy;tmax) | projet : moyenne des 96 départements pondérée par la population (Open-Meteo, ERA5-Land) | Serges : moyenne de 8 villes |
+| temperature_departements.csv (date;dep;tmoy)     | projet : 96 départements, 1968-2025 | Serges : depuis 2018 seulement |
+| deces_detail/*.csv                               | projet : fichier des décès dédoublonné, filtré sur la date de décès, champ FM, 1990-2025 | Serges : non dédoublonné, dates hors période |
+| tout le reste (Insee, population, grippe, CatNat, route, santé, comparateur, contours) | Serges | identique ou spécifique à ses axes |
+
+Les tables du projet sont des parquet (lus avec pandas / pyarrow). La colonne tmax n'est pas utilisée
+par analyse.py : elle est laissée vide (la moyenne nationale n'existe que pour tmean).
+"""
+from __future__ import annotations
+
+import shutil
+import sys
+from pathlib import Path
+
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+EXT = ROOT / "data" / "externe"
+PRJ = ROOT / "data" / "projet"
+# source vivante : les tables du projet mortality-challenge (mises à jour par sa finalisation nocturne) ;
+# la copie data/projet ne sert que si ce projet n'est pas à côté
+VIVANT = ROOT.parent / "mortality-challenge" / "data" / "processed"
+
+
+def table(nom: str) -> Path:
+    """Chemin d'une table préparée : d'abord le projet vivant, sinon la copie data/projet."""
+    if (VIVANT / nom).exists():
+        return VIVANT / nom
+    trouve = list(PRJ.rglob(nom))
+    if not trouve:
+        raise FileNotFoundError(nom)
+    return trouve[0]
+OUT = ROOT / "data" / "entree"
+AN_MIN, AN_MAX = 1990, 2025          # fichier des décès complet à partir de 1990 (rapport des données)
+
+
+def copier_serges() -> None:
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    shutil.copytree(EXT, OUT, ignore=shutil.ignore_patterns("temperature_*.csv", "deces_detail", "RAPPORT_COLLECTE.txt"))
+    print(f"copié depuis data/externe : {sorted(p.name for p in OUT.iterdir())}")
+
+
+def temperatures() -> None:
+    nat = pd.read_parquet(table("temperature_nationale.parquet"))
+    nat = nat.assign(tmoy=nat["tmean_ponderee"].round(2), tmax="")[["date", "tmoy", "tmax"]]
+    nat["date"] = nat["date"].dt.strftime("%Y-%m-%d")
+    nat.to_csv(OUT / "temperature_france_quotidienne.csv", sep=";", index=False)
+    dep = pd.read_parquet(table("temperature_jour.parquet"), columns=["date", "dep", "tmean"])
+    dep = dep.rename(columns={"tmean": "tmoy"})
+    dep["dep"] = dep["dep"].astype(str)
+    dep["date"] = dep["date"].dt.strftime("%Y-%m-%d")
+    dep["tmoy"] = dep["tmoy"].round(1)
+    dep.to_csv(OUT / "temperature_departements.csv", sep=";", index=False)
+    src = pd.read_parquet(table("temperature_jour.parquet"), columns=["dep", "source"])
+    proxy = sorted(src.loc[src["source"] != "open_meteo", "dep"].astype(str).unique())
+    print(f"températures : nationale {len(nat)} jours, départementale {len(dep)} lignes"
+          + (f" ; PROVISOIRE, départements approchés par leurs voisins : {' '.join(proxy)}" if proxy else ""))
+
+
+def deces() -> None:
+    d = pd.read_parquet(table("deces_indiv_agrege.parquet"),
+                        columns=["date", "annee", "age", "sexe", "dep", "champ_fm", "nb_deces"],
+                        filters=[("champ_fm", "=", True), ("annee", ">=", AN_MIN), ("annee", "<=", AN_MAX)])
+    d["dep"] = d["dep"].astype(str)
+    d["sexe"] = d["sexe"].astype(str).map({"H": "1", "F": "2"})
+    out = OUT / "deces_detail"
+    out.mkdir(parents=True, exist_ok=True)
+    j = d.groupby(["date", "dep"], as_index=False)["nb_deces"].sum().rename(columns={"nb_deces": "n"})
+    j["date"] = j["date"].dt.strftime("%Y-%m-%d")
+    j.to_csv(out / "deces_jour_departement.csv", sep=";", index=False)
+    d["age5"] = (d["age"].clip(upper=95) // 5) * 5
+    a = d.groupby(["annee", "dep", "sexe", "age5"], as_index=False)["nb_deces"].sum().rename(columns={"nb_deces": "n"})
+    a.to_csv(out / "deces_annee_departement_sexe_age.csv", sep=";", index=False)
+    d["grage"] = pd.cut(d["age"], [-1, 64, 74, 84, 200], labels=["0-64", "65-74", "75-84", "85+"]).astype(str)
+    g = d.groupby(["date", "grage"], as_index=False)["nb_deces"].sum().rename(columns={"nb_deces": "n"})
+    g["date"] = g["date"].dt.strftime("%Y-%m-%d")
+    g.to_csv(out / "deces_jour_groupe_age.csv", sep=";", index=False)
+    print(f"décès individuels (FM, {AN_MIN}-{AN_MAX}) : {int(d['nb_deces'].sum()):,} décès ; "
+          f"{len(j)} lignes jour×dép, {len(a)} lignes an×dép×sexe×âge, {len(g)} lignes jour×âge".replace(",", " "))
+
+
+def main() -> int:
+    for p in (EXT,):
+        if not p.exists():
+            print(f"dossier manquant : {p}")
+            return 1
+    copier_serges()
+    print(f"tables du projet lues dans : {table('deces_jour.parquet').parent}")
+    temperatures()
+    deces()
+    print(f"données d'entrée prêtes dans {OUT.relative_to(ROOT)}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

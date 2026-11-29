@@ -25,7 +25,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from modele import Baseline, CollectiveRisk, detect_episodes  # noqa: E402
 
-D = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parent / "data" / "externe"
+D = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parent / "data" / "entree"
 OUT = Path(sys.argv[2]) if len(sys.argv) > 2 else HERE.parent / "build" / "data.json"
 RES: dict = {}
 MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
