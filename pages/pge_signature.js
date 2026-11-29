@@ -7,7 +7,7 @@ RENDER.signature = () => {
   const big = [...Cc.prof].sort((a, b) => b.total - a.total)[0];
   app("signature", kpis([[Cc.k, "groupes retenus par le critère BIC", 1], [nf(Cc.purete, 0) + " %", "d'accord avec les causes connues"], [nf(M.n_ep), "épisodes classés"], [big.n, `épisodes dans le groupe le plus lourd`]]) +
     `<div class="g g21">${card("c-sc", "Carte des signatures", "Chaque bulle est un épisode ; couleur = groupe trouvé par le modèle ; taille = décès en excès", "ch lg", `<div id="c-leg"></div>`)}
-    <div class="card rv"><h3>Profil des groupes</h3><p class="s">Valeurs médianes</p><div id="c-tab"></div><div id="c-bic" class="ch sm" style="height:180px"></div></div></div>
+    <div class="card rv"><h3>Profil des groupes</h3><p class="s">Valeurs médianes ; chaque axe est rapporté au groupe le plus élevé. Survolez une forme pour les valeurs</p><div id="c-tab"></div><div id="c-bic" class="ch sm" style="height:180px"></div></div></div>
     <div class="g g2 mt">${card("c-kp", "Densité des pics, par type de choc", "Estimation par noyau : intensité du pic (% au-dessus de l'attendu)", "ch", `<div class="cleg"></div>`)}
     ${card("c-kd", "Densité des durées, par type de choc", "Estimation par noyau : durée de l'épisode (jours, échelle log)", "ch", `<div class="cleg"></div>`)}</div><div class="mt">` +
     ins([`Le critère BIC retient <b>${Cc.k} groupes</b>. Ils recoupent à <b>${nf(Cc.purete, 0)} %</b> les causes connues (hiver, chaleur, Covid) alors que le modèle ne les connaît pas : la durée, le pic et la saison suffisent à reconnaître un choc.`,
@@ -20,8 +20,8 @@ RENDER.signature = () => {
       marker:{color:PAL[p.c], size:pts.map(q => 6 + 30*Math.sqrt(q.ex/mx)), opacity:.82, line:{color:"#fff", width:1}},
       hovertemplate:"<b>%{text}</b><br>%{x} jours · pic +%{y:.0f} %<br>%{customdata[0]:,.0f} décès · appartenance %{customdata[1]} %<extra>" + p.nom + "</extra>"}; }),
     {xaxis:{type:"log", title:T_("durée (jours, échelle log)"), tickvals:[5,10,20,50,100]}, yaxis:{title:T_("pic : % au-dessus de l'attendu")}});
-  $("#c-tab").innerHTML = `<table class="t"><thead><tr><th>Groupe</th><th class="r">n</th><th class="r">Durée</th><th class="r">Pic</th><th class="r">Été</th></tr></thead><tbody>${Cc.prof.map(p =>
-    `<tr><td><i class="chip" style="background:${PAL[p.c]}"></i>${p.nom}</td><td class="r">${p.n}</td><td class="r">${p.duree} j</td><td class="r">+${p.pic} %</td><td class="r">${p.ete} %</td></tr>`).join("")}</tbody></table>`;
+  radar("c-tab", [{t:"Durée", f:v => nf(v, 0) + " j"}, {t:"Pic", f:v => "+" + nf(v, 0) + " %"}, {t:"Excès", f:v => nf(v) + " décès"}, {t:"Part d'été", f:v => nf(v, 0) + " %"}],
+    Cc.prof.map(p => ({nom:p.nom, c:PAL[p.c], n:p.n, v:[p.duree, p.pic, p.exces, p.ete]})));
   { const ty = ["hiver","chaleur","autre","covid"].filter(t => EPS.filter(e => e.typ === t).length >= 4);
     $$("#p-signature .cleg").forEach(x => x.innerHTML = legend(ty.map(t => [C[t], TYP[t]])));
     const dens = (f, lo, hi, tx) => ty.map(t => { const k = kde(EPS.filter(e => e.typ === t).map(f), 140, lo, hi);

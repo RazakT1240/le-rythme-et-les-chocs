@@ -4,6 +4,10 @@ RENDER.chocs = () => {
   app("chocs", head("chocs", "Des chocs identifiables, et attribuables à leurs causes", "Tout écart durable à la mortalité attendue est un choc ; un modèle sépare ensuite la part de la température, de la grippe et du Covid-19."));
   if (!ok("B")){ app("chocs", `<div id="b-x"></div>`); miss("b-x"); return; }
   const c03 = EPS.find(e => e.lab === "Canicule d'août 2003"), At = B.attrib || {}, T = At.total || {}, tot = Object.values(T).reduce((a, b) => a + b, 0) || 1;
+  // Pareto : combien de chocs font 80 % de l'excès (titre calculé depuis les données)
+  const PARETO = (() => { const s = [...EPS].sort((a, b) => b.exces - a.exces), tot = s.reduce((a, e) => a + e.exces, 0) || 1; let c = 0;
+    const cum = s.map(e => (c += e.exces, 100 * c / tot)), k80 = cum.findIndex(v => v >= 80) + 1;
+    return {s, cum, k80, titre:`${k80} chocs sur ${s.length} font 80 % de l'excès de mortalité`}; })();
   app("chocs", kpis([[nf(B.k.n), "chocs détectés, 1968-2025", 1], [nf(B.k.part_hiver, 0) + " %", "de l'excès dû aux épidémies d'hiver"],
     [T.grippe ? nf(100*T.grippe/tot, 0) + " %" : "–", "des décès attribuables liés à la grippe (1985-2025)"], [B.dlnm ? "×" + nf(B.dlnm.rr_h5, 2) : "–", "risque de décès un jour d'été 5 °C au-dessus de la normale"]], KN.chocs) +
     `<div class="card rv"><h3>Décès hebdomadaires observés et attendus, 1968-2025</h3><p class="s">Vue 2001-2025 par défaut : faites glisser la barre du bas pour remonter jusqu'en 1968. Bandes : chocs majeurs.</p>
@@ -12,7 +16,7 @@ RENDER.chocs = () => {
     ${card("b-rr", "Chaleur et froid : écart à la normale et mortalité", "Risque relatif cumulé sur les retards (été : 0-5 jours ; hiver : 0-21 jours), IC à 95 %", "ch lg", legend([[C.chaleur,"Été (mai-septembre)"],[C.hiver,"Hiver (octobre-avril)"]]))}</div>
     <div class="g g2 mt">${card("b-hmm", "Markov caché : part de l'année passée dans chaque régime", "Moyenne annuelle des probabilités lissées", "ch", legend([["#e4e1db","Calme"],["#f0a37f","Tension"],[C.accent,"Crise"]]))}
     <div class="card rv"><h3>Les dix plus grands chocs</h3><p class="s">Décès en excès cumulés sur l'épisode ; barres proportionnelles aux valeurs</p><div id="b-top"></div></div></div>
-    <div class="g g2 mt"><div class="card rv"><h3>Nuage des chocs</h3><p class="s">Les 45 plus grands épisodes : taille = décès en excès, couleur = type de choc</p>${legend([[C.hiver,"Hiver"],[C.chaleur,"Chaleur"],[C.covid,"Covid-19"],[C.autre,"Autre"]])}<div id="b-wc"></div></div>
+    <div class="g g2 mt">${card("b-par", PARETO.titre, "Pareto : épisodes triés du plus lourd au plus léger ; en bas, part cumulée de l'excès total. Couleur = type de choc", "ch lg", legend([[C.hiver,"Hiver"],[C.chaleur,"Chaleur"],[C.covid,"Covid-19"],[C.autre,"Été, autre cause"]]))}
     ${card("b-dec", "Qui pèse dans les chocs, décennie par décennie ?", "Part des décès en excès par type de choc (empilé à 100 %)", "ch", legend([[C.hiver,"Hiver"],[C.chaleur,"Chaleur"],[C.covid,"Covid-19"],[C.autre,"Été, autre cause"]]))}</div><div class="mt">` +
     ins([`<b>${nf(B.k.n)} épisodes</b> en 58 ans (${B.k.n_h} hivernaux, ${B.k.n_c} de chaleur avérée, ${B.k.n_v} Covid, ${B.k.n_a} estivaux sans chaleur marquée). La canicule de 2003 est le plus <b>violent</b> (+${nf(c03 && c03.pct, 0)} % en ${c03 && c03.duree} jours), la grippe de 1969-70 et le Covid-19 les plus <b>lourds</b>.`,
       At.total && `<b>Causes (1985-2025) :</b> ${Object.entries(T).map(([k, v]) => `${k} ${nf(100*v/tot, 0)} %`).join(", ")} des décès attribuables. Le modèle explique ${nf(At.dev, 0)} % de la déviance laissée par la référence.`,
@@ -31,7 +35,15 @@ RENDER.chocs = () => {
   const mxE = top[0].exces, mxP = Math.max(...top.map(e => e.pct)), mxD = Math.max(...top.map(e => e.duree));
   $("#b-top").innerHTML = `<table class="t"><thead><tr><th>Épisode</th><th style="width:15%">Jours</th><th style="width:24%">Excès</th><th style="width:19%">vs attendu</th></tr></thead><tbody>${top.map(e =>
     `<tr><td style="white-space:nowrap"><i class="chip" style="background:${C[e.typ]}"></i><b style="font-weight:600">${e.lab}</b><div style="font-size:11px;color:var(--muted);padding-left:16px">${sD(e.debut)} → ${sD(e.fin)}</div></td>${dbar(e.duree, mxD, "#7d828b", e.duree)}${dbar(e.exces, mxE, C[e.typ], nf(e.exces))}${dbar(e.pct, mxP, C.accent, "+" + nf(e.pct, 0) + " %")}</tr>`).join("")}</tbody></table>`;
-  wordCloud("b-wc", [...EPS].sort((a, b) => b.exces - a.exces).slice(0, 45).map(e => ({t:e.lab, w:e.exces, c:e.typ === "autre" ? C.ink2 : C[e.typ], b:e.exces > 12000, tip:`${e.lab} : ${nf(e.exces)} décès en excès, +${nf(e.pct, 0)} %`})));
+  { const {s, cum, k80} = PARETO, rk = s.map((_, i) => i + 1);
+    plot("b-par", [{x:rk, y:s.map(e => e.exces), type:"bar", marker:{color:s.map((e, i) => i < k80 ? C[e.typ] : rgba(C[e.typ], .3))}, text:s.map(e => e.lab), name:"excès",
+        hovertemplate:"<b>%{text}</b><br>rang %{x} : %{y:,.0f} décès en excès<extra></extra>"},
+      {x:rk, y:cum, type:"scatter", mode:"lines", line:{color:C.ink, width:2}, yaxis:"y2", name:"part cumulée", hovertemplate:"%{x} premiers chocs : %{y:.0f} % de l'excès<extra></extra>"}],
+      {bargap:.15, showlegend:false, xaxis:{title:T_("rang du choc (du plus lourd au plus léger)"), anchor:"y2"}, yaxis:{domain:[.42, 1], title:T_("décès en excès"), tickformat:",.0f"},
+       yaxis2:{domain:[0, .34], range:[0, 102], ticksuffix:" %", title:T_("cumul"), anchor:"x"},
+       shapes:[{type:"line", xref:"x", yref:"y2", x0:.5, x1:s.length + .5, y0:80, y1:80, line:{color:C.muted, dash:"dot", width:1}},
+               {type:"line", xref:"x", yref:"paper", x0:k80 + .5, x1:k80 + .5, y0:0, y1:1, line:{color:C.accent, dash:"dot", width:1.5}}],
+       annotations:[{x:k80 + .5, y:80, xref:"x", yref:"y2", text:`<b>${k80} chocs</b> = 80 %`, showarrow:true, arrowhead:0, ax:40, ay:-18, font:{size:11.5, color:C.ink}, bgcolor:rgba(C.surface, .9)}]}); }
   { const dec = [...new Set(EPS.map(e => Math.floor(+e.debut.slice(0, 4)/10)*10))].sort(), ty = ["hiver","chaleur","covid","autre"];
     plot("b-dec", ty.map(t => ({x:dec.map(d => d + "s"), y:dec.map(d => EPS.filter(e => e.typ === t && Math.floor(+e.debut.slice(0, 4)/10)*10 === d).reduce((a, e) => a + e.exces, 0)), type:"bar", name:TYP[t],
       marker:{color:C[t], line:{color:C.surface, width:2}}, hovertemplate:`%{x} · ${TYP[t]} : %{y:.0f} %<extra></extra>`})), {barmode:"stack", barnorm:"percent", bargap:.25, yaxis:{ticksuffix:" %", range:[0, 100]}}); }

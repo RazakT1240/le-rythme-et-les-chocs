@@ -4,7 +4,7 @@ const slug = s => String(s || "graphique").normalize("NFD").replace(/[̀-ͯ]/g, 
 const titreCarte = card => { const h = card.querySelector("h3"); return h ? h.textContent.trim() : "Graphique"; };
 
 function menuGraphique(gd){
-  const card = gd.closest(".card"); if (!card || card.querySelector(".cmenu")) return;
+  const card = gd.closest(".card"); if (!card) return; card._gd = gd; if (card.querySelector(".cmenu")) return;
   card.classList.add("has-menu");
   card.insertAdjacentHTML("afterbegin", `<div class="cmenu noprint"><button class="cm-btn" aria-label="Actions sur le graphique" aria-haspopup="true">${icon("dots")}</button>
     <div class="cm-list" role="menu" hidden>
@@ -18,7 +18,7 @@ document.addEventListener("click", e => {
   $$(".cm-list").forEach(l => { if (!btn || l !== btn.nextElementSibling) l.hidden = true; });
   if (btn){ const l = btn.nextElementSibling; l.hidden = !l.hidden; e.stopPropagation(); return; }
   if (!item) return;
-  const card = item.closest(".card"), gd = card.querySelector(".js-plotly-plot"); item.parentElement.hidden = true;
+  const card = item.closest(".card"), gd = card._gd || card.querySelector(".js-plotly-plot"); item.parentElement.hidden = true;
   if (item.dataset.a === "zoom") agrandir(card);
   if (item.dataset.a === "png" && gd) imagePNG(gd, titreCarte(card));
   if (item.dataset.a === "data" && gd) voirDonnees(gd, titreCarte(card));
@@ -36,6 +36,14 @@ function agrandir(card){
 document.addEventListener("click", e => { const c = e.target.closest(".cm-close"); if (c) agrandir(c.closest(".card")); });
 document.addEventListener("keydown", e => { if (e.key === "Escape"){ const f = $(".card.full"); if (f) agrandir(f); const m = $("#dmodal:not([hidden])"); if (m) m.hidden = true; } });
 function imagePNG(gd, titre){
+  if (!gd.data){   // graphique SVG maison : on le dessine sur un canevas
+    const svg = gd.querySelector("svg"); if (!svg) return;
+    const vb = svg.viewBox.baseVal, k = 2, cv = document.createElement("canvas"); cv.width = vb.width * k; cv.height = vb.height * k;
+    const img = new Image(), src = new XMLSerializer().serializeToString(svg).replace("<svg", `<svg xmlns="http://www.w3.org/2000/svg" width="${vb.width}" height="${vb.height}"`);
+    img.onload = () => { const x = cv.getContext("2d"); x.fillStyle = C.surface; x.fillRect(0, 0, cv.width, cv.height); x.drawImage(img, 0, 0, cv.width, cv.height);
+      const a = document.createElement("a"); a.href = cv.toDataURL("image/png"); a.download = slug(titre) + ".png"; document.body.appendChild(a); a.click(); a.remove(); };
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(src); return;
+  }
   // fond plein pour que l'image reste lisible hors du tableau de bord
   const bg = gd.layout.paper_bgcolor;
   Plotly.relayout(gd, {paper_bgcolor:C.surface}).then(() => Plotly.downloadImage(gd, {format:"png", filename:slug(titre), scale:2, width:gd.clientWidth, height:gd.clientHeight}))
@@ -43,6 +51,7 @@ function imagePNG(gd, titre){
 }
 function tableDonnees(gd){
   // une ligne par point : série, x, y (ou valeur pour les cartes de chaleur)
+  if (!gd.data) return (gd._rows || []).map(r => [r[0], r[1], r[2], ""]);
   const rows = [];
   gd.data.forEach((t, k) => {
     // nom de la série : son nom, sinon celui de son infobulle (« chaleur : … » ou <extra>…</extra>)
@@ -55,7 +64,7 @@ function tableDonnees(gd){
   return rows;
 }
 function voirDonnees(gd, titre){
-  const rows = tableDonnees(gd), hm = gd.data.some(t => t.type === "heatmap");
+  const rows = tableDonnees(gd), hm = !!gd.data && gd.data.some(t => t.type === "heatmap");
   const head = hm ? ["Série", "Ligne", "Colonne", "Valeur"] : ["Série", "x", "y"];
   const cell = v => typeof v === "number" ? (Number.isInteger(v) && v >= 1800 && v <= 2200 ? String(v) : nf(v, Math.abs(v) < 10 && v % 1 ? 3 : (v % 1 ? 1 : 0))) : (v == null ? "–" : String(v));
   let m = $("#dmodal");

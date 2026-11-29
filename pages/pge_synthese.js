@@ -56,16 +56,17 @@ RENDER.synthese = () => {
     <div class="card rv mt"><h3>Carte de synthèse des risques par département</h3><p class="s">Filtrez par thème puis par indicateur : mortalité, chocs, exposition, socio-économie, climat, non-vie, route</p><div id="s-map"></div></div>`);
   $$(".tcard", P("synthese")).forEach(el => el.onclick = () => go(el.dataset.p));
   const pc = {chaleur:C.chaleur, froid:C.froid, grippe:C.grippe, covid:C.covid}, nm = k => k[0].toUpperCase() + k.slice(1);
-  const pie = (id, labels, values, colors) => plot(id, [{type:"pie", hole:.6, labels, values, marker:{colors, line:{color:"#fff", width:2}}, textinfo:"percent", textposition:"inside", sort:false,
-    hovertemplate:"%{label} : %{value:,.0f}<extra></extra>"}], {showlegend:true, legend:{orientation:"h", y:-.12, font:{size:11}}, margin:{l:10,r:10,t:6,b:10}});
+  // part de chaque catégorie, en barres classées avec étiquettes directes (plus lisible qu'un anneau à 4-5 parts)
+  const pie = (id, labels, values, colors) => { const tot = values.reduce((a, b) => a + Math.max(0, b), 0) || 1, o = labels.map((l, i) => i).sort((a, b) => values[a] - values[b]);
+    plot(id, [{type:"bar", orientation:"h", y:o.map(i => labels[i]), x:o.map(i => 100 * Math.max(0, values[i]) / tot), marker:{color:o.map(i => colors[i])},
+      text:o.map(i => nf(100 * Math.max(0, values[i]) / tot, 0) + " %"), textposition:"outside", cliponaxis:false, customdata:o.map(i => values[i]),
+      hovertemplate:"%{y} : %{customdata:,.0f} (%{x:.0f} %)<extra></extra>"}], {xaxis:{visible:false, range:[0, 112]}, yaxis:{automargin:true}, bargap:.35, margin:{l:8,r:16,t:6,b:6}}); };
   if (ok("B") && D.B.attrib){ const T = D.B.attrib.total, ks = Object.keys(T); pie("s-pie1", ks.map(nm), ks.map(k => T[k]), ks.map(k => pc[k])); } else miss("s-pie1");
   if (EPS.length){ const ty = ["hiver","chaleur","covid","autre"]; pie("s-pie2", ty.map(t => TYP[t]), ty.map(t => EPS.filter(e => e.typ === t).reduce((s, e) => s + e.exces, 0)), ty.map(t => C[t])); }
   if (ok("S")){ const st = D.S.struct, short = {"Soins curatifs":"Curatif","Soins de réadaptation":"Réadaptation","Soins de longue durée (santé)":"Longue durée (santé)",
       "Soins de longue durée (social)":"Longue durée (social)","Services auxiliaires (non spécifiés par fonction)":"Services auxiliaires","Biens médicaux (non spécifiés par fonction)":"Biens médicaux",
       "Soins préventifs":"Prévention","Gouvernance et administration des systèmes de santé et du financement":"Gouvernance"}, ks = Object.keys(st);
-    plot("s-pie3", [{type:"pie", hole:.6, labels:ks.map(k => short[k] || k), values:ks.map(k => st[k]), marker:{colors:["#2a78d6","#9cc0ea","#b42318","#e58f87","#a9adb4","#eb6834","#1baf7a","#6250d6"], line:{color:"#fff", width:2}},
-      textinfo:"percent", textposition:"inside", sort:false, hovertemplate:"%{label} : %{value:.0f} Md€<extra></extra>"}],
-      {showlegend:true, legend:{orientation:"v", x:1.02, y:.5, font:{size:10.5}}, margin:{l:4,r:4,t:6,b:6}}); } else miss("s-pie3");
+    treemap("s-pie3", ks.map(k => ({l:short[k] || k, v:st[k]})), {fmt:v => nf(v, 0) + " Md€", nom:"dépense (Md€)"}); } else miss("s-pie3");
   mapWidget($("#s-map"), D.G && D.G.smr ? "smr" : "p75");
 };
 
