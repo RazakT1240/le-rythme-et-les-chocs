@@ -112,3 +112,12 @@ def test_html_autonome():
     assert not re.search(r'<script[^>]+src="https?:', h), "script externe : le HTML doit marcher hors ligne"
     assert not re.search(r'<link[^>]+rel="stylesheet"[^>]+href="https?:', h), "feuille de style externe"
     assert "/*__" not in h, "marqueur d'assemblage non remplacé"
+
+
+def test_dictionnaire_anglais():
+    """Chaque traduction garde le même nombre d'emplacements de nombre (§) que le texte français."""
+    import glob, json
+    for f in sorted(glob.glob(str(ROOT / "assets" / "i18n" / "en_*.json"))):
+        d = json.loads(open(f, encoding="utf-8").read())
+        bad = [k for k, v in d.items() if k.count("§") != v.count("§")]
+        assert not bad, (f, bad[:3])
