@@ -201,7 +201,10 @@ C03 = EP[EP.libelle == "Canicule d'août 2003"].sort_values("exces").iloc[-1]
 TEMP = None
 if (D / "temperature_france_quotidienne.csv").exists():
     t = pd.read_csv(D / "temperature_france_quotidienne.csv", sep=";", parse_dates=["date"]).set_index("date")
-    TEMP = t.tmoy.reindex(Y.index).interpolate(limit=3)
+    # les modèles (attribution, plan canicule, effet par degré) sont calibrés sur les années officielles complètes ;
+    # la température de l'année en cours (TEMP_TOUT) ne sert qu'à décrire l'année en cours (jours chauds, épisodes)
+    TEMP_TOUT = t.tmoy.reindex(Y.index).interpolate(limit=3)
+    TEMP = TEMP_TOUT.loc[:Y_OFF_FIN]
 FLU = None
 if (D / "sentinelles_grippe_hebdo.csv").exists():
     s = pd.read_csv(D / "sentinelles_grippe_hebdo.csv", skiprows=1)
@@ -314,7 +317,7 @@ def axe_B():
     # 3) Attribution (DLNM température + grippe + Covid), quasi-Poisson avec la référence en offset
     if FLU is None:
         raise FileNotFoundError("incidence grippe (Sentinelles) absente")
-    d0 = DD.loc["1985-01-01":].copy()
+    d0 = DD.loc["1985-01-01":Y_OFF_FIN].copy()   # attribution calibrée sur les années officielles complètes
     f = flu_daily().loc[d0.index]
     flu_lag = pd.concat([f.rolling(7, min_periods=1).mean().shift(k * 7) for k in range(3)], axis=1).fillna(0).values / 100
     cov = np.column_stack([((d0.index >= a) & (d0.index <= b)).astype(float) for a, b in COVID_WAVES])
@@ -551,7 +554,7 @@ def axe_F():
     out = dict(an=ete.index.tolist(), ete=ete.round().astype(int).tolist(), hiver=hiv.round().fillna(0).astype(int).tolist(),
                dec=[int(x) for x in share.index], share=L(share.values))
     if TEMP is not None:
-        t = TEMP.dropna()
+        t = TEMP_TOUT.dropna()   # description : jours chauds jusqu'à l'année en cours
         ref = t["1968":"1997"]
         seuil = float(np.percentile(ref[ref.index.month.isin([6, 7, 8])], 99))
         jours = (t > seuil).groupby(t.index.year).sum()
