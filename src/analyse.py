@@ -26,8 +26,15 @@ sys.path.insert(0, str(HERE))
 from modele import Baseline, CollectiveRisk, detect_episodes  # noqa: E402
 
 D = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parent / "data" / "entree"
+# G8 : valeurs externes (réglementaires, références, hypothèses) lues dans config/references.yaml, avec leur source
+import yaml  # noqa: E402
+REFS = yaml.safe_load((HERE.parent / "config" / "references.yaml").read_text(encoding="utf-8"))
+REF = {k: v["valeur"] for k, v in REFS.items()}
 OUT = Path(sys.argv[2]) if len(sys.argv) > 2 else HERE.parent / "build" / "data.json"
 RES: dict = {}
+# G6 - petits effectifs : un taux (SMR, excès d'un épisode) n'est pas publié s'il repose sur moins de décès attendus que ce seuil.
+# Seuil unique pour tout taux départemental ou par sous-groupe ; la carte montre alors le département en gris.
+SEUIL_EFFECTIF = 50
 MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
 
 
@@ -636,7 +643,7 @@ def axe_G():
         rate = df.groupby(level=["sexe", "age5"]).sum().pipe(lambda q: q.n / q["pop"])
         df["att"] = df["pop"] * rate.reindex(df.index.droplevel(0)).values
         g = df.groupby(level="dep")[["n", "att"]].sum()
-        return 100 * g.n / g.att, g
+        return (100 * g.n / g.att).where(g.att >= SEUIL_EFFECTIF), g
 
     ind = pd.DataFrame(index=sorted(POPD.dep.unique()))
     pre = []
@@ -653,7 +660,7 @@ def axe_G():
     ind["pop"] = pop[pop.an == 2025].groupby("dep")["pop"].sum()
     # surmortalité départementale pendant les chocs récents (jour × département)
     jd = D / "deces_detail" / "deces_jour_departement.csv"
-    evs = {}
+    evs, masques = {}, {}
     if jd.exists():
         J = pd.read_csv(jd, sep=";", dtype={"dep": str}, parse_dates=["date"]).pivot_table(index="date", columns="dep", values="n", aggfunc="sum").fillna(0)
         J = J[[c for c in J.columns if not c.startswith("97")]].loc["2015-01-01":"2025-12-31"]  # années complètes du fichier
@@ -677,7 +684,8 @@ def axe_G():
                 if aa >= J.index.min() and bb <= J.index.max():
                     ref.append(J.loc[aa:bb].sum())
             ref = pd.concat(ref, axis=1).median(axis=1)
-            ind[key] = 100 * (obs / ref - 1)
+            ind[key] = (100 * (obs / ref - 1)).where(ref >= SEUIL_EFFECTIF)   # G6
+            masques[key] = int((ref < SEUIL_EFFECTIF).sum())
             evs[key] = lab
     # revenus
     rv = D / "insee_revenus_departement.csv"
@@ -752,6 +760,7 @@ def axe_G():
     out = dict(
         ind={c: {k: r(v, 2) for k, v in ind[c].items() if pd.notna(v)} for c in ind.columns},
         noms={k: NOMS[k] for k in ind.index}, evs=evs, reg=reg, moran=dict(I=I, p=pI, var=cible), smr=has_dec,
+        seuil_effectif=SEUIL_EFFECTIF, masques=masques,
         lisa={k: (v if lsig[k] < 0.05 else "ns") for k, v in lisa.items()},
         k=dict(smr_max=r(ind[cible].max(), 1), smr_min=r(ind[cible].min(), 1), dep_max=NOMS.get(ind[cible].idxmax()),
                dep_min=NOMS.get(ind[cible].idxmin()), annees=f"{min(pre)}-{max(pre)}" if pre else None),
@@ -816,7 +825,7 @@ def _catnat():
 # =================================================================== I. Réglementation et coût
 @axe("I")
 def axe_I():
-    SII = 0.15
+    SII = REF["choc_cat_vie"]
     ann = pd.DataFrame({"ex": DD.exces.groupby(DD.index.year).sum()})
     ann["pt"] = 100 * ann.ex / ann.index.map(POP)
     sm_ = DD[(DD.index.month >= 6) & (DD.index.month <= 9)]
@@ -875,7 +884,7 @@ def axe_I():
                              n=int(len(cn)), dep=cn[cn.an >= 2015].groupby("dep").size().to_dict())
     # Dépenses de santé et coût sociétal
     sp = D / "sante_depenses_eurostat.json"
-    VVS, VAV = 3.0e6, 115e3  # Quinet (2013), valeurs 2010
+    VVS, VAV = REF["valeur_vie"], REF["valeur_annee_vie"]  # Quinet (2013), valeurs 2010
     if sp.exists():
         S = json.loads(sp.read_text(encoding="utf-8"))
         an = sorted(S["MIO_EUR"], key=int)
@@ -970,7 +979,7 @@ def axe_S():
     first = int(tot.index.min())
     contrib = {lab[c]: r(F[c].get(last, 0) - F[c].get(first, 0), 1) for c in main if c in F}
     # 6) coût sociétal en valeur statistique de la vie, rapporté à la dépense annuelle
-    VVS, VAV = 3.0e6, 115e3
+    VVS, VAV = REF["valeur_vie"], REF["valeur_annee_vie"]
     c03 = C03.exces * VVS / 1e9
     ccov = deaths_cov * VVS / 1e9
     return dict(
@@ -1206,6 +1215,7 @@ def synthese():
 for f in (axe_T, axe_A, axe_B, axe_C, axe_D, axe_E, axe_F, axe_H, axe_G, axe_R, axe_I, axe_N, axe_J, axe_S, axe_M):
     f()
 synthese()
+RES["refs"] = REFS
 RES["meta"] = dict(debut=str(Y.index.min().date()), fin=str(Y.index.max().date()), jours=int(len(Y)), total=int(Y.sum()),
                    phi=r(BASE.phi, 2), n_ep=int(len(EP)), temp=TEMP is not None, flu=FLU is not None,
                    # départements dont la température est approchée par les voisins (écrit par scripts/preparer_donnees.py)

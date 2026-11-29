@@ -47,9 +47,11 @@ Python : `C:/Users/user/anaconda3/python.exe`, avec `PYTHONUTF8=1`. Aperçu : co
 - **G3 Le titre est la conclusion, et les données le confirment.** Chaque titre-message a sa condition dans
   `test_titres_messages` ; si les données la contredisent, on change le titre (ou on le calcule, comme le Pareto des chocs).
 - **G5 Des taux, pas des comptages** dès qu'on compare âges, territoires ou époques.
-- **G6 Petits effectifs** : un taux sur trop peu de décès n'est pas affiché (seuil unique à créer dans `analyse.py`
-  avant tout nouveau taux départemental ou par sous-groupe).
-- **G8 Valeurs externes** (valeur statistique de la vie, choc SII, coût du capital…) : citées avec leur source ; jamais de mémoire.
+- **G6 Petits effectifs** : un taux sur trop peu de décès n'est pas affiché. Seuil unique `SEUIL_EFFECTIF` (50 décès
+  attendus) dans `src/analyse.py` ; tout nouveau taux départemental ou par sous-groupe doit l'appliquer (test `test_g6_*`).
+- **G8 Valeurs externes** (valeur statistique de la vie, choc SII, coût du capital…) : uniquement dans
+  `config/references.yaml` (valeur, unité, source, nature), exportées dans `data.json` (`refs`) et listées en Méthodologie.
+  Jamais de mémoire ni en dur dans le code (test `test_g8_*`).
 - **Population générale ≠ population assurée** ; association ≠ causalité ; portefeuilles fictifs présentés comme tels.
 
 **Design**
@@ -64,7 +66,7 @@ Python : `C:/Users/user/anaconda3/python.exe`, avec `PYTHONUTF8=1`. Aperçu : co
 **Narration**
 - Gabarit de page : question → réponse (titre) → KPI → graphiques → « Pour l'assureur » → « À retenir » → liaison et
   scène suivante. Phrases de liaison sans chiffre (`packages/pkg_navigation.js`).
-- KPI du fil principal retournables : verso « Comment le lire » / « Pour l'assureur », sans chiffre (`pkg_kpi_notes.js`).
+- KPI retournables sur toutes les pages (fil principal et approfondissements) : verso « Comment le lire » / « Pour l'assureur », sans chiffre (`pkg_kpi_notes.js`).
 - Chaque graphique : menu ⋯ (agrandir, image, données + CSV), filtre de période pour les séries temporelles.
 
 **Méthode**

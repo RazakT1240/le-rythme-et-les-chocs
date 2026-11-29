@@ -1,3 +1,5 @@
+// valeurs externes (config/references.yaml, règle G8)
+const RF = Object.fromEntries(Object.entries(D.refs || {}).map(([k, v]) => [k, v.valeur]));
 // ================================================================ GESTION DES RISQUES : simulateur Monte-Carlo
 RENDER.risque = () => {
   const Mp = D.M;
@@ -18,7 +20,7 @@ RENDER.risque = () => {
       <div class="f"><label>Prévention (alerte canicule, vaccination)</label>${rng("s-prev", 0, 50, 10, 0)}<div class="hint">Réduction de la sévérité des chocs. ${D.H && D.H.temp && D.H.temp.reduc ? `Le Plan canicule a réduit l'effet de la chaleur d'environ ${nf(D.H.temp.reduc, 0)} %.` : ""}</div></div>
       <div class="sec">Réassurance</div>
       <div class="f"><label>Traité</label><select id="s-re">${opt([["none","Aucune"],["qp20","Quote-part 20 %"],["qp50","Quote-part 50 %"],["sl1","Stop-loss : priorité 110 %, portée 40 %"],["sl2","Stop-loss : priorité 120 %, portée 100 %"]], "none")}</select>
-        <div class="hint">Chargement du réassureur : 35 % de la prime pure ; coût du capital : 6 % (marge de risque Solvabilité II).</div></div>
+        <div class="hint">Chargement du réassureur : ${nf(RF.chargement_reassureur)} % de la prime pure (hypothèse) ; coût du capital : ${nf(RF.cout_capital)} % (marge de risque Solvabilité II).</div></div>
       <button class="btn pri runb" id="s-run"><svg class="ic" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z" fill="currentColor"/></svg>Lancer la simulation</button>
       <div class="runst" id="s-state"></div>
       <div id="s-verdict"></div>
@@ -56,9 +58,9 @@ RENDER.risque = () => {
     const C = Float64Array.from(L, ced), Ln = Float64Array.from(L, (x, i) => x - C[i]), cm = C.reduce((a, b) => a + b, 0) / NS;
     const sn = Float64Array.from(Ln).sort(), mn = Ln.reduce((a, b) => a + b, 0) / NS;
     const var995 = q_(.995), varN = sn[Math.floor(.995 * NS)];
-    const nTot = P.n, sf_m = .15 * exp_, sf_c = .0015 * nTot * P.cap, sf = Math.sqrt(sf_m ** 2 + sf_c ** 2 + 2 * .25 * sf_m * sf_c);
+    const nTot = P.n, sf_m = RF.choc_mortalite / 100 * exp_, sf_c = RF.choc_cat_vie / 100 * nTot * P.cap, sf = Math.sqrt(sf_m ** 2 + sf_c ** 2 + 2 * RF.corr_mortalite_cat * sf_m * sf_c);
     return {B, V, L, sorted, mean, var995, tvar:sorted.slice(Math.floor(.995 * NS)).reduce((a, b) => a + b, 0) / (NS - Math.floor(.995 * NS)),
-      scr:var995 - mean, scrN:varN - mn, cm, marge:.35 * cm, sf_m, sf_c, sf, q_, exp_};
+      scr:var995 - mean, scrN:varN - mn, cm, marge:RF.chargement_reassureur / 100 * cm, sf_m, sf_c, sf, q_, exp_};
   }
   const M_ = x => nf(x / 1e6, x < 1e7 ? 2 : 1) + " M€";
   function run(){
@@ -86,7 +88,7 @@ RENDER.risque = () => {
       const d = e.x * (1 - P.prev / 100) / m100k * S.V, c = d * P.cap, pc = 100 * c / S.sf;
       return `<tr><td><i class="chip" style="background:${C[e.typ] || C.autre}"></i>${e.lab}</td><td class="r">${nf(d, 0)}</td><td class="r" style="white-space:nowrap">${M_(c)}</td><td class="r" style="color:${pc > 100 ? C.bad : "inherit"};font-weight:${pc > 100 ? 700 : 400}">${nf(pc, 0)} %</td></tr>`; }).join("")}</tbody></table>`;
     // verdict réassurance : économie de capital × 6 % contre marge du réassureur
-    const gain = .06 * (S.scr - S.scrN), cost = S.marge;
+    const gain = RF.cout_capital / 100 * (S.scr - S.scrN), cost = S.marge;
     $("#s-verdict").innerHTML = P.re === "none" ? `<div class="verdict mid">${icon("info")}<div>Choisissez un traité pour mesurer s'il est rentable : l'économie de capital (au coût de 6 %) est comparée à la marge du réassureur.</div></div>`
       : `<div class="verdict ${gain > cost ? "good" : "bad"}">${icon(gain > cost ? "check" : "warn")}<div><b>${gain > cost ? "Réassurance rentable" : "Réassurance coûteuse"}</b> : elle libère ${M_(S.scr - S.scrN)} de capital, soit ${M_(gain)} par an au coût du capital, pour une marge versée de ${M_(cost)} par an.</div></div>`;
     const prof = $("#s-prof").selectedOptions[0].text, ratio = S.scr / S.sf;

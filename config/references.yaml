@@ -1,0 +1,56 @@
+# G8 - valeurs externes : une seule source de vérité, lue par src/analyse.py et exportée dans data.json (clé « refs »).
+# Chaque valeur porte son unité et sa source. Une hypothèse de l'équipe est marquée comme telle (type: hypothese).
+choc_cat_vie:
+  libelle: Choc catastrophe vie (hausse instantanée du taux de mortalité)
+  valeur: 0.15
+  unite: point de taux de mortalité
+  source: Règlement délégué (UE) 2015/35, article 143
+  type: reglementaire
+choc_mortalite:
+  libelle: Choc de mortalité permanent (sous-module mortalité)
+  valeur: 15
+  unite: "% des taux de mortalité"
+  source: Règlement délégué (UE) 2015/35, article 137
+  type: reglementaire
+corr_mortalite_cat:
+  libelle: Corrélation entre les sous-modules mortalité et catastrophe vie
+  valeur: 0.25
+  unite: coefficient
+  source: Règlement délégué (UE) 2015/35, annexe IV (matrice du module vie)
+  type: reglementaire
+corr_vie_nonvie:
+  libelle: Corrélation entre les modules vie et non-vie du SCR de base
+  valeur: 0
+  unite: coefficient
+  source: Règlement délégué (UE) 2015/35, annexe IV
+  type: reglementaire
+niveau_var:
+  libelle: Niveau de confiance du SCR (horizon un an)
+  valeur: 99.5
+  unite: "%"
+  source: Directive 2009/138/CE (Solvabilité II), article 101
+  type: reglementaire
+cout_capital:
+  libelle: Coût du capital (marge de risque)
+  valeur: 6
+  unite: "%"
+  source: Règlement délégué (UE) 2015/35, article 39
+  type: reglementaire
+valeur_vie:
+  libelle: Valeur statistique de la vie
+  valeur: 3000000
+  unite: euros (valeur 2010)
+  source: Quinet (2013), L'évaluation socioéconomique des investissements publics, Commissariat général à la stratégie et à la prospective
+  type: reference
+valeur_annee_vie:
+  libelle: Valeur d'une année de vie
+  valeur: 115000
+  unite: euros (valeur 2010)
+  source: Quinet (2013), même rapport
+  type: reference
+chargement_reassureur:
+  libelle: Chargement du réassureur (simulateur)
+  valeur: 35
+  unite: "% de la prime pure"
+  source: Hypothèse de l'équipe, à régler selon le marché
+  type: hypothese

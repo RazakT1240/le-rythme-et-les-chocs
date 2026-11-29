@@ -4,7 +4,7 @@ from pathlib import Path
 from playwright.async_api import async_playwright
 
 H = Path(__file__).resolve().parent
-HTML = H.parent / "ACTUAVIZ_DRS_le_pouls_de_la_France.html"
+HTML = H.parent / "Systole_le_pouls_de_la_France.html"
 B = H / "build"; FIG = B / "fig"
 
 JS_PAGE = r"""

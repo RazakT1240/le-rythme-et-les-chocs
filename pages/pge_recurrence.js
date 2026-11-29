@@ -5,7 +5,7 @@ RENDER.recurrence = () => {
   if (!ok("E") || !E.majeurs){ app("recurrence", `<div id="e-x"></div>`); miss("e-x"); return; }
   const m = E.majeurs;
   app("recurrence", kpis([[nf(1/m.lam, 1) + " ans", "entre deux chocs majeurs, en moyenne", 1], ["k = " + nf(m.k, 2), "forme de la loi de Weibull"], [nf(m.p12_weibull, 0) + " %", "probabilité d'un choc majeur dans les 12 mois"],
-    [nf(m.since, 1) + " ans", "depuis le dernier choc majeur (" + fmtD(m.dernier) + ")"]]) +
+    [nf(m.since, 1) + " ans", "depuis le dernier choc majeur (" + fmtD(m.dernier) + ")"]], KN.recurrence) +
     `<div class="g g3">${card("e-surv", "Durée entre deux chocs majeurs", "Survie empirique et lois ajustées", "ch", legend([[C.ink,"Empirique"],[C.accent,"Weibull"],["#c9c4bc","Exponentielle"]]))}
     ${card("e-haz", "Risque instantané après un choc", "Fonction de hasard : Weibull contre constante (exponentielle)", "ch")}
     ${card("e-dec", "Nombre de chocs par décennie", "Par type d'épisode", "ch")}</div><div class="mt">` +

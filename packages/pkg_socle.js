@@ -505,7 +505,7 @@ function drawMap(el, vals, o){
     (o.cat ? `<div class="leg" style="margin-top:6px">${Object.entries(o.catlab).map(([k, l]) => `<span><i class="chip" style="background:${o.cat[k]}"></i>${l}</span>`).join("")}</div>`
            : `<div class="ramp">${o.fmt(lo)}<i style="background:linear-gradient(90deg,${st.join(",")})"></i>${o.fmt(hi)}${o.div ? `<span>· centre ${o.fmt(o.mid)}</span>` : ""}<span>${o.unit || ""}</span></div>`);
   $$("path", el).forEach(p => {
-    p.onmousemove = ev => { const c = p.dataset.c, x = vals[c]; tipShow(ev, `<b>${(D.G && D.G.noms && D.G.noms[c]) || c} (${c})</b><br>${o.lab} : ${x == null ? "–" : (o.cat ? o.catlab[x] : o.fmt(x) + " " + (o.unit || ""))}`); };
+    p.onmousemove = ev => { const c = p.dataset.c, x = vals[c]; tipShow(ev, `<b>${(D.G && D.G.noms && D.G.noms[c]) || c} (${c})</b><br>${o.lab} : ${x == null ? "–" + (D.G && D.G.seuil_effectif ? ` <span>moins de ${nf(D.G.seuil_effectif)} décès attendus : non affiché</span>` : "") : (o.cat ? o.catlab[x] : o.fmt(x) + " " + (o.unit || ""))}`); };
     p.onmouseleave = tipHide; });
   carteInteractive(el);
 }

@@ -10,7 +10,7 @@ const ONE = {
   G: () => ok("G") && `I de Moran ${nf(D.G.moran.I, 2)} : ${D.G.moran.p < .05 ? "la surmortalité forme des grappes régionales" : "pas de structure spatiale nette"}.`,
   H: () => ok("H") && `Bilan moyen d'un épisode de chaleur : ${nf(D.H.avant.moy)} décès avant 2003, ${nf(D.H.apres.moy)} après 2004.`,
   I: () => ok("I") && `Pire choc annuel : ${nf(100*D.I.top[0].pt/D.I.seuil, 0)} % du choc réglementaire.`,
-  I2: () => ok("I") && `Le Covid : ${nf(D.I.cum.pt_max_an, 2)} pt sur sa pire année, ${(D.I.cum.pt_max_an < .15 ? "sous" : "au-dessus de")} 0,15 pt ; ${nf(D.I.cum.pt, 2)} pt sur trois ans : un choc qui dure relève du risque de mortalité (art. 137).`,
+  I2: () => ok("I") && `Le Covid : ${nf(D.I.cum.pt_max_an, 2)} pt sur sa pire année, ${(D.I.cum.pt_max_an < D.I.seuil ? "sous" : "au-dessus de")} 0,15 pt ; ${nf(D.I.cum.pt, 2)} pt sur trois ans : un choc qui dure relève du risque de mortalité (art. 137).`,
   R: () => ok("R") && `SMR de ${nf(D.R.quint.smr.m[0], 0)} chez les 20 % de départements les plus modestes, ${nf(D.R.quint.smr.m[4], 0)} chez les plus aisés.`,
   N: () => ok("N") && D.N.temp && `La sécheresse reconnue suit la chaleur de l'été (ρ = ${nf(D.N.temp.rho, 2)}), pas la mortalité (ρ = ${nf(D.N.mort.rho, 2)}).`,
   S: () => ok("S") && `${nf(D.S.k.tot, 0)} Md€ de dépense de santé en ${D.S.last} ; ${nf(D.S.k.pib, 1)} % du PIB.`,

@@ -9,7 +9,7 @@ RENDER.catnat = () => {
   if (T){ const topS = [...T.an].sort((a, b) => T.sec[T.an.indexOf(b)] - T.sec[T.an.indexOf(a)]).slice(0, 6), topE = [...T.an].sort((a, b) => T.ete[T.an.indexOf(b)] - T.ete[T.an.indexOf(a)]).slice(0, 6);
     common = topS.filter(a => topE.includes(a)); }
   app("catnat", kpis([[nf(N.n), "communes reconnues en catastrophe naturelle depuis 1982", 1], [nf(N.part_sec, 0) + " %", "des reconnaissances pour sécheresse"],
-    [T ? "ρ = " + nf(T.rho, 2) : "–", "lien sécheresse - chaleur estivale (p < 0,01)"], ["ρ = " + nf(N.mort.rho, 2), "lien sécheresse - surmortalité estivale (non significatif)"]]) +
+    [T ? "ρ = " + nf(T.rho, 2) : "–", "lien sécheresse - chaleur estivale (p < 0,01)"], ["ρ = " + nf(N.mort.rho, 2), "lien sécheresse - surmortalité estivale (non significatif)"]], KN.catnat) +
     `<div class="card rv"><h3>Communes reconnues en catastrophe naturelle, par année et par péril</h3><p class="s">Année de l'événement ; base GASPAR (Géorisques)</p><div id="n-an" class="ch lg"></div></div>
     <div class="g g3 mt">${card("n-t", "Sécheresse et chaleur de l'été", "Un point par année : la sécheresse reconnue suit la température", "ch")}
     ${card("n-m", "Sécheresse et surmortalité estivale", "Un point par année : pas de lien systématique", "ch")}

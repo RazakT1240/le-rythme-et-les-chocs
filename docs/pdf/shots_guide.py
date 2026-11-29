@@ -6,7 +6,7 @@ async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path="/usr/bin/google-chrome")
         pg = await b.new_page(viewport={"width":1366, "height":800})
-        await pg.goto(f"file://{H.parent / 'ACTUAVIZ_DRS_le_pouls_de_la_France.html'}"); await pg.wait_for_timeout(2500)
+        await pg.goto(f"file://{H.parent / 'Systole_le_pouls_de_la_France.html'}"); await pg.wait_for_timeout(2500)
         async def snap(n): await pg.screenshot(path=str(G / f"{n}.jpg"), type="jpeg", quality=72)
         await snap("01_ouverture")
         await pg.click("#start"); await pg.wait_for_timeout(1500); await snap("02_accueil")

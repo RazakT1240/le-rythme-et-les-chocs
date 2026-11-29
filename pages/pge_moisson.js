@@ -17,7 +17,7 @@ RENDER.moisson = () => {
       titreA:`${nf(p85, 0)} % des décès habituels ont 85 ans ou plus`,
       titreF:`Les 85 ans et plus portent ${nf(f85, 0)} % de l'excès des grands chocs`}; })();
   app("moisson", kpis([[sgn(Dd.med.chaleur, 0) + " %", "compensation médiane à 90 jours, chaleur", 1], [sgn(Dd.med.hiver, 0) + " %", "épidémies d'hiver"],
-    [Dd.med.covid != null ? sgn(Dd.med.covid, 0) + " %" : "–", "Covid-19"], [a22 ? nf(a22["85+"], 0) + " %" : "–", "des décès en excès de l'été 2022 chez les 85 ans et plus"]]) +
+    [Dd.med.covid != null ? sgn(Dd.med.covid, 0) + " %" : "–", "Covid-19"], [a22 ? nf(a22["85+"], 0) + " %" : "–", "des décès en excès de l'été 2022 chez les 85 ans et plus"]], KN.moisson) +
     `<div class="g g2">${card("d-cum", "Décès en excès cumulés, de l'épisode à J+90", "Le point marque la fin de l'épisode", "ch lg", `<div id="d-leg"></div>`)}
     ${card("d-box", "Compensation à 90 jours, par type de choc", "Part de l'excès « rendue » ensuite (négatif : la surmortalité continue)", "ch lg")}</div>${sablierAnnote()}
     <div class="g g12 mt">${card("d-ann", AGEF.titreA, "Décès habituels par âge (fichier des décès, 2015-2025) : la référence des chocs", "gx-box")}

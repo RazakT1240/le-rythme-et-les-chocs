@@ -5,7 +5,7 @@ RENDER.sante = () => {
   if (!ok("S")){ app("sante", `<div id="s-x"></div>`); miss("s-x", "Nécessite les comptes de la santé Eurostat."); return; }
   const k = S.k, lt = S.ltc;
   app("sante", kpis([[nf(k.tot, 0) + " Md€", `dépense courante de santé en ${S.last} (${nf(k.pib, 1)} % du PIB)`], [nf(k.exc_cov, 0) + " Md€", "surcoût 2020-2022 par rapport à la tendance 2006-2019", 1],
-    [nf(k.par_deces, 0) + " k€", "de dépense supplémentaire par décès en excès du Covid"], [lt ? nf(lt.part, 0) + " %" : "–", "de la dépense consacrée aux soins de longue durée"]]) +
+    [nf(k.par_deces, 0) + " k€", "de dépense supplémentaire par décès en excès du Covid"], [lt ? nf(lt.part, 0) + " %" : "–", "de la dépense consacrée aux soins de longue durée"]], KN.sante) +
     `<div class="g g21">${card("h-tot", "Dépense courante de santé et tendance d'avant-crise", "Md€ courants ; l'aire colorée est l'écart à la tendance log-linéaire 2006-2019", "ch lg", legend([[C.ink,"Dépense observée"],["#9a958d","Tendance 2006-2019"],[C.accent,"Surcoût"]]))}
     ${card("h-pib", "Poids dans l'économie", "Dépense courante de santé en % du PIB", "ch lg")}</div>${croixAnnote()}
     <div class="g g3 mt">${card("h-prev", "La signature budgétaire d'une épidémie", "Prévention : vaccination, dépistage, surveillance (Md€)", "ch")}

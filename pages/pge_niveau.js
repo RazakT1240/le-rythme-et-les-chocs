@@ -6,7 +6,7 @@ RENDER.niveau = () => {
   if (!ok("R")){ app("niveau", `<div id="r-x"></div>`); miss("r-x", "Nécessite le niveau de vie et la pauvreté (Insee) et le fichier des décès."); return; }
   const Q = Rr.quint, cs = Rr.cor;
   app("niveau", kpis([[nf(Q.smr.m[0], 0), "SMR des 20 % de départements les plus modestes", 1], [nf(Q.smr.m[4], 0), "SMR des 20 % les plus aisés"],
-    [sgn(Rr.ecart, 1) + " pts", "d'écart de mortalité à âge égal (+" + nf(Rr.ecart_cov, 1) + " pts pendant le Covid)"], ["ρ = " + nf(cs.smr.pauv.rho, 2), `corrélation pauvreté - SMR (p = ${nf(cs.smr.pauv.p, 3)})`]]) +
+    [sgn(Rr.ecart, 1) + " pts", "d'écart de mortalité à âge égal (+" + nf(Rr.ecart_cov, 1) + " pts pendant le Covid)"], ["ρ = " + nf(cs.smr.pauv.rho, 2), `corrélation pauvreté - SMR (p = ${nf(cs.smr.pauv.p, 3)})`]], KN.niveau) +
     `<div class="g g2">${card("r-q", "Mortalité à âge égal selon le niveau de vie", "SMR moyen par quintile de niveau de vie médian (± erreur-type)", "ch lg", legend([["#c9c4bc","2015-2019"],[C.accent,"Covid 2020-2022"]]))}
     ${card("r-sc", "Niveau de vie et surmortalité, département par département", "Taille : taux de pauvreté ; droite : tendance", "ch lg")}</div>
     <div class="g g2 mt">${card("r-cor", "Le niveau de vie face à chaque choc", "Corrélation de rang (Spearman) entre la pauvreté et la surmortalité de chaque choc", "ch")}

@@ -64,8 +64,12 @@ Python : `C:/Users/user/anaconda3/python.exe` avec `PYTHONUTF8=1`.
 
 - G3 : gradient nord-sud désormais mesuré et testé ; Niveau de vie non monotone (titre conditionné, voir DECISIONS.md).
 - Traduction : tout nouveau texte français doit recevoir sa traduction dans un `assets/i18n/en_0N.json`, sinon il reste en français en mode EN.
-- Reste du plan « Risque routier » non fait : seuil d'effectif G6 dans `src/analyse.py`, `config/references.yaml` (G8),
-  baisse des couleurs en dur (140), script de captures Playwright, `docs/SYNTHESE.md` (base du script vidéo).
+- Fait le 29/11 au soir : G6 (seuil de 50 décès attendus), G8 (`config/references.yaml`), verso des KPI sur toutes les
+  pages, objets annotés en photos réelles sur 8 pages, ancien fichier ACTUAVIZ sorti de `dist/` (dans `build/ancien/`).
+- Reste du plan « Risque routier » : baisse des couleurs en dur (140), script de captures Playwright,
+  `docs/SYNTHESE.md` (base du script vidéo).
+- Audit du 29/11 : textes trop longs (Territoires, Chocs, Synthèse, Solvabilité > 900 mots) ; parcours express de
+  5-6 écrans pour la vidéo à construire.
 
 - **Équipe** (à faire à la fin) : fiches actuellement par défaut (« provisoire »). Remplir `assets/equipe/equipe.json` (rôle, master, alternance / recherche de stage, LinkedIn) et déposer
   les photos dans `assets/equipe/photos/`, puis `python src/build.py`. Tant que c'est vide, la page « L'équipe » montre

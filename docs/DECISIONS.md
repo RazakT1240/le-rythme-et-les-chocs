@@ -49,3 +49,9 @@ télécharge, vérifie la licence, recadre, ramène le fond au blanc (gain tiré
 le thermomètre) et note les crédits. Dans la page, le conteneur de l'objet est en `mix-blend-mode: multiply` : le blanc
 disparaît dans le panneau. Les dessins SVG restent en repli si une photo manque. Le stéthoscope n'existe qu'en 350 px
 sur Commons : légèrement doux à l'écran.
+
+## Règles G6 et G8 appliquées (29/11/2026, soir)
+G6 : `SEUIL_EFFECTIF = 50` décès attendus. Effet actuel : un seul taux masqué (canicule 2023, un département) ; les
+corrélations qui l'utilisent bougent au deuxième chiffre, sans changer de conclusion. G8 : `config/references.yaml` est la
+seule source des valeurs externes ; le simulateur et la page Solvabilité les lisent dans `D.refs` / `D.I.seuil`
+(résultats identiques à avant). Le chargement du réassureur (35 %) est explicitement une hypothèse de l'équipe.

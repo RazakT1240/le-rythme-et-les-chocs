@@ -4,7 +4,7 @@ RENDER.route = () => {
   app("route", head("route", "La route tue l'été, la maladie tue l'hiver", "Contrepoint de l'assurance automobile : tendance, saisonnalité, profils de victimes, confinements."));
   if (!ok("J")){ app("route", `<div id="j-x"></div>`); miss("j-x"); return; }
   const cmp = J.comparaison;
-  app("route", kpis([[nf(J.n_last), `tués sur la route en ${J.last}`], [sgn(J.baisse, 0) + " %", `depuis ${J.an[0]}`, 1], [sgn(J.tend, 1) + " %", "tendance annuelle (GLM)"], [sgn(J.conf, 0) + " %", "pendant le premier confinement"]]) +
+  app("route", kpis([[nf(J.n_last), `tués sur la route en ${J.last}`], [sgn(J.baisse, 0) + " %", `depuis ${J.an[0]}`, 1], [sgn(J.tend, 1) + " %", "tendance annuelle (GLM)"], [sgn(J.conf, 0) + " %", "pendant le premier confinement"]], KN.route) +
     `<div class="g g2">${card("j-an", "Tués sur la route par an", "France, accidents corporels (BAAC)")}
     ${card("j-sais", "Deux saisonnalités opposées", "Indice mensuel (pointillé = moyenne de l'année) : route (GLM) et mortalité générale (T80DEC) ; le mois le plus chargé est en couleur", "gx-box")}</div>${voitureAnnote()}
     <div class="g g2 mt">${card("j-age", "Âge des tués (cinq dernières années)", "Les 18-24 ans et les 75 ans et plus ressortent", "ch")}${card("j-cmp", "Ordres de grandeur", "Décès par an ou par épisode", "ch")}</div><div class="mt">` +

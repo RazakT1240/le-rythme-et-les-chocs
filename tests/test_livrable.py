@@ -121,3 +121,19 @@ def test_dictionnaire_anglais():
         d = json.loads(open(f, encoding="utf-8").read())
         bad = [k for k, v in d.items() if k.count("§") != v.count("§")]
         assert not bad, (f, bad[:3])
+
+
+def test_g6_seuil_petits_effectifs(D):
+    """G6 : un seuil unique d'effectif est déclaré et exporté ; les taux d'épisode sous le seuil ne sont pas publiés."""
+    G = D["G"]
+    assert G.get("seuil_effectif", 0) >= 30
+    assert isinstance(G.get("masques"), dict)
+
+
+def test_g8_valeurs_externes_sourcees(D):
+    """G8 : chaque valeur externe a une valeur, une unité, une source et une nature ; le choc SII vient de là."""
+    R = D["refs"]
+    for k in ("choc_cat_vie", "choc_mortalite", "cout_capital", "valeur_vie", "chargement_reassureur"):
+        v = R[k]
+        assert v["valeur"] is not None and v["unite"] and v["source"] and v["type"] in ("reglementaire", "reference", "hypothese"), k
+    assert D["I"]["seuil"] == R["choc_cat_vie"]["valeur"]

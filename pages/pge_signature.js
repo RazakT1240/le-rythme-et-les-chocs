@@ -5,7 +5,7 @@ RENDER.signature = () => {
   app("signature", head("signature", "La forme d'un choc trahit sa cause", "Typologie automatique des épisodes par mélange gaussien, sans lui donner la cause."));
   if (!ok("C")){ app("signature", `<div id="c-x"></div>`); miss("c-x"); return; }
   const big = [...Cc.prof].sort((a, b) => b.total - a.total)[0];
-  app("signature", kpis([[Cc.k, "groupes retenus par le critère BIC", 1], [nf(Cc.purete, 0) + " %", "d'accord avec les causes connues"], [nf(M.n_ep), "épisodes classés"], [big.n, `épisodes dans le groupe le plus lourd`]]) +
+  app("signature", kpis([[Cc.k, "groupes retenus par le critère BIC", 1], [nf(Cc.purete, 0) + " %", "d'accord avec les causes connues"], [nf(M.n_ep), "épisodes classés"], [big.n, `épisodes dans le groupe le plus lourd`]], KN.signature) +
     `<div class="g g21">${card("c-sc", "Carte des signatures", "Chaque bulle est un épisode ; couleur = groupe trouvé par le modèle ; taille = décès en excès", "ch lg", `<div id="c-leg"></div>`)}
     <div class="card rv"><h3>Profil des groupes</h3><p class="s">Valeurs médianes ; chaque axe est rapporté au groupe le plus élevé. Survolez une forme pour les valeurs</p><div id="c-tab"></div><div id="c-bic" class="ch sm" style="height:180px"></div></div></div>
     <div class="g g2 mt">${card("c-kp", "Densité des pics, par type de choc", "Estimation par noyau : intensité du pic (% au-dessus de l'attendu)", "ch", `<div class="cleg"></div>`)}

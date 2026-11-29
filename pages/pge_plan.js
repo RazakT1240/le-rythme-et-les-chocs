@@ -6,7 +6,7 @@ RENDER.plan = () => {
   const T = H.temp;
   app("plan", kpis([[nf(H.avant.moy), "décès en excès par épisode de chaleur, avant 2003"], [nf(H.apres.moy), "après 2004"],
     [T ? "−" + nf(T.reduc, 0) + " %" : sgn(100*(H.apres.moy/H.avant.moy - 1), 0) + " %", T ? "effet d'un degré de chaleur, après 2004" : "bilan moyen par épisode", 1],
-    [T ? nf(T.evites) : "–", "décès évités 2004-2025 (borne haute)"]]) +
+    [T ? nf(T.evites) : "–", "décès évités 2004-2025 (borne haute)"]], KN.plan) +
     `<div class="g g2">${card("h-its", "Séries interrompues : avant et après 2004", "Excès estival annuel (2003 exclu) et droites ajustées", "ch lg")}
     ${card("h-rr", "Effet d'un degré de chaleur", "% de décès en plus par °C au-dessus du seuil", "ch lg")}</div><div class="mt">` +
     ins([`<b>Par épisode :</b> le bilan moyen d'un épisode de chaleur passe de ${nf(H.avant.moy)} à ${nf(H.apres.moy)} décès en excès.`,
