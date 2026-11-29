@@ -10,7 +10,7 @@ const nombreEN = n => n.trim().replace(/,(\d+)$/, ".$1").replace(/[   ](?=\d{
 function traduireTexte(t){
   if (LANGUE !== "en" || !t) return t;
   const k = normI18n(t), en = DICT_EN[k];
-  // nombre seul avec une unité courte (« 32,2 M », « 0,07 pt », « ×1,33 », « +56 % ») : on convertit juste le nombre
+  // nombre seul suivi d'une unité courte (millions, points, pourcentage, multiplicateur) : on convertit juste le nombre
   if (!en){ return /\d/.test(t) && /^[^A-Za-zÀ-ÿ]*(?:[A-Za-zÀ-ÿ€‰]{1,3}\.?)?[^A-Za-zÀ-ÿ]*$/.test(t.replace(/\s+/g, " ").trim()) ? t.replace(NUM_RE, m => nombreEN(m.trim()) + (/\s$/.test(m) ? " " : "")) : t; }
   const nums = t.replace(/\s+/g, " ").trim().match(NUM_RE) || [], parts = en.split("§");
   if (parts.length - 1 !== nums.length) return t;   // nombre de nombres différent : on garde l'original
