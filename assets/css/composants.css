@@ -215,3 +215,13 @@ aside.sb .langue{color:#fff;margin:0 0 8px 6px;flex-wrap:wrap;max-width:calc(100
   .oa-t{position:static;max-width:none}.oa-t.d{text-align:left;border-right:1px solid var(--line);border-left:3px solid var(--c)}
   .oa-ecg{position:static;width:auto}.oa-l{display:none}
 }
+
+/* ---------- texte allégé : « À retenir » replié, phrases des tuiles sur deux lignes */
+.ins.replie li.plus{display:none}
+.ins.replie li > div{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+.rep-bt{margin-top:4px;border:0;background:none;padding:4px 0;color:var(--gc,var(--brand));font:600 12.5px/1.2 inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.rep-bt:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:4px}
+.tcard .one{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+.tcard:hover .one,.tcard:focus-within .one{-webkit-line-clamp:unset;line-clamp:unset}
+@media print{.ins.replie li.plus{display:grid}.ins.replie li > div{display:block;-webkit-line-clamp:unset}.rep-bt{display:none}.tcard .one{display:block}}
+body.printing .ins.replie li.plus{display:grid}body.printing .ins.replie li > div{display:block}body.printing .rep-bt{display:none}

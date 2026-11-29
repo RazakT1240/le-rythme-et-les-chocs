@@ -55,3 +55,9 @@ G6 : `SEUIL_EFFECTIF = 50` décès attendus. Effet actuel : un seul taux masqué
 corrélations qui l'utilisent bougent au deuxième chiffre, sans changer de conclusion. G8 : `config/references.yaml` est la
 seule source des valeurs externes ; le simulateur et la page Solvabilité les lisent dans `D.refs` / `D.I.seuil`
 (résultats identiques à avant). Le chargement du réassureur (35 %) est explicitement une hypothèse de l'équipe.
+
+## Texte allégé (29/11/2026, soir)
+Rien n'est supprimé : « À retenir » montre trois points sur deux lignes chacun, le reste se déplie (« Tout lire »),
+les phrases des tuiles de la Synthèse sont coupées à deux lignes (entières au survol). Les textes restent identiques,
+donc la traduction et les tests de titres ne bougent pas ; l'impression montre tout. Mots visibles mesurés :
+Territoires ~1 260 → ~580, Chocs ~1 065 → ~580, Solvabilité ~914 → ~530 (lignes coupées comptées entières).

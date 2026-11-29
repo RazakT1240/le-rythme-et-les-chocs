@@ -27,9 +27,18 @@ const PICTO = [[MOT("€|coût|dépense|pib"), "euro"], [MOT("route|tués sur la
   [MOT("chocs?|épisodes?|pic"), "zap"], [MOT("jours?|ans|semaines?|durée|décennie"), "clock"], [MOT("risque|taux|probabilité"), "gauge"], [MOT("décès|morts?|vie"), "heart"]];
 function pictos(id){ $$(".kpi", P(id)).forEach(k => { if (k.querySelector(".spk, .kpic")) return; const face = k.querySelector(".kfa") || k, txt = face.textContent, m = PICTO.find(([re]) => re.test(txt));   /* recto seulement */
   face.insertAdjacentHTML("beforeend", `<span class="kpic" aria-hidden="true">${icon(m ? m[1] : (PG(id) || {}).ic || "pulse")}</span>`); }); }
+// « À retenir » allégé : trois points visibles, deux lignes chacun ; le reste se déplie (textes inchangés, impression complète)
+const RETENIR_VISIBLES = 3;
+function replier(id){ $$(".ins:not(.assur)", P(id)).forEach(b => { const li = b.querySelectorAll("li"); if (b.dataset.rep || li.length < 2) return;
+  b.dataset.rep = "1"; b.classList.add("replie"); li.forEach((x, i) => { if (i >= RETENIR_VISIBLES) x.classList.add("plus"); });
+  const n = li.length, bt = document.createElement("button"); bt.className = "rep-bt"; bt.type = "button"; bt.setAttribute("aria-expanded", "false");
+  const lib = () => b.classList.contains("replie") ? (n > RETENIR_VISIBLES ? `Tout lire (${n} points)` : "Tout lire") : "Réduire";
+  bt.textContent = lib(); bt.onclick = () => { b.classList.toggle("replie"); bt.setAttribute("aria-expanded", String(!b.classList.contains("replie"))); bt.textContent = lib(); };
+  b.appendChild(bt); }); }
 function navScene(id){
   const pg = P(id); if (!pg || pg.querySelector(".snav")) return;
   try { pictos(id); } catch(e) {}
+  try { replier(id); } catch(e) {}
   const k = FIL.indexOf(id);
   let html;
   if (k >= 0){
