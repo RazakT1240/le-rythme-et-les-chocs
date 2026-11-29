@@ -40,3 +40,12 @@ Placés sur Synthèse (cœur : rythme / chocs), Chocs (virus : Covid-19 / épid�
 exposition / vulnérabilité). Compatible avec G11 : l'objet n'encode aucune donnée (pas de graphique en 3D) ;
 chaque chiffre est dans l'étiquette et vient de data.json. Animations coupées si `prefers-reduced-motion`.
 La traduction ne repasse plus sur un nœud déjà traduit (sinon « 34,207 » redevenait « 34.207 »).
+
+## Objets réels plutôt que dessins (29/11/2026, soir)
+À la demande de l'utilisateur, les objets des cartes annotées sont des photos d'objets réels, présentées comme le cœur :
+coronavirus (CDC) et virus de la grippe (NIAID) sur Chocs, thermomètre médical sur Été, coffre-fort sur Solvabilité,
+voiture sur Route, sablier sur Effet moisson, stéthoscope sur Santé. `scripts/recuperer_photos.py` (section OBJETS) les
+télécharge, vérifie la licence, recadre, ramène le fond au blanc (gain tiré des coins ; seuil, rotation et recadrage pour
+le thermomètre) et note les crédits. Dans la page, le conteneur de l'objet est en `mix-blend-mode: multiply` : le blanc
+disparaît dans le panneau. Les dessins SVG restent en repli si une photo manque. Le stéthoscope n'existe qu'en 350 px
+sur Commons : légèrement doux à l'écran.

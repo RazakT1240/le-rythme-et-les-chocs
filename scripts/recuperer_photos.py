@@ -53,6 +53,16 @@ MANIFESTE = {
     "coeur3d": ("Human Heart.jpg", "Le cœur, organe du pouls : rendu médical en 3D", 0.9, .5),
     "conclusion": ("Panoramic view on the illuminated 7th arrondissement of Paris at sunset in France.jpg", "Recommandations", 3.2, .5),
 }
+# objets réels, présentés comme le cœur dans les cartes annotées : (fichier Commons, sujet, recadrage x0, y0, x1, y1 en fractions ou None)
+OBJETS = {
+    "obj_covid": ("SARS-CoV-2 without background.png", "Le coronavirus SARS-CoV-2 (illustration du CDC)", None),
+    "obj_grippe": ("Influenza Virus.jpg", "Le virus de la grippe (illustration)", (.62, 0, 1, .62)),
+    "obj_thermo": ("Clinical thermometer 38.7.JPG", "Un thermomètre médical", None, 119, 190, (.16, 0, .64, 1)),   # redressé (réservoir en bas), papier effacé
+    "obj_sablier": ("Wooden hourglass 3.jpg", "Un sablier : le temps rendu ou perdu", None),
+    "obj_coffre": ("Coffre-fort avec Serrure Electronique.jpg", "Un coffre-fort : le capital de solvabilité", None),
+    "obj_voiture": ("Orange car and small airplane on white background (52136480965).jpg", "Une voiture : le risque routier", (.55, .3, .88, .82)),
+    "obj_stetho": ("Stethoscope.png", "Un stéthoscope : la dépense de santé", None),
+}
 LIBRES = re.compile(r"^(public domain|cc0|cc by(-sa)? [0-9.]+( [a-z]+)?|cc-by(-sa)?-[0-9.]+)$", re.I)
 
 
@@ -112,6 +122,43 @@ def main() -> int:
         credits[cle] = dict(fichier=dest.name, titre=page["title"][5:], sujet=sujet, auteur=texte(m.get("Artist", {}).get("value", "")),
                             licence=lic, url_licence=m.get("LicenseUrl", {}).get("value", ""), source=ii["descriptionurl"])
         print(f"   {cle:10s} {dest.stat().st_size // 1024:4d} Ko  {lic:14s} {credits[cle]['auteur'][:40]}")
+        time.sleep(2)
+    for cle, (fichier, sujet, box, *opt) in OBJETS.items():
+        r = api(action="query", titles="File:" + fichier, prop="imageinfo", iiprop="url|extmetadata", iiurlwidth=1400)
+        page = next(iter(r["query"]["pages"].values()))
+        if "imageinfo" not in page:
+            print(f"   {cle} : fichier introuvable"); continue
+        ii = page["imageinfo"][0]; m = ii.get("extmetadata", {})
+        lic = texte(m.get("LicenseShortName", {}).get("value", ""))
+        if not LIBRES.match(lic):
+            print(f"   {cle} : licence non retenue ({lic})"); continue
+        im = Image.open(io.BytesIO(urllib.request.urlopen(urllib.request.Request(ii.get("thumburl") or ii["url"], headers=UA), timeout=60).read()))
+        if im.mode in ("RGBA", "LA", "P"):   # fond transparent : posé sur du blanc
+            im = im.convert("RGBA"); fond = Image.new("RGBA", im.size, (255, 255, 255, 255)); fond.alpha_composite(im); im = fond
+        im = im.convert("RGB")
+        if box:
+            w, h = im.size; im = im.crop((round(box[0] * w), round(box[1] * h), round(box[2] * w), round(box[3] * h)))
+        # fond ramené au blanc : gain par canal tiré des coins (l'image se fond ensuite dans le panneau)
+        # fond ramené au blanc : gain par canal tiré des coins (l'objet se fond ensuite dans le panneau)
+        w, h = im.size; k = max(4, min(w, h) // 25)
+        coins = [im.crop(b).resize((1, 1), Image.BOX).getpixel((0, 0)) for b in ((0, 0, k, k), (w - k, 0, w, k), (0, h - k, k, h), (w - k, h - k, w, h))]
+        ref = [sorted(c[i] for c in coins)[2] for i in range(3)]
+        if 120 < min(ref) < 252:
+            im = Image.merge("RGB", [b.point(lambda v, g=255 / max(1, r): min(255, round(v * g))) for b, r in zip(im.split(), ref)])
+        if len(opt) > 1:   # papier ou fond dégradé : tout ce qui est plus clair que le seuil devient blanc
+            clair = im.convert("L").point(lambda v, t=opt[1]: 255 if v > t else 0)
+            im.paste((255, 255, 255), mask=clair)
+        if opt:   # objet redressé puis recadré au plus près
+            im = im.rotate(opt[0], resample=Image.BICUBIC, expand=True, fillcolor=(255, 255, 255))
+            x0, y0, x1, y1 = im.convert("L").point(lambda v: 255 if v < 235 else 0).getbbox(); mg = round(.06 * max(x1 - x0, y1 - y0))
+            im = im.crop((max(0, x0 - mg), max(0, y0 - mg), min(im.width, x1 + mg), min(im.height, y1 + mg)))
+        if len(opt) > 2:   # recadrage final, une fois l'objet redressé
+            w, h = im.size; b = opt[2]; im = im.crop((round(b[0] * w), round(b[1] * h), round(b[2] * w), round(b[3] * h)))
+        im.thumbnail((900, 900), Image.LANCZOS)
+        dest = OUT / f"{cle}.jpg"; im.save(dest, "JPEG", quality=82, optimize=True, progressive=True)
+        credits[cle] = dict(fichier=dest.name, titre=page["title"][5:], sujet=sujet, auteur=texte(m.get("Artist", {}).get("value", "")),
+                            licence=lic, url_licence=m.get("LicenseUrl", {}).get("value", ""), source=ii["descriptionurl"])
+        print(f"   {cle:11s} {dest.stat().st_size // 1024:4d} Ko  {lic:14s} {credits[cle]['auteur'][:40]}")
         time.sleep(2)
     for f in OUT.glob("*.jpg"):
         if f.stem not in credits:

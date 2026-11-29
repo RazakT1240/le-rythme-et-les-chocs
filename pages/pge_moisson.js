@@ -19,7 +19,7 @@ RENDER.moisson = () => {
   app("moisson", kpis([[sgn(Dd.med.chaleur, 0) + " %", "compensation médiane à 90 jours, chaleur", 1], [sgn(Dd.med.hiver, 0) + " %", "épidémies d'hiver"],
     [Dd.med.covid != null ? sgn(Dd.med.covid, 0) + " %" : "–", "Covid-19"], [a22 ? nf(a22["85+"], 0) + " %" : "–", "des décès en excès de l'été 2022 chez les 85 ans et plus"]]) +
     `<div class="g g2">${card("d-cum", "Décès en excès cumulés, de l'épisode à J+90", "Le point marque la fin de l'épisode", "ch lg", `<div id="d-leg"></div>`)}
-    ${card("d-box", "Compensation à 90 jours, par type de choc", "Part de l'excès « rendue » ensuite (négatif : la surmortalité continue)", "ch lg")}</div>
+    ${card("d-box", "Compensation à 90 jours, par type de choc", "Part de l'excès « rendue » ensuite (négatif : la surmortalité continue)", "ch lg")}</div>${sablierAnnote()}
     <div class="g g12 mt">${card("d-ann", AGEF.titreA, "Décès habituels par âge (fichier des décès, 2015-2025) : la référence des chocs", "gx-box")}
     ${card("d-flux", AGEF.titreF, "Décès en excès des cinq grands chocs étudiés : du type de choc à l'âge des personnes décédées", "gx-box")}</div>
     <div class="g g2 mt">${card("d-age", "Qui meurt pendant les chocs ?", "Répartition par âge des décès en excès (fichier des décès, 2015-2025)", "ch")}<div class="rv" id="d-ins"></div></div>`);
@@ -28,6 +28,7 @@ RENDER.moisson = () => {
     `<b>Pour l'assureur :</b> ces décès sont une perte définitive de capitaux sous risque, pas un simple décalage de trésorerie ; les rentes viagères en sont allégées d'autant.`]);
   const ks = Object.keys(Dd.curves), cc = {"Canicule d'août 2003":C.chaleur, "Canicules 2022":"#f0a37f", "Canicules 2019":"#f6c9b3", "Covid-19, 1re vague":C.covid, "Grippe 2016-17":C.hiver, "Grippe de Hong Kong 1969-70":"#9cc0ea"};
   $("#d-leg").innerHTML = legend(ks.map(k => [cc[k] || C.autre, k]));
+  oaActiver("oa-sablier");
   plot("d-cum", ks.flatMap(k => { const c = Dd.curves[k]; return [{x:c.c.map((_, i) => i), y:c.c, type:"scatter", mode:"lines", line:{color:cc[k] || C.autre, width:2}, hovertemplate:`${k}<br>J+%{x} : %{y:,.0f}<extra></extra>`},
     {x:[c.fin - 1], y:[c.c[c.fin - 1]], type:"scatter", mode:"markers", marker:{color:cc[k] || C.autre, size:9, line:{color:"#fff", width:1.5}}, hoverinfo:"skip"}]; }),
     {xaxis:{title:T_("jours depuis le début de l'épisode")}, yaxis:{title:T_("décès en excès cumulés"), tickformat:",.0f"}});

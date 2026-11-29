@@ -196,5 +196,68 @@
   "licence": "CC BY-SA 4.0",
   "url_licence": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Panoramic_view_on_the_illuminated_7th_arrondissement_of_Paris_at_sunset_in_France.jpg"
+ },
+ "obj_covid": {
+  "fichier": "obj_covid.jpg",
+  "titre": "SARS-CoV-2 without background.png",
+  "sujet": "Le coronavirus SARS-CoV-2 (illustration du CDC)",
+  "auteur": "Alissa Eckert, MS; Dan Higgins, MAM",
+  "licence": "Public domain",
+  "url_licence": "",
+  "source": "https://commons.wikimedia.org/wiki/File:SARS-CoV-2_without_background.png"
+ },
+ "obj_grippe": {
+  "fichier": "obj_grippe.jpg",
+  "titre": "Influenza Virus.jpg",
+  "sujet": "Le virus de la grippe (illustration)",
+  "auteur": "NIAID",
+  "licence": "CC BY 2.0",
+  "url_licence": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Influenza_Virus.jpg"
+ },
+ "obj_thermo": {
+  "fichier": "obj_thermo.jpg",
+  "titre": "Clinical thermometer 38.7.JPG",
+  "sujet": "Un thermomètre médical",
+  "auteur": "Menchi",
+  "licence": "CC BY-SA 3.0",
+  "url_licence": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Clinical_thermometer_38.7.JPG"
+ },
+ "obj_sablier": {
+  "fichier": "obj_sablier.jpg",
+  "titre": "Wooden hourglass 3.jpg",
+  "sujet": "Un sablier : le temps rendu ou perdu",
+  "auteur": "User:S Sepp",
+  "licence": "CC BY-SA 3.0",
+  "url_licence": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Wooden_hourglass_3.jpg"
+ },
+ "obj_coffre": {
+  "fichier": "obj_coffre.jpg",
+  "titre": "Coffre-fort avec Serrure Electronique.jpg",
+  "sujet": "Un coffre-fort : le capital de solvabilité",
+  "auteur": "Safeprof",
+  "licence": "CC BY-SA 4.0",
+  "url_licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Coffre-fort_avec_Serrure_Electronique.jpg"
+ },
+ "obj_voiture": {
+  "fichier": "obj_voiture.jpg",
+  "titre": "Orange car and small airplane on white background (52136480965).jpg",
+  "sujet": "Une voiture : le risque routier",
+  "auteur": "Jernej Furman from Slovenia",
+  "licence": "CC BY 2.0",
+  "url_licence": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Orange_car_and_small_airplane_on_white_background_(52136480965).jpg"
+ },
+ "obj_stetho": {
+  "fichier": "obj_stetho.jpg",
+  "titre": "Stethoscope.png",
+  "sujet": "Un stéthoscope : la dépense de santé",
+  "auteur": "Sprinno",
+  "licence": "CC0",
+  "url_licence": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Stethoscope.png"
  }
 }

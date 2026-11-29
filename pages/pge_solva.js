@@ -7,7 +7,7 @@ RENDER.solva = () => {
   app("solva", kpis([[nf(I.deces_choc), "décès représentés par le choc SII de 0,15 pt (population 2025)"], [nf(g.var995, 0), `décès / 100 000 : VaR 99,5 % annuelle (IC ${nf(g.var_lo, 0)}-${nf(g.var_hi, 0)})`],
     [nf(I.cum.pt_max_an, 2) + " pt", `Covid-19, pire année (2020-2022) : ${(I.cum.pt_max_an < .15 ? "sous le" : "au-dessus du")} choc annuel de 0,15 pt`, 1], [nf(O.s2), "décès : canicule 2003 rejouée en 2026 (avec vieillissement)"]], KN.solva) +
     `<div class="g g2">${card("i-sii", "Chocs observés et choc catastrophe Solvabilité II", "Décès en excès en points de taux de mortalité", "ch lg", legend([[C.hiver,"Hiver"],[C.chaleur,"Chaleur"],[C.covid,"Covid-19"]]))}
-    ${card("i-gpd", "Modèle collectif Poisson × GPD : charge annuelle des chocs", "200 000 années simulées ; trait rouge : choc SII (150 / 100 000)", "ch lg")}</div>
+    ${card("i-gpd", "Modèle collectif Poisson × GPD : charge annuelle des chocs", "200 000 années simulées ; trait rouge : choc SII (150 / 100 000)", "ch lg")}</div>${bouclierAnnote()}
     <div class="g g2 mt"><div class="card rv"><h3>Scénario ORSA « canicule 2003 en 2026 »</h3><p class="s">Réglez votre portefeuille : le coût se recalcule</p>
         <div id="i-orsa" class="ch sm"></div>
         <div class="sel noprint" style="margin-top:6px"><label style="font-size:12.5px">Assurés (part de la population)&nbsp;<select id="o-part"><option value="0.01">1 %</option><option value="0.05" selected>5 %</option><option value="0.1">10 %</option><option value="0.2">20 %</option></select></label>
@@ -21,6 +21,7 @@ RENDER.solva = () => {
       `<b>ORSA :</b> une canicule de l'intensité de 2003 en août 2026 ferait ≈ ${nf(O.s1)} décès, ${nf(O.s2)} en tenant compte de la croissance des 85 ans et plus (×${nf(O.p85, 2)} depuis 2003), ${nf(O.s3)} avec l'effet du Plan canicule (${O.reduc_src}).`,
       I.catnat && `<b>Vie / non-vie :</b> corrélation de rang entre sécheresse CatNat et surmortalité estivale ρ = ${nf(I.catnat.rho, 2)} (p = ${nf(I.catnat.p, 2)}). ${I.catnat.p < .05 && I.catnat.rho > 0 ? "La même chaleur frappe les deux bilans." : "Au niveau annuel national, l'hypothèse de corrélation nulle de la formule standard n'est pas contredite : la sécheresse reconnue suit le sol argileux, pas la chaleur extrême."}`]) + `</div>`);
   const it = [...I.top].reverse();
+  oaActiver("oa-bouclier");
   plot("i-sii", [{type:"bar", orientation:"h", y:it.map(e => e.lab), x:it.map(e => e.pt), marker:{color:it.map(e => C[e.typ])}, customdata:it.map(e => e.ex), hovertemplate:"%{y}<br>%{x:.3f} pt · %{customdata:,.0f} décès<extra></extra>"},
     ...I.cum.annees.map(a => ({type:"bar", orientation:"h", y:["Covid-19, année " + a.an], x:[a.pt], marker:{color:C.covid}, customdata:[a.ex], hovertemplate:"%{y}<br>%{x:.3f} pt · %{customdata:,.0f} décès<extra></extra>", showlegend:false})),
     {type:"bar", orientation:"h", y:["Covid-19 cumulé 2020-2022 (3 ans)"], x:[I.cum.pt], marker:{color:"rgba(27,175,122,.3)", line:{color:C.covid, width:1.5}}, customdata:[I.cum.ex], hovertemplate:"%{y}<br>%{x:.3f} pt · %{customdata:,.0f} décès<extra></extra>"}],

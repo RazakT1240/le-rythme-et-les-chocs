@@ -36,3 +36,5 @@ Références visuelles fournies : tableau de bord « Who Grows » de Gus Bavia (
 ## Lot 6 — Objets annotés (demande du 29/11 au soir) — FAIT
 - [x] Cœur en coupe dans une carte, étiquettes reliées, courbe de pouls, interrupteur rythme / chocs (Synthèse).
 - [x] Même forme pour le virus (Chocs) et le thermomètre (Été).
+- [x] Quatre cartes de plus : Solvabilité, Route, Effet moisson, Santé.
+- [x] Photos d'objets réels à la place des dessins (sept objets, crédités).

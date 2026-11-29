@@ -7,7 +7,7 @@ RENDER.sante = () => {
   app("sante", kpis([[nf(k.tot, 0) + " Md€", `dépense courante de santé en ${S.last} (${nf(k.pib, 1)} % du PIB)`], [nf(k.exc_cov, 0) + " Md€", "surcoût 2020-2022 par rapport à la tendance 2006-2019", 1],
     [nf(k.par_deces, 0) + " k€", "de dépense supplémentaire par décès en excès du Covid"], [lt ? nf(lt.part, 0) + " %" : "–", "de la dépense consacrée aux soins de longue durée"]]) +
     `<div class="g g21">${card("h-tot", "Dépense courante de santé et tendance d'avant-crise", "Md€ courants ; l'aire colorée est l'écart à la tendance log-linéaire 2006-2019", "ch lg", legend([[C.ink,"Dépense observée"],["#9a958d","Tendance 2006-2019"],[C.accent,"Surcoût"]]))}
-    ${card("h-pib", "Poids dans l'économie", "Dépense courante de santé en % du PIB", "ch lg")}</div>
+    ${card("h-pib", "Poids dans l'économie", "Dépense courante de santé en % du PIB", "ch lg")}</div>${croixAnnote()}
     <div class="g g3 mt">${card("h-prev", "La signature budgétaire d'une épidémie", "Prévention : vaccination, dépistage, surveillance (Md€)", "ch")}
     ${card("h-ltc", "Grand âge et soins de longue durée", "Indices base 100 en " + (lt ? lt.an[0] : ""), "ch", legend([[C.accent,"Soins de longue durée"],[C.ink,"Personnes de 85 ans et plus"],["#9a958d","Dépense totale"]]))}
     ${card("h-con", "Qu'est-ce qui a fait croître la dépense ?", `Hausse par fonction, ${S.first}-${S.last} (Md€)`, "ch")}</div>
@@ -20,6 +20,7 @@ RENDER.sante = () => {
     `<b>Coût sociétal :</b> en valeur statistique de la vie, la canicule de 2003 représente ≈ ${nf(k.c03, 0)} Md€ (${nf(k.pct03, 0)} % de la dépense de santé ${S.last}) et le Covid 2020-2022 ≈ ${nf(k.ccov, 0)} Md€ : la perte de vies dépasse de loin le surcoût sanitaire.`,
     `<b>Pour l'assureur santé et prévoyance :</b> un choc de mortalité s'accompagne d'un choc de frais de soins ; les deux doivent être scénarisés ensemble dans l'ORSA.`]);
   const an = S.an, up = S.tot.map((v, i) => Math.max(v, S.trend[i]));
+  oaActiver("oa-croix");
   plot("h-tot", [{x:an, y:S.trend, type:"scatter", mode:"lines", line:{color:"#9a958d", width:2, dash:"dash"}, hovertemplate:"Tendance : %{y:.0f} Md€<extra></extra>"},
     {x:an, y:up, type:"scatter", mode:"lines", fill:"tonexty", fillcolor:"rgba(180,35,24,.16)", line:{width:0}, hoverinfo:"skip"},
     {x:an, y:S.tot, type:"scatter", mode:"lines+markers", line:{color:C.ink, width:2.2}, marker:{size:5}, hovertemplate:"%{x} : %{y:.0f} Md€<extra></extra>"}],
