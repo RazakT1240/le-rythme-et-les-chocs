@@ -11,7 +11,7 @@ function splashInit(){
     const r = W.obs.map((o, i) => o / W.att[i]), n = r.length, lo = .85, hi = 1.75, H = 100;
     const X = i => (1000 * i / (n - 1)).toFixed(1), Y = v => (H - (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) * H).toFixed(1);
     const d = r.map((v, i) => `${i ? "L" : "M"}${X(i)},${Y(v)}`).join("");
-    $("#cv-svg").innerHTML = `<defs><linearGradient id="cv-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e0786a" stop-opacity=".35"/><stop offset="1" stop-color="#e0786a" stop-opacity="0"/></linearGradient></defs>
+    $("#cv-svg").innerHTML = `<defs><linearGradient id="cv-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${cssv("--corail") || C.accent}" stop-opacity=".35"/><stop offset="1" stop-color="${cssv("--corail") || C.accent}" stop-opacity="0"/></linearGradient></defs>
       <path class="area" d="${d}L1000,${H}L0,${H}Z"/><path class="base" d="M0,${Y(1)}H1000"/><path d="${d}"/>`;
     // les grands chocs s'allument quand le tracé passe sur eux
     const t0 = new Date(W.t[0]).getTime(), t1 = new Date(W.t[n - 1]).getTime(), tr = 6000, delay = 1600;

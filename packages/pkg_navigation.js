@@ -25,8 +25,8 @@ const MOT = w => new RegExp("(^|[^a-zà-ÿ])(" + w + ")([^a-zà-ÿ]|$)", "i");
 const PICTO = [[MOT("€|coût|dépense|pib"), "euro"], [MOT("route|tués sur la route|automobile"), "car"], [MOT("smr|moran|département|territoire|pauvreté|quintile"), "pin"],
   [MOT("chaleur|°c|canicule|été|température|degré"), "thermo"], [MOT("grippe|hiver|épidémies?"), "activity"], [MOT("assureur|sii|solvabilité|capital|var|orsa|réassurance"), "shield"],
   [MOT("chocs?|épisodes?|pic"), "zap"], [MOT("jours?|ans|semaines?|durée|décennie"), "clock"], [MOT("risque|taux|probabilité"), "gauge"], [MOT("décès|morts?|vie"), "heart"]];
-function pictos(id){ $$(".kpi", P(id)).forEach(k => { if (k.querySelector(".spk, .kpic")) return; const txt = k.textContent, m = PICTO.find(([re]) => re.test(txt));
-  const face = k.querySelector(".kfa") || k; face.insertAdjacentHTML("beforeend", `<span class="kpic" aria-hidden="true">${icon(m ? m[1] : (PG(id) || {}).ic || "pulse")}</span>`); }); }
+function pictos(id){ $$(".kpi", P(id)).forEach(k => { if (k.querySelector(".spk, .kpic")) return; const face = k.querySelector(".kfa") || k, txt = face.textContent, m = PICTO.find(([re]) => re.test(txt));   /* recto seulement */
+  face.insertAdjacentHTML("beforeend", `<span class="kpic" aria-hidden="true">${icon(m ? m[1] : (PG(id) || {}).ic || "pulse")}</span>`); }); }
 function navScene(id){
   const pg = P(id); if (!pg || pg.querySelector(".snav")) return;
   try { pictos(id); } catch(e) {}
