@@ -500,12 +500,13 @@ function drawMap(el, vals, o){
   const lo = o.lo ?? q(.02), hi = o.hi ?? q(.98), st = RAMPS[o.ramp || "seq"];
   const tt = x => o.div ? (x < o.mid ? .5 * Math.max(0, (x - lo) / ((o.mid - lo) || 1)) : .5 + .5 * Math.min(1, (x - o.mid) / ((hi - o.mid) || 1))) : (x - lo) / ((hi - lo) || 1);
   const col = x => x == null ? "#e9e7e3" : (o.cat ? o.cat[x] : ramp(st, tt(x)));
-  el.innerHTML = `<svg viewBox="-2 -2 ${K.w+4} ${K.h+4}" role="img" aria-label="${o.lab}">` + Object.entries(K.p).map(([c, d]) => `<path d="${d}" data-c="${c}" fill="${col(vals[c])}"/>`).join("") + `</svg>` +
+  el.innerHTML = `<div class="mapbox"><svg viewBox="-2 -2 ${K.w+4} ${K.h+4}" role="img" aria-label="${o.lab}"><g class="tuiles"></g>` + Object.entries(K.p).map(([c, d]) => `<path d="${d}" data-c="${c}" fill="${col(vals[c])}"/>`).join("") + `</svg>${carteCtrl()}</div>` +
     (o.cat ? `<div class="leg" style="margin-top:6px">${Object.entries(o.catlab).map(([k, l]) => `<span><i class="chip" style="background:${o.cat[k]}"></i>${l}</span>`).join("")}</div>`
            : `<div class="ramp">${o.fmt(lo)}<i style="background:linear-gradient(90deg,${st.join(",")})"></i>${o.fmt(hi)}${o.div ? `<span>· centre ${o.fmt(o.mid)}</span>` : ""}<span>${o.unit || ""}</span></div>`);
   $$("path", el).forEach(p => {
     p.onmousemove = ev => { const c = p.dataset.c, x = vals[c]; tipShow(ev, `<b>${(D.G && D.G.noms && D.G.noms[c]) || c} (${c})</b><br>${o.lab} : ${x == null ? "–" : (o.cat ? o.catlab[x] : o.fmt(x) + " " + (o.unit || ""))}`); };
     p.onmouseleave = tipHide; });
+  carteInteractive(el);
 }
 function indicateurs(){
   const G = D.G || {}, ind = G.ind || {}, L = [];
@@ -539,8 +540,9 @@ function mapWidget(host, defKey){
     if (x.cat){ const cnt = {}; Object.values(x.vals).forEach(v => cnt[v] = (cnt[v]||0) + 1);
       rk.innerHTML = `<b class="h">Répartition</b>` + Object.entries(x.catlab).map(([k, l]) => `<div><span>${l}</span><b>${cnt[k]||0}</b></div>`).join(""); return; }
     const s = Object.entries(x.vals).filter(([, v]) => v != null).sort((a, b) => b[1] - a[1]);
-    rk.innerHTML = `<b class="h">Les plus élevés</b>` + s.slice(0, 6).map(([c, v]) => `<div><span>${nm(c)}</span><b>${x.fmt(v)}</b></div>`).join("") +
-      `<b class="h">Les plus bas</b>` + s.slice(-4).reverse().map(([c, v]) => `<div><span>${nm(c)}</span><b>${x.fmt(v)}</b></div>`).join(""); };
+    const vmax = Math.max(...s.map(e => Math.abs(e[1]))) || 1, ligne = ([c, v], i, rg) => `<div class="rk"><em>${rg}</em><span>${nm(c)}</span><i style="width:${(100 * Math.abs(v) / vmax).toFixed(0)}%"></i><b>${x.fmt(v)}</b></div>`;
+    rk.innerHTML = `<b class="h">Les plus élevés</b>` + s.slice(0, 8).map((e, i) => ligne(e, i, i + 1)).join("") +
+      `<b class="h">Les plus bas</b>` + s.slice(-5).reverse().map((e, i) => ligne(e, i, s.length - i)).join(""); };
   fill(); if (defKey && L.find(x => x.k === defKey)) fi.value = defKey;
   fg.onchange = () => { fill(); show(); }; fi.onchange = show; show();
 }

@@ -132,4 +132,22 @@ html body .kpi,.tcard{overflow:hidden}.tcard{position:relative}
 .kpic{position:absolute;right:10px;bottom:6px;color:var(--brand,var(--accent));opacity:.13;pointer-events:none}
 .kpic .ic{width:58px;height:58px;stroke-width:1.4}
 html body .kpi.ac .kpic{color:#fff;opacity:.18}
+/* --- cartes : fond en ligne, zoom, classement ------------------------------ */
+.mapbox{position:relative;border-radius:12px;overflow:hidden;background:var(--bg2,var(--bg))}
+.mapbox svg{display:block;width:100%;height:auto;touch-action:none}
+.mapbox svg path{stroke:var(--surface);stroke-width:.6;vector-effect:non-scaling-stroke;transition:fill-opacity .2s}
+.mapbox svg.fond path{fill-opacity:.74;stroke:rgba(255,255,255,.85)}
+.mapbox svg path:hover{fill-opacity:1;stroke:var(--ink);stroke-width:1.4}
+.mapbox svg.drag{cursor:grabbing}
+.mctrl{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;gap:4px;z-index:2}
+.mctrl button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:17px;line-height:1;cursor:pointer;display:grid;place-items:center;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.mctrl button:hover{border-color:var(--brand,var(--accent))}.mctrl button.on{background:var(--brand,var(--accent));color:#fff;border-color:transparent}
+.mctrl .ic{width:15px;height:15px}
+.mattr{position:absolute;right:8px;bottom:4px;font-size:9.5px;color:var(--muted);background:rgba(255,255,255,.7);padding:0 5px;border-radius:4px}
+.mattr:empty{display:none}
+.rank .rk{display:grid;grid-template-columns:22px minmax(0,1fr) 64px;align-items:center;gap:6px;position:relative;padding:4px 0;font-size:12.5px}
+.rank .rk em{font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums;font-size:11px}
+.rank .rk span{position:relative;z-index:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rank .rk i{position:absolute;left:28px;top:4px;bottom:4px;max-width:calc(100% - 100px);background:color-mix(in srgb,var(--brand,var(--accent)) 13%,transparent);border-radius:4px}
+.rank .rk b{text-align:right;font-variant-numeric:tabular-nums}
 /* === COMPOSANTS : fin === */

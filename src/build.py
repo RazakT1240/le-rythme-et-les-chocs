@@ -30,8 +30,8 @@ def rdp(pts, eps):
 
 def carte(path, W=440):
     g = json.loads(path.read_text(encoding="utf-8"))
-    k = math.cos(math.radians(46.5))
-    proj = lambda lon, lat: (lon * k, -lat)
+    # Mercator sphérique (celle des tuiles du fond de carte en ligne) : x = longitude en radians, y = -ln(tan(pi/4 + lat/2))
+    proj = lambda lon, lat: (math.radians(lon), -math.log(math.tan(math.pi / 4 + math.radians(lat) / 2)))
     rings = []
     for f in g["features"]:
         geom = f["geometry"]
@@ -46,12 +46,12 @@ def carte(path, W=440):
         d = []
         for r in rs:
             pts = [((x - min(xs)) * s, (y - min(ys)) * s) for x, y in r]
-            pts = rdp(pts, 0.35)
+            pts = rdp(pts, 0.3)
             if len(pts) < 4:
                 continue
             d.append("M" + "L".join(f"{x:.1f},{y:.1f}" for x, y in pts) + "Z")
         out[code] = "".join(d)
-    return dict(w=W, h=round(Hh), p=out)
+    return dict(w=W, h=round(Hh), p=out, b=dict(x0=min(xs), y0=min(ys), s=s))
 
 
 import sys
@@ -59,7 +59,7 @@ src = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "build" / "data.json"
 out = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "dist" / "Systole_le_pouls_de_la_France.html"
 # Organisation façon Crépin (IndabaX) : un gabarit, des feuilles de style, des modules communs, un fichier par page.
 CSS = ["style", "unslop", "marque", "couverture", "accueil", "composants"]                       # assets/css/*.css, dans cet ordre (les couches l'emportent)
-PACKAGES_DEBUT = ["pkg_socle", "pkg_identite", "pkg_graphiques", "pkg_couverture", "pkg_kpi_notes", "pkg_menu_graphiques", "pkg_navigation", "pkg_periode"]          # packages/ : outils communs (icônes, navigation, cartes, graphiques)
+PACKAGES_DEBUT = ["pkg_socle", "pkg_identite", "pkg_graphiques", "pkg_couverture", "pkg_kpi_notes", "pkg_menu_graphiques", "pkg_navigation", "pkg_periode", "pkg_carte"]          # packages/ : outils communs (icônes, navigation, cartes, graphiques)
 PAGES = ["intro", "synthese", "tendance", "rythme", "chocs", "signature", "moisson", "recurrence", "ete", "plan",
          "territoires", "solva", "niveau", "catnat", "risque", "sante", "route", "methodo", "conclusion", "equipe"]   # pages/pge_*.js
 PACKAGES_FIN = ["pkg_rapport_pdf", "pkg_demarrage"]       # export PDF, puis démarrage de l'application
