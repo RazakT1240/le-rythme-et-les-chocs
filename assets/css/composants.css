@@ -150,4 +150,10 @@ html body .kpi.ac .kpic{color:#fff;opacity:.18}
 .rank .rk span{position:relative;z-index:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rank .rk i{position:absolute;left:28px;top:4px;bottom:4px;max-width:calc(100% - 100px);background:color-mix(in srgb,var(--brand,var(--accent)) 13%,transparent);border-radius:4px}
 .rank .rk b{text-align:right;font-variant-numeric:tabular-nums}
+/* --- graphiques assez grands : 2 colonnes au lieu de 3 pour les graphiques Plotly, colonne étroite élargie --- */
+@media (min-width:1101px){
+  html body .g.g3:has(.js-plotly-plot):not(:has(.gx-box)){grid-template-columns:repeat(2,minmax(0,1fr))}
+  html body .g.g3:has(.js-plotly-plot):not(:has(.gx-box)) > :last-child:nth-child(odd){grid-column:1/-1}
+  html body .g.g21{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+}
 /* === COMPOSANTS : fin === */

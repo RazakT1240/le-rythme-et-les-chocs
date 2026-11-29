@@ -7,7 +7,7 @@ RENDER.tendance = () => {
     ["+" + nf(d.structure), "décès dus au seul vieillissement"], [nf(d.risque), "décès « évités » par la baisse du risque"]], KN.tendance) +
     `<div class="g g21">${card("t-casc", "D'où viennent les " + nf(d.var) + " décès supplémentaires ?", "Décomposition exacte de Das Gupta, 2004 → 2025, France métropolitaine (classes de 5 ans, par sexe)")}
     ${card("t-e0", "Espérance de vie à la naissance", "Table du moment, France métropolitaine ; 2025 provisoire", "ch", legend([[C.hiver,"Femmes"],[C.accent,"Hommes"]]))}</div>
-    <div class="g g3 mt">${card("t-dec", "Le nombre de décès monte…", "Décès annuels, France métropolitaine (Insee, T1DEC)")}
+    <div class="g g3 mt" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1.4fr) minmax(0,1fr)">${card("t-dec", "Le nombre de décès monte…", "Décès annuels, France métropolitaine (Insee, T1DEC)")}
     ${card("t-std", "… mais le risque baisse", "Taux standardisé pour 1 000 (structure par âge et sexe de 2025) et taux brut ; 1997 exclu (fichier incomplet)", "ch")}
     ${card("t-jg", `Le risque de ${T.taux.an[T.taux.an.length - 1]} face à celui de 2004`, "Taux standardisé pour 1 000 ; trait : niveau de 2004", "gx-box")}</div><div class="mt">` +
     ins([`<b>Tendance :</b> les décès augmentent de <b>+${nf(k.hausse_deces, 0)} %</b> depuis 2004, mais à structure par âge égale le taux de mortalité <b>baisse de ${nf(-k.baisse_risque, 0)} %</b> (${nf(k.std04, 1)} → ${nf(k.std25, 1)} ‰).`,
