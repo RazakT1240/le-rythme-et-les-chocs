@@ -20,9 +20,11 @@ const parentFil = id => { const p = PG(id); if (!p || !p.grp) return null; const
 const lienNav = (id, sens) => id && PG(id) ? `<button class="sn-b ${sens}" onclick="go('${id}')">${sens === "prec" ? icon("menu") : ""}<span><small>${sens === "prec" ? "Scène précédente" : sens === "retour" ? "Retour à" : sens === "page" ? "Page suivante" : "Scène suivante"}</small>${PG(id).t}</span>${sens !== "prec" && sens !== "retour" ? icon("chev") : ""}</button>` : "<span></span>";
 
 // pictogramme choisi d'après le libellé du KPI (aucun emoji : icônes au trait du jeu de l'application)
-const PICTO = [[/€|coût|dépense|PIB/i, "euro"], [/route|tués sur|automobil/i, "car"], [/départ|SMR|Moran|territ|pauvret|quintile/i, "pin"],
-  [/chaleur|°C|canicule|été|température|degré/i, "thermo"], [/assur|SII|Solvabilit|capital|VaR|ORSA|réassur/i, "shield"],
-  [/choc|épisode|pic/i, "zap"], [/jour|an\b|ans\b|semaine|durée|décennie/i, "clock"], [/risque|taux|probabilit/i, "gauge"], [/décès|mort|vie/i, "heart"]];
+// mots entiers, accents compris (« détectés » ne doit pas déclencher « été »)
+const MOT = w => new RegExp("(^|[^a-zà-ÿ])(" + w + ")([^a-zà-ÿ]|$)", "i");
+const PICTO = [[MOT("€|coût|dépense|pib"), "euro"], [MOT("route|tués sur la route|automobile"), "car"], [MOT("smr|moran|département|territoire|pauvreté|quintile"), "pin"],
+  [MOT("chaleur|°c|canicule|été|température|degré"), "thermo"], [MOT("grippe|hiver|épidémies?"), "activity"], [MOT("assureur|sii|solvabilité|capital|var|orsa|réassurance"), "shield"],
+  [MOT("chocs?|épisodes?|pic"), "zap"], [MOT("jours?|ans|semaines?|durée|décennie"), "clock"], [MOT("risque|taux|probabilité"), "gauge"], [MOT("décès|morts?|vie"), "heart"]];
 function pictos(id){ $$(".kpi", P(id)).forEach(k => { if (k.querySelector(".spk, .kpic")) return; const txt = k.textContent, m = PICTO.find(([re]) => re.test(txt));
   const face = k.querySelector(".kfa") || k; face.insertAdjacentHTML("beforeend", `<span class="kpic" aria-hidden="true">${icon(m ? m[1] : (PG(id) || {}).ic || "pulse")}</span>`); }); }
 function navScene(id){

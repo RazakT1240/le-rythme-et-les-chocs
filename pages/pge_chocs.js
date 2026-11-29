@@ -10,7 +10,7 @@ RENDER.chocs = () => {
     return {s, cum, k80, titre:`${k80} chocs sur ${s.length} font 80 % de l'excès de mortalité`}; })();
   app("chocs", kpis([[nf(B.k.n), "chocs détectés, 1968-2025", 1], [nf(B.k.part_hiver, 0) + " %", "de l'excès dû aux épidémies d'hiver"],
     [T.grippe ? nf(100*T.grippe/tot, 0) + " %" : "–", "des décès attribuables liés à la grippe (1985-2025)"], [B.dlnm ? "×" + nf(B.dlnm.rr_h5, 2) : "–", "risque de décès un jour d'été 5 °C au-dessus de la normale"]], KN.chocs) +
-    `<div class="card rv"><h3>Décès hebdomadaires observés et attendus, 1968-2025</h3><p class="s">Vue 2001-2025 par défaut : faites glisser la barre du bas pour remonter jusqu'en 1968. Bandes : chocs majeurs.</p>
+    bandeCauses() + `<div class="card rv mt"><h3>Décès hebdomadaires observés et attendus, 1968-2025</h3><p class="s">Vue 2001-2025 par défaut : faites glisser la barre du bas pour remonter jusqu'en 1968. Bandes : chocs majeurs.</p>
       ${legend([[C.ink,"Observé"],["#c9c4bc","Attendu (référence)"],[C.hiver,"Hiver"],[C.chaleur,"Chaleur"],[C.covid,"Covid-19"]])}<div id="b-week" class="ch lg"></div></div>
     <div class="g g2 mt">${card("b-attr", "Attribution annuelle de la surmortalité", "Décès attribuables par cause et par an", "ch lg", `<div id="b-leg"></div>`)}
     ${card("b-rr", "Chaleur et froid : écart à la normale et mortalité", "Risque relatif cumulé sur les retards (été : 0-5 jours ; hiver : 0-21 jours), IC à 95 %", "ch lg", legend([[C.chaleur,"Été (mai-septembre)"],[C.hiver,"Hiver (octobre-avril)"]]))}</div>
