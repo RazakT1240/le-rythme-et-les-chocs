@@ -80,7 +80,7 @@ couche.append("""
 .ni.on .ic,.ni[aria-current] .ic{color:var(--accent)!important}
 .hico{background:transparent!important;border:1px solid var(--line);color:var(--ink2)!important}
 #modal .mh small::before{content:none!important}
-.emo{display:none!important}
+/* emojis de la note explicative conservés (choix du 29/11) */
 """)
 
 # 5. Typographie : une famille d'interface, graisses 400-600, plus de majuscules espacées ni d'italique décoratif

@@ -90,6 +90,16 @@ for k, f in (("rapport", "rapport.pdf"), ("note", "note.pdf"), ("guide", "guide.
     if fp.exists():
         docs[k] = base64.b64encode(fp.read_bytes()).decode()
 html = html.replace("/*__PDFS__*/{}", json.dumps(docs))
+# photos libres (scripts/recuperer_photos.py) : intégrées en base64 avec leurs crédits
+photos = {}
+cr = ROOT / "assets" / "photos" / "credits.json"
+if cr.exists():
+    for k, c in json.loads(cr.read_text(encoding="utf-8")).items():
+        fp = cr.parent / c["fichier"]
+        if fp.exists():
+            photos[k] = dict(c, src="data:image/jpeg;base64," + base64.b64encode(fp.read_bytes()).decode())
+html = html.replace("/*__PHOTOS__*/{}", json.dumps(photos, ensure_ascii=False))
+print(f"   photos intégrées : {len(photos)} ({sum(len(p['src']) for p in photos.values()) * 3 / 4 / 1e6:.2f} Mo)")
 html = html.replace("/*__DRSN__*/", (H / "drsn.js").read_text(encoding="utf-8"))
 out.write_text(html, encoding="utf-8")
 print("   documents embarqués :", ", ".join(f"{k} {len(v) * 3 / 4 / 1e6:.2f} Mo" for k, v in docs.items()) or "aucun")

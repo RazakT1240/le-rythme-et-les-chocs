@@ -41,7 +41,7 @@ html body aside.sb .themes span{color:rgba(255,255,255,.75)!important}
 html body aside.sb .themes button{box-shadow:0 0 0 2px rgba(255,255,255,.35)!important}
 html body aside.sb .themes button.on{box-shadow:0 0 0 2px #fff!important}
 /* en-tête de page en aplat */
-html body .hero{background:linear-gradient(120deg,var(--brand),var(--brand-2))!important;border:0!important;color:#fff}
+html body .hero{background:linear-gradient(100deg,var(--brand) 0%,color-mix(in srgb,var(--brand) 92%,transparent) 34%,color-mix(in srgb,var(--brand-2) 45%,transparent) 62%,color-mix(in srgb,var(--brand-2) 15%,transparent) 100%),var(--photo,none) center/cover no-repeat,var(--brand)!important;border:0!important;color:#fff;min-height:150px}
 html body .hero h2,html body .hero .crumb b,html body .hero .crumb > span:not(.prov){color:#fff!important}
 html body .hero .crumb{color:rgba(255,255,255,.75)!important}
 html body .hero .ph .q{color:rgba(255,255,255,.9)!important}

@@ -1,0 +1,74 @@
+{
+ "intro": {
+  "fichier": "intro.jpg",
+  "titre": "Heart monitor, 1965 (51854680168).jpg",
+  "sujet": "Un moniteur cardiaque : lire la mortalité comme un pouls",
+  "auteur": "Seattle Municipal Archives from Seattle, WA",
+  "licence": "CC BY 2.0",
+  "url_licence": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Heart_monitor,_1965_(51854680168).jpg"
+ },
+ "tendance": {
+  "fichier": "tendance.jpg",
+  "titre": "Elderly man sitting on a bench, Avenida de Paris, Lisbon, Portugal julesvernex2.jpg",
+  "sujet": "Le vieillissement de la population",
+  "auteur": "Jules Verne Times Two",
+  "licence": "CC BY-SA 4.0",
+  "url_licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Elderly_man_sitting_on_a_bench,_Avenida_de_Paris,_Lisbon,_Portugal_julesvernex2.jpg"
+ },
+ "rythme": {
+  "fichier": "rythme.jpg",
+  "titre": "La Pitie-Salpetriere under snow 2013-03-12.jpg",
+  "sujet": "L'hiver, saison de la surmortalité (hôpital de la Pitié-Salpêtrière)",
+  "auteur": "Marie-Lan Nguyen",
+  "licence": "CC BY 2.5",
+  "url_licence": "https://creativecommons.org/licenses/by/2.5",
+  "source": "https://commons.wikimedia.org/wiki/File:La_Pitie-Salpetriere_under_snow_2013-03-12.jpg"
+ },
+ "chocs": {
+  "fichier": "chocs.jpg",
+  "titre": "Covid-19 San Salvatore 09.jpg",
+  "sujet": "Un choc : service hospitalier pendant le Covid-19",
+  "auteur": "Alberto Giuliani",
+  "licence": "CC BY-SA 4.0",
+  "url_licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Covid-19_San_Salvatore_09.jpg"
+ },
+ "qui": {
+  "fichier": "qui.jpg",
+  "titre": "Paris Plages 2013 DSC 0822w.jpg",
+  "sujet": "L'été en ville : la chaleur, risque montant",
+  "auteur": "P e z i",
+  "licence": "CC BY-SA 3.0",
+  "url_licence": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Paris_Plages_2013_DSC_0822w.jpg"
+ },
+ "cout": {
+  "fichier": "cout.jpg",
+  "titre": "Panorama La Défense.jpg",
+  "sujet": "La Défense, siège des assureurs : ce que coûtent les chocs",
+  "auteur": "Dimitri Destugues",
+  "licence": "CC BY-SA 3.0",
+  "url_licence": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Panorama_La_D%C3%A9fense.jpg"
+ },
+ "methodo": {
+  "fichier": "methodo.jpg",
+  "titre": "Medical mercury thermometer with velvet-lined cardboard box - focus stack (2020-05-25).jpg",
+  "sujet": "Mesurer avant de conclure",
+  "auteur": "Franz van Duns",
+  "licence": "CC BY-SA 4.0",
+  "url_licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Medical_mercury_thermometer_with_velvet-lined_cardboard_box_-_focus_stack_(2020-05-25).jpg"
+ },
+ "conclusion": {
+  "fichier": "conclusion.jpg",
+  "titre": "Panoramic view on the illuminated 7th arrondissement of Paris at sunset in France.jpg",
+  "sujet": "Recommandations",
+  "auteur": "Basile Morin",
+  "licence": "CC BY-SA 4.0",
+  "url_licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Panoramic_view_on_the_illuminated_7th_arrondissement_of_Paris_at_sunset_in_France.jpg"
+ }
+}

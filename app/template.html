@@ -377,6 +377,9 @@ select{font:inherit;font-size:13px;padding:7px 10px;border:1px solid var(--line)
 #modal .row .emo{width:34px;height:34px;flex:0 0 34px;border-radius:50%;display:grid;place-items:center;font-size:18px;background:var(--surface);border:2px solid color-mix(in srgb,var(--accent) 35%,var(--line2));box-shadow:0 3px 8px rgba(0,0,0,.08)}
 #modal .mf .btn{border-radius:30px!important;padding:12px 22px!important;border-width:2px}
 #modal .mh small::before{content:"📖  "}
+#modal .mph{position:relative;height:150px;overflow:hidden;border-radius:24px 24px 0 0}
+#modal .mph img{width:100%;height:100%;object-fit:cover;display:block}
+#modal .mph span{position:absolute;right:10px;bottom:8px;font-size:10.5px;color:#fff;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:999px}
 @keyframes pop{from{transform:translateY(10px) scale(.98);opacity:0}to{transform:none;opacity:1}}
 #modal .mh{padding:22px 26px 14px;border-bottom:1px solid var(--line2);display:flex;gap:14px;align-items:flex-start}
 #modal .mh i{width:42px;height:42px;border-radius:11px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:0 0 42px}
@@ -491,6 +494,7 @@ body.printing .gauge svg{max-width:170px}
 
 
 
+
 /* === UNSLOP : début === */
 /* passe unslop (méthode @heydamir, CC BY 4.0) : habillage calme, couleur réservée aux données */
 
@@ -527,7 +531,7 @@ body.printing .gauge svg{max-width:170px}
 .ni.on .ic,.ni[aria-current] .ic{color:var(--accent)!important}
 .hico{background:transparent!important;border:1px solid var(--line);color:var(--ink2)!important}
 #modal .mh small::before{content:none!important}
-.emo{display:none!important}
+/* emojis de la note explicative conservés (choix du 29/11) */
 
 #drsn-p .bb .go,#modal .mh small,#print-cover .pk,.axgh span,.btn,.btn.start,.crumb b,.ctl .rg output,.ctl .sec,.ctl label,.gh,.h-kick,.h-top .hch b,.ins h4,.mark,.mark span,.brand,.mem i,.msec h3 small,.pband,.prob .k,.sp-chal,.sp-kick,.sp-th b,.st,.t th,.team .grp,.team .lab,/* ============ DRSN : assistant ============ */
 #drsn-fab{font-weight:600!important}
@@ -603,7 +607,7 @@ html body aside.sb .themes span{color:rgba(255,255,255,.75)!important}
 html body aside.sb .themes button{box-shadow:0 0 0 2px rgba(255,255,255,.35)!important}
 html body aside.sb .themes button.on{box-shadow:0 0 0 2px #fff!important}
 /* en-tête de page en aplat */
-html body .hero{background:linear-gradient(120deg,var(--brand),var(--brand-2))!important;border:0!important;color:#fff}
+html body .hero{background:linear-gradient(100deg,var(--brand) 0%,color-mix(in srgb,var(--brand) 92%,transparent) 34%,color-mix(in srgb,var(--brand-2) 45%,transparent) 62%,color-mix(in srgb,var(--brand-2) 15%,transparent) 100%),var(--photo,none) center/cover no-repeat,var(--brand)!important;border:0!important;color:#fff;min-height:150px}
 html body .hero h2,html body .hero .crumb b,html body .hero .crumb > span:not(.prov){color:#fff!important}
 html body .hero .crumb{color:rgba(255,255,255,.75)!important}
 html body .hero .ph .q{color:rgba(255,255,255,.9)!important}
@@ -686,7 +690,7 @@ html body .kpi.ac{border-top:3px solid var(--brand)!important}
   <canvas id="pbg"></canvas><main id="main"></main>
 </div>
 <div id="tip"></div>
-<div id="modal" class="hidden"><div class="box">
+<div id="modal" class="hidden"><div class="box"><div id="m-ph" class="mph" hidden></div>
   <div class="mh"><i id="m-i"></i><div><small id="m-k"></small><h3 id="m-t"></h3></div></div>
   <div class="mb" id="m-b"></div>
   <div class="mf"><a id="m-meth">Voir les formules dans la méthodologie</a><button class="btn pri" id="m-ok" style="padding:10px 18px">Afficher les résultats</button></div>
@@ -805,6 +809,12 @@ function setTheme(k){
 
 // ================================================================ DOCUMENTS EMBARQUÉS (rapport LaTeX, note Beamer, guide)
 const PDFS = /*__PDFS__*/{};
+// photos libres (Wikimedia Commons), intégrées par build.py ; une par partie du récit
+const PHOTOS = /*__PHOTOS__*/{};
+const PHOTO_OF = {intro:"intro", synthese:"intro", tendance:"tendance", rythme:"rythme", chocs:"chocs", signature:"chocs", moisson:"chocs", recurrence:"chocs",
+  territoires:"qui", ete:"qui", plan:"qui", niveau:"qui", route:"qui", solva:"cout", risque:"cout", catnat:"cout", sante:"cout", conclusion:"conclusion", methodo:"methodo"};
+const photoOf = id => PHOTOS[PHOTO_OF[id]];
+const heroAttr = id => { const p = photoOf(id); return p ? ` style="--photo:url('${p.src}')"` : ""; };
 const DOCS = {rapport:["ACTUAVIZ_DRS_rapport_complet.pdf", "Rapport complet"], note:["ACTUAVIZ_DRS_note_de_synthese.pdf", "Note de synthèse"], guide:["ACTUAVIZ_DRS_guide_utilisation.pdf", "Guide d'utilisation"]};
 function dl(k){
   if (!PDFS[k]){ if (k === "rapport") return exportPDF(); alert("Document non intégré à cette version."); return; }
@@ -1052,13 +1062,13 @@ function provisoire(id){
 // gabarit commun : question → réponse (titre) → graphiques → pour l'assureur → à retenir
 function head(id, title, q){
   const p = PG(id), n = NOTES[id];
-  return pband(id) + `<div class="hero"><div class="crumb">${p.grp ? `<span>${p.grp}</span><span>›</span>` : ""}<b>${p.t}</b>${provisoire(id)}</div>
+  return pband(id) + `<div class="hero"${heroAttr(id)}><div class="crumb">${p.grp ? `<span>${p.grp}</span><span>›</span>` : ""}<b>${p.t}</b>${provisoire(id)}</div>
   <div class="ph"><div class="tt"><span class="hico">${icon(p.ic)}</span><div><p class="q"><span class="ql">Question</span>${q}</p><h2>${title}</h2></div></div><div class="acts noprint">
   ${n ? `<button class="lnk" onclick="openNote('${id}', false)">${icon("info")}Note explicative</button>` : ""}
   ${p.ax ? `<button class="lnk" onclick="go('methodo','m-${id}')">${icon("sigma")}Formules</button>` : ""}</div></div></div>` +
   (n ? `<div class="pnote">${n[1].map(([a, b]) => `<div><b>${a}.</b> ${b}</div>`).join("")}</div>` : "");
 }
-const simpleHead = (id, title, q) => pband(id) + `<div class="hero"><div class="crumb"><b>${PG(id).t}</b></div><div class="ph"><div class="tt"><span class="hico">${icon(PG(id).ic)}</span><div><h2>${title}</h2><p class="q">${q}</p></div></div></div></div>`;
+const simpleHead = (id, title, q) => pband(id) + `<div class="hero"${heroAttr(id)}><div class="crumb"><b>${PG(id).t}</b></div><div class="ph"><div class="tt"><span class="hico">${icon(PG(id).ic)}</span><div><h2>${title}</h2><p class="q">${q}</p></div></div></div></div>`;
 function stagger(id){ $$(".rv", P(id)).forEach((e, i) => e.style.setProperty("--d", Math.min(i * 70, 700) + "ms")); }
 
 // ================================================================ NOTES EXPLICATIVES (à l'ouverture de chaque onglet)
@@ -1129,6 +1139,7 @@ function openNote(id, first){
   const n = NOTES[id], p = PG(id); if (!n) return;
   $("#m-i").innerHTML = icon(p.ic); $("#m-k").textContent = "Note explicative" + (p.grp ? " · " + p.grp : ""); $("#m-t").textContent = n[0];
   const EMO = {question:"🎯", "données":"🗂️", "donnée":"🗂️", "modèle":"🧮", "modèles":"🧮", lecture:"👀", "pour l'assureur":"🛡️", limite:"⚠️", limites:"⚠️", "méthode":"🧮", "résultat":"📈", "résultats":"📈", principe:"⚙️", "intérêt":"💡"};
+  const ph = photoOf(id); $("#m-ph").innerHTML = ph ? `<img src="${ph.src}" alt="${ph.sujet}"><span>${ph.sujet} · photo ${ph.auteur}, ${ph.licence}</span>` : ""; $("#m-ph").hidden = !ph;
   $("#m-b").innerHTML = n[1].map(([a, b]) => `<div class="row"><b><span class="emo">${EMO[a.toLowerCase()] || "💡"}</span>${a}</b><div>${b}</div></div>`).join("");
   $("#m-meth").onclick = () => { closeNote(); go("methodo", "m-" + id); };
   pendingReveal = first ? id : null;
@@ -1323,6 +1334,9 @@ RENDER.intro = () => {
   <div class="card rv mt"><h3>Méthodologie : de la donnée brute à la décision</h3><p class="s">Chaque étape alimente la suivante ; tout est recalculé automatiquement à partir des sources publiques.</p>
     <div class="steps">${[["Données","Insee et neuf sources ouvertes"],["Référence","Mortalité attendue, quasi-Poisson"],["Chocs","Détection, Markov caché"],["Causes","Température (DLNM), grippe, Covid"],
       ["Nature","Typologie, moisson, récurrence"],["Territoires","SMR, régression, Moran"],["Risque","Poisson × GPD, SII, ORSA, santé"]].map(([a, b]) => `<div class="step"><b>${a}</b><span>${b}</span></div>`).join("")}</div></div>
+  ${Object.keys(PHOTOS).length ? `<div class="card rv mt"><h3>Crédits photographiques</h3><p class="s">Photos libres de Wikimedia Commons, recadrées ; une par partie du récit.</p>
+    <table class="t"><thead><tr><th>Illustre</th><th>Photo</th><th>Auteur</th><th>Licence</th></tr></thead><tbody>${Object.values(PHOTOS).map(p =>
+      `<tr><td>${p.sujet}</td><td><a href="${p.source}" target="_blank" rel="noopener">${p.titre}</a></td><td>${p.auteur}</td><td>${p.url_licence ? `<a href="${p.url_licence}" target="_blank" rel="noopener">${p.licence}</a>` : p.licence}</td></tr>`).join("")}</tbody></table></div>` : ""}
   <div class="card rv mt"><h3>Sources de données</h3><p class="s">Toutes publiques et non propriétaires. Statut de la collecte au moment de la construction du tableau de bord.</p>
     <table class="t"><thead><tr><th>Statut</th><th>Donnée</th><th>Producteur et fichier</th><th>Axes</th></tr></thead><tbody>
     ${SRC.map(([k, a, b, c]) => `<tr><td><span class="st ${S[k] ? "ok" : "no"}">${S[k] ? "collectée" : "à collecter"}</span></td><td>${a}</td><td>${b}</td><td>${c}</td></tr>`).join("")}</tbody></table></div>`);
@@ -2049,7 +2063,7 @@ RENDER.route = () => {
 };
 
 // ================================================================ MÉTHODOLOGIE
-RENDER.methodo = () => { app("methodo", pband("methodo") + METHODO_HTML.replace('<div class="ph">', '<div class="hero"><div class="crumb"><b>Méthodologie</b></div><div class="ph">').replace('<div class="mth">', '</div>\n<div class="mth">')); };
+RENDER.methodo = () => { app("methodo", pband("methodo") + METHODO_HTML.replace('<div class="ph">', `<div class="hero"${heroAttr("methodo")}><div class="crumb"><b>Méthodologie</b></div><div class="ph">`).replace('<div class="mth">', '</div>\n<div class="mth">')); };
 
 // ================================================================ CONCLUSION
 RENDER.conclusion = () => {
