@@ -471,8 +471,9 @@ function go(id, anchor){
   $$(".gr").forEach(g => g.classList.toggle("open", g === gOpen));
   $$(".page").forEach(p => p.classList.toggle("on", p.id === "p-" + id));
   const pg = P(id);
-  if (!DONE[id]){ DONE[id] = true; try { RENDER[id](); } catch (e) { console.error(id, e); } stagger(id); }
+  if (!DONE[id]){ DONE[id] = true; try { RENDER[id](); } catch (e) { console.error(id, e); } try { navScene(id); } catch (e) { console.error(e); } stagger(id); }
   else { $$(".js-plotly-plot", pg).forEach(g => Plotly.Plots.resize(g)); }
+  try { progression(id); } catch (e) {}
   // rejouer l'apparition à chaque visite
   pg.classList.remove("shown");
   if (NOTES[id] && !SEEN[id]){ SEEN[id] = true; openNote(id, true); }
