@@ -341,7 +341,21 @@ select{font:inherit;font-size:13px;padding:7px 10px;border:1px solid var(--line)
 .gauge .lab{font-size:12px;color:var(--ink2);min-height:32px;line-height:1.35}
 .gauge .jit{animation:jit 2.6s ease-in-out infinite;transform-origin:100px 100px}
 @keyframes jit{0%,100%{transform:rotate(0)}30%{transform:rotate(.9deg)}60%{transform:rotate(-.7deg)}}
-.gcard .one{font-size:12.5px;color:var(--ink2);margin-top:8px;border-top:1px solid var(--line2);padding-top:8px}
+.tcard{cursor:pointer;display:flex;flex-direction:column;border-top:3px solid var(--gc)}
+.tcard:hover{border-color:var(--gc)}
+.tcard .tv{font-family:var(--serif);font-size:34px;line-height:1.1;margin-top:10px;color:var(--ink);font-variant-numeric:tabular-nums}
+.tcard .tv.over{color:var(--accent)}
+.tcard .tl{font-size:12.5px;color:var(--ink2);margin-top:4px;min-height:34px}
+.tcard .spk{width:100%;height:38px;margin-top:8px;display:block}
+.tcard .one{margin-top:auto}
+.tcard .gt{display:flex;align-items:center;gap:9px;font-weight:600;font-size:13.5px}
+.tcard .gt i{width:28px;height:28px;border-radius:8px;background:var(--bg);display:grid;place-items:center;color:var(--gc)}
+.tparts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 16px}
+.tpart{grid-column:span var(--n)}.tpart .tgrid{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:16px}
+.tpart h3{margin:18px 0 10px;font-size:15px;font-weight:600;color:var(--ink2)}
+@media (max-width:1100px){.tparts{grid-template-columns:repeat(2,minmax(0,1fr))}.tpart{grid-column:span 2}.tpart .tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.tparts{grid-template-columns:1fr}.tpart{grid-column:span 1}.tpart .tgrid{grid-template-columns:1fr}}
+.tcard .one,.gcard .one{font-size:12.5px;color:var(--ink2);margin-top:8px;border-top:1px solid var(--line2);padding-top:8px}
 
 /* carte */
 .map svg{width:100%;height:auto;display:block}
@@ -469,6 +483,7 @@ body.printing .gauge svg{max-width:170px}
   .card,.ins,.bm,.kpi,.msec,.pill{break-inside:avoid}
   .mth{grid-template-columns:minmax(0,1fr)}
 }
+
 
 
 
@@ -824,7 +839,7 @@ function splashInit(){
   const fit = () => { const c = $(".sp-card"); c.style.setProperty("--spk", 1); const k = Math.min(1, (innerHeight - 96) / c.offsetHeight, (innerWidth - 32) / c.offsetWidth); c.style.setProperty("--spk", k.toFixed(3)); };
   fit(); addEventListener("resize", fit); if (document.fonts) document.fonts.ready.then(fit);
   const go_ = () => { $("#splash").classList.add("out"); setTimeout(() => $("#splash").classList.add("hidden"), 700); };
-  $("#start").onclick = go_; $("#sp-guide").onclick = () => dl("guide");
+  $("#start").onclick = go_; if ($("#sp-guide")) $("#sp-guide").onclick = () => dl("guide");
   addEventListener("keydown", e => { if (e.key === "Enter" && !/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName) && !$("#splash").classList.contains("hidden")) go_(); });
 }
 
@@ -1275,6 +1290,7 @@ RENDER.intro = () => {
 
 // ================================================================ SYNTHÈSE
 const ONE = {
+  T: () => ok("T") && `Décès +${nf(D.T.k.hausse_deces, 0)} % depuis 2004, mais risque à âge égal ${nf(D.T.k.baisse_risque, 0)} % : c'est le vieillissement.`,
   A: () => ok("A") && `Hiver +${nf(D.A.k.hiver, 0)} %, fin d'été −${nf(D.A.k.ete, 0)} % par rapport à la moyenne.`,
   B: () => ok("B") && `${nf(D.B.k.n)} chocs ; les épidémies d'hiver pèsent ${nf(D.B.k.part_hiver, 0)} % de l'excès.`,
   C: () => ok("C") && `${D.C.k} signatures distinctes, retrouvées sans connaître la cause.`,
@@ -1290,20 +1306,44 @@ const ONE = {
   S: () => ok("S") && `${nf(D.S.k.tot, 0)} Md€ de dépense de santé en ${D.S.last} ; ${nf(D.S.k.pib, 1)} % du PIB.`,
   J: () => ok("J") && `${nf(D.J.n_last)} tués en ${D.J.last} ; la route culmine en été.`,
 };
+// tuile de synthèse : grand chiffre, libellé, mini-courbe si une série existe, phrase ; rangées dans l'ordre du récit
+function spark(ys, col){
+  ys = (ys || []).filter(v => v != null && !isNaN(v)); if (ys.length < 3) return "";
+  const W = 220, H = 38, lo = Math.min(...ys), hi = Math.max(...ys), x = i => (2 + i*(W - 4)/(ys.length - 1)).toFixed(1), y = v => (H - 3 - (v - lo)/((hi - lo) || 1)*(H - 8)).toFixed(1);
+  const pts = ys.map((v, i) => `${x(i)},${y(v)}`).join(" ");
+  return `<svg class="spk" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><polygon points="2,${H} ${pts} ${W - 2},${H}" fill="${rgba(col, .12)}"/><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="1.8" stroke-linejoin="round"/><circle cx="${x(ys.length - 1)}" cy="${y(ys[ys.length - 1])}" r="2.8" fill="${col}"/></svg>`;
+}
+const SPARK = {
+  T: () => ok("T") && D.T.taux.std, A: () => ok("A") && D.A.amp_dec.v,
+  B: () => ok("B") && D.B.weekly && D.B.weekly.obs.map((o, i) => o / D.B.weekly.att[i]).slice(-260),
+  F: () => ok("F") && D.F.temp && D.F.temp.jours && D.F.temp.jours.v, H: () => ok("H") && D.H.v,
+  S: () => ok("S") && D.S.tot, J: () => ok("J") && D.J.v,
+};
+function tile(k, pid, nom){
+  const g = (D.synth || {})[k], p = PG(pid), col = p.gc || C.accent;
+  const dec = g ? (g.dec != null ? g.dec : (Math.abs(g.v) < 10 && g.v % 1 ? (Math.abs(g.v) < 1 ? 2 : 1) : 0)) : 0;
+  const val = g && g.v != null ? (g.fmt || "{v}").replace("{v}", (g.v > 0 && k === "R" ? "+" : "") + nf(g.v, dec)) : "–";
+  const over = g && g.seuil != null && g.v > g.seuil;
+  return `<div class="card tcard rv" data-p="${pid}" style="--gc:${col}"><div class="gt"><i>${icon(p.ic)}</i>${nom}${p.ap ? `<em class="apt">+</em>` : ""}</div>
+    <div class="tv${over ? " over" : ""}">${val}</div><div class="tl">${g ? g.lab : "Données à collecter"}</div>
+    ${(SPARK[k] && spark(SPARK[k](), col)) || ""}<div class="one">${(ONE[k] && ONE[k]()) || ""}</div></div>`;
+}
 RENDER.synthese = () => {
-  const S = D.synth || {};
-  const list = [["A","rythme","Rythme saisonnier"],["B","chocs","Chocs et causes"],["C","signature","Signature des chocs"],["D","moisson","Effet moisson"],
-    ["E","recurrence","Rythme des chocs"],["F","ete","Déplacement vers l'été"],["H","plan","Plan canicule"],["G","territoires","Territoires"],
-    ["R","niveau","Niveau de vie"],["I","solva","Solvabilité II"],["I2","solva","Choc persistant"],["N","catnat","CatNat"],["S","sante","Santé"],["J","route","Route"]];
-  app("synthese", simpleHead("synthese", "Les chiffres clés, axe par axe", "Chaque cadran résume un axe ; cliquez pour ouvrir l'analyse détaillée. Les aiguilles sont calculées sur les données.") + `
-    <div class="g g4">${list.map(([k, pid, nom]) => { const g = S[k], p = PG(pid);
-      return `<div class="card gcard rv" data-p="${pid}" style="--gc:${p.gc}"><div class="gt"><i>${icon(p.ic)}</i>${nom}</div>
-        ${g ? gauge(Object.assign({gc:p.gc}, g)) : `<div class="miss" style="padding:14px;margin-top:8px"><b>À collecter</b></div>`}<div class="one">${(ONE[k] && ONE[k]()) || ""}</div></div>`; }).join("")}</div>
+  const S = D.synth = D.synth || {};
+  if (ok("T") && !S.T) S.T = {v:D.T.k.baisse_risque, fmt:"{v} %", dec:0, lab:"Risque de décès à âge égal, 2004 → 2025 (taux standardisé)"};
+  const PARTIES = [["1. Plus de décès, moins de risque", [["T","tendance","Tendance"]]],
+    ["2. Le rythme", [["A","rythme","Rythme saisonnier"]]],
+    ["3. Les chocs", [["B","chocs","Chocs et causes"],["C","signature","Signature des chocs"],["D","moisson","Effet moisson"],["E","recurrence","Rythme des chocs"]]],
+    ["4. Qui, où, avec quoi", [["G","territoires","Territoires"],["F","ete","Déplacement vers l'été"],["H","plan","Plan canicule"],["R","niveau","Niveau de vie"],["J","route","Route"]]],
+    ["5. Ce que ça coûte, et à qui", [["I","solva","Solvabilité II"],["I2","solva","Choc persistant"],["N","catnat","CatNat"],["S","sante","Santé"]]]];
+  app("synthese", simpleHead("synthese", "Les chiffres clés, dans l'ordre du récit", "Un chiffre par axe, rangé dans les cinq parties de l'étude ; cliquez sur une tuile pour ouvrir l'analyse détaillée.") +
+    `<div class="tparts">${PARTIES.map(([t, ks]) => { const n = Math.min(ks.length, 4);
+      return `<div class="tpart" style="--n:${n}"><h3>${t}</h3><div class="tgrid">${ks.map(([k, pid, nom]) => tile(k, pid, nom)).join("")}</div></div>`; }).join("")}</div>` + `
     <div class="g g3 mt">${card("s-pie1", "D'où vient la surmortalité ?", "Décès attribuables par cause, 1985-2025", "ch sm")}
       ${card("s-pie2", "Quels chocs ?", "Décès en excès par type d'épisode, 1968-2025", "ch sm")}
       ${card("s-pie3", "Où va la dépense de santé ?", `Dépense courante par fonction, ${ok("S") ? D.S.last : ""}`, "ch sm")}</div>
     <div class="card rv mt"><h3>Carte de synthèse des risques par département</h3><p class="s">Filtrez par thème puis par indicateur : mortalité, chocs, exposition, socio-économie, climat, non-vie, route</p><div id="s-map"></div></div>`);
-  $$(".gcard", P("synthese")).forEach(el => el.onclick = () => go(el.dataset.p));
+  $$(".tcard", P("synthese")).forEach(el => el.onclick = () => go(el.dataset.p));
   const pc = {chaleur:C.chaleur, froid:C.froid, grippe:C.grippe, covid:C.covid}, nm = k => k[0].toUpperCase() + k.slice(1);
   const pie = (id, labels, values, colors) => plot(id, [{type:"pie", hole:.6, labels, values, marker:{colors, line:{color:"#fff", width:2}}, textinfo:"percent", textposition:"inside", sort:false,
     hovertemplate:"%{label} : %{value:,.0f}<extra></extra>"}], {showlegend:true, legend:{orientation:"h", y:-.12, font:{size:11}}, margin:{l:10,r:10,t:6,b:10}});
@@ -1976,7 +2016,7 @@ RENDER.conclusion = () => {
   const I = D.I || {}, A = D.A || {}, H = D.H || {}, S = D.S || {};
   app("conclusion", pband("conclusion") + `<div class="hero"><div class="crumb"><b>Conclusion</b></div><div class="ph"><div><h2>Le rythme se tarife, les chocs se provisionnent, la chaleur doit entrer dans nos modèles</h2>
     <p class="q">Ce que 58 ans de décès quotidiens enseignent à la société, à l'assureur et au régulateur.</p></div>
-    <div class="acts noprint"><button class="btn pri" id="pdf2">${icon("dl")}Rapport complet (PDF)</button> <button class="btn sec" id="pdf4">${icon("dl")}Note de synthèse (PDF)</button></div></div></div>
+    <div class="acts noprint"><button class="btn pri" id="pdf2">${icon("dl")}Rapport complet (PDF)</button> ${PDFS.note ? `<button class="btn sec" id="pdf4">${icon("dl")}Note de synthèse (PDF)</button>` : ""}</div></div></div>
   <div class="pill3">
     <div class="pill rv"><span class="pt">Le rythme</span><p>Une saisonnalité stable et mesurable${ok("A") ? ` (×${nf(A.k.amp, 2)} entre hiver et été)` : ""}, qui se ré-accentue depuis trente ans. Elle se <b>tarife</b> : tables saisonnalisées, primes et provisions infra-annuelles.</p></div>
     <div class="pill rv"><span class="pt">Les chocs</span><p>${nf(M.n_ep)} chocs en 58 ans, surtout hivernaux, aux signatures reconnaissables. Le Covid-19 a duré trois ans${ok("I") ? ` (${nf(I.cum.pt, 2)} pt cumulés)` : ""} et coûté ${ok("S") ? nf(S.k.exc_cov, 0) + " Md€ de soins en plus" : "cher"} : les chocs se <b>provisionnent</b> et se scénarisent.</p></div>
@@ -1995,7 +2035,7 @@ RENDER.conclusion = () => {
     "La dépense de santé est nationale et annuelle : le lien avec la mortalité est établi par les écarts à la tendance, pas par un modèle causal.",
     "Prolongements : causes médicales de décès (CépiDc), mortalité par catégorie sociale, projections climatiques des vagues de chaleur."])}</div>
   <div class="card rv mt"><h3>Équipe et reproductibilité</h3><p class="s" style="margin:4px 0 0">ACTUAVIZ DRS : Serges, Deselie, Razak, Nils. Tous les chiffres sont recalculés par <code>recuperer_donnees.py</code> (collecte), <code>analyse.py</code> (modèles) et <code>build.py</code> (ce fichier HTML autonome). Données au ${fmtD(M.fin)}.</p></div>`);
-  $("#pdf2").onclick = () => dl("rapport"); $("#pdf4").onclick = () => dl("note");
+  $("#pdf2").onclick = () => dl("rapport"); if ($("#pdf4")) $("#pdf4").onclick = () => dl("note");
 };
 
 // ================================================================ RAPPORT PDF : couverture, sommaire, puis chaque partie
@@ -2033,8 +2073,11 @@ function exportPDF(){
     }, 500);
   }, 300);
 }
-$("#pdf1").onclick = () => dl("rapport"); $("#pdf3").onclick = () => dl("note");
-$("#home-dl").innerHTML = `<span>Télécharger :</span>` + [["rapport","Rapport complet"],["note","Note de synthèse"],["guide","Guide d'utilisation"]].map(([k, l]) => `<button data-k="${k}">${icon("dl")}${l}</button>`).join("");
+$("#pdf1").onclick = () => dl("rapport"); if ($("#pdf3")) $("#pdf3").onclick = () => dl("note");
+// un bouton de téléchargement n'apparaît que si son document existe (le rapport retombe sur l'export PDF du navigateur)
+const HAS = k => k === "rapport" || !!PDFS[k];
+[["#sp-guide","guide"],["#pdf3","note"]].forEach(([sel, k]) => { if (!HAS(k)) $(sel).remove(); });
+$("#home-dl").innerHTML = `<span>Télécharger :</span>` + [["rapport","Rapport complet"],["note","Note de synthèse"],["guide","Guide d'utilisation"]].filter(([k]) => HAS(k)).map(([k, l]) => `<button data-k="${k}">${icon("dl")}${l}</button>`).join("");
 $$("#home-dl button").forEach(b => b.onclick = () => dl(b.dataset.k));
 splashInit();
 /*__DRSN__*/
