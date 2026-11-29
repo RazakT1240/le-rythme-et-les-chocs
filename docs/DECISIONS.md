@@ -81,3 +81,9 @@ annotées sur la couverture ; aiguilles de compteur sur les jauges ; balance (In
 payant et OpenCV n'est pas installé), quatre saisons en médaillons ; anneau de progression dans les KPI en
 pourcentage ; Synthèse : Tendance et Rythme sur une rangée reliée par le pouls ; couverture en clair-obscur gris ;
 plus de choix de couleur sur les deux pages d'accueil (il reste dans le menu).
+
+## Une image par position de l'interrupteur (30/11/2026)
+Chaque position des cartes annotées a son propre objet : cœur / moniteur cardiaque ; thermomètre d'extérieur / ventilateur ;
+éclair (choc ponctuel) / coffre-fort (choc qui dure) ; voiture / voiture chargée pour les vacances ; sablier / canne ;
+lit d'hôpital / billets en euros ; carte de France en relief dessinée depuis nos SMR / balance ; marteau du juge / parapluie.
+Photos libres et créditées (section OBJETS de scripts/recuperer_photos.py). Le stéthoscope n'est plus utilisé.

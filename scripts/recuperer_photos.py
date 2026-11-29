@@ -63,6 +63,16 @@ OBJETS = {
     "obj_voiture": ("Renault Clio V IMG 3694.jpg", "Une voiture : le risque routier", (0, .1, 1, .86)),
     "obj_balance": ("Balance scale IMGP9755.jpg", "Une balance : les inégalités", None, 0, 218),   # fond dégradé effacé
     "obj_marteau": ("Legal Gavel (27571702173).jpg", "Le marteau du juge : la réglementation", (.05, .1, .98, .95), 0, 205),
+    # une image par position de l'interrupteur des cartes annotées
+    "obj_moniteur": ("HP-HP78352C 11.jpg", "Un moniteur cardiaque : les chocs", (.1, .1, .92, .78), 0, 200),
+    "obj_thermo_ext": ("Conant Vermont Brass Large Dial Outdoor Thermometer.jpg", "Un thermomètre d'extérieur : l'exposition à la chaleur", (0, .08, .66, .86), 0, 225),
+    "obj_ventilateur": ("Battery-powered electric fan on a white background at home.jpg", "Un ventilateur : l'adaptation à la chaleur", (.18, .02, .82, .98)),
+    "obj_eclair": ("Lightning 14.07.2009 20-42-33.JPG", "Un éclair : le choc ponctuel", (.44, 0, 1, 1)),
+    "obj_vacances": ("Mercedes-Benz E 500 T with roofbox IAA 2009.JPG", "Une voiture chargée pour les vacances : le pic d'été", (0, .04, 1, .96)),
+    "obj_canne": ("Home Care Cane Types.png", "Une canne : le grand âge", (.15, .02, .34, .86), 0, 225),
+    "obj_lit": ("Hospital Bed 2011.JPG", "Un lit d'hôpital : la dépense de santé", (.04, .04, 1, 1)),
+    "obj_euros": ("Euro banknotes, Europa series.png", "Des billets en euros : le coût sociétal", None, 0, 245),
+    "obj_parapluie": ("Closeup of black umbrella in rain.jpg", "Un parapluie : l'assurance", (.12, 0, .88, 1)),
     # médaillons des saisons (photo ronde, fond d'origine conservé)
     "saison_hiver": ("Real snowflake - Flickr - Alexey Kljatov (6).jpg", "L'hiver : un flocon de neige", (.125, 0, .875, 1)),
     "saison_printemps": ("Branch of a blossoming cherry (Prunus cerasus).jpg", "Le printemps : un cerisier en fleurs", (.03, 0, .835, 1)),
@@ -70,7 +80,7 @@ OBJETS = {
     "saison_automne": ("Red maple leaf on paper birch.jpg", "L'automne : une feuille d'érable", (.17, 0, .83, 1)),
     "obj_stetho": ("Stethoscope.png", "Un stéthoscope : la dépense de santé", None),
 }
-SANS_BLANC = {"obj_voiture"}
+SANS_BLANC = {"obj_voiture", "obj_eclair", "obj_vacances", "obj_lit", "obj_parapluie"}   # présentées en vignette
 LIBRES = re.compile(r"^(public domain|cc0|cc by(-sa)? [0-9.]+( [a-z]+)?|cc-by(-sa)?-[0-9.]+)$", re.I)
 
 

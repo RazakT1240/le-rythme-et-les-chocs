@@ -269,6 +269,87 @@
   "url_licence": "https://creativecommons.org/licenses/by/2.0",
   "source": "https://commons.wikimedia.org/wiki/File:Legal_Gavel_(27571702173).jpg"
  },
+ "obj_moniteur": {
+  "fichier": "obj_moniteur.jpg",
+  "titre": "HP-HP78352C 11.jpg",
+  "sujet": "Un moniteur cardiaque : les chocs",
+  "auteur": "Thomas Schanz",
+  "licence": "CC BY-SA 4.0",
+  "url_licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:HP-HP78352C_11.jpg"
+ },
+ "obj_thermo_ext": {
+  "fichier": "obj_thermo_ext.jpg",
+  "titre": "Conant Vermont Brass Large Dial Outdoor Thermometer.jpg",
+  "sujet": "Un thermomètre d'extérieur : l'exposition à la chaleur",
+  "auteur": "Conant",
+  "licence": "CC BY-SA 3.0",
+  "url_licence": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Conant_Vermont_Brass_Large_Dial_Outdoor_Thermometer.jpg"
+ },
+ "obj_ventilateur": {
+  "fichier": "obj_ventilateur.jpg",
+  "titre": "Battery-powered electric fan on a white background at home.jpg",
+  "sujet": "Un ventilateur : l'adaptation à la chaleur",
+  "auteur": "Curpharar",
+  "licence": "CC BY-SA 4.0",
+  "url_licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Battery-powered_electric_fan_on_a_white_background_at_home.jpg"
+ },
+ "obj_eclair": {
+  "fichier": "obj_eclair.jpg",
+  "titre": "Lightning 14.07.2009 20-42-33.JPG",
+  "sujet": "Un éclair : le choc ponctuel",
+  "auteur": "Hansueli Krapf",
+  "licence": "CC BY-SA 3.0",
+  "url_licence": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Lightning_14.07.2009_20-42-33.JPG"
+ },
+ "obj_vacances": {
+  "fichier": "obj_vacances.jpg",
+  "titre": "Mercedes-Benz E 500 T with roofbox IAA 2009.JPG",
+  "sujet": "Une voiture chargée pour les vacances : le pic d'été",
+  "auteur": "Matti Blume",
+  "licence": "CC BY-SA 3.0",
+  "url_licence": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_E_500_T_with_roofbox_IAA_2009.JPG"
+ },
+ "obj_canne": {
+  "fichier": "obj_canne.jpg",
+  "titre": "Home Care Cane Types.png",
+  "sujet": "Une canne : le grand âge",
+  "auteur": "BruceBlaus",
+  "licence": "CC BY-SA 4.0",
+  "url_licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Home_Care_Cane_Types.png"
+ },
+ "obj_lit": {
+  "fichier": "obj_lit.jpg",
+  "titre": "Hospital Bed 2011.JPG",
+  "sujet": "Un lit d'hôpital : la dépense de santé",
+  "auteur": "Blogotron",
+  "licence": "CC0",
+  "url_licence": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Hospital_Bed_2011.JPG"
+ },
+ "obj_euros": {
+  "fichier": "obj_euros.jpg",
+  "titre": "Euro banknotes, Europa series.png",
+  "sujet": "Des billets en euros : le coût sociétal",
+  "auteur": "Bericht",
+  "licence": "CC0",
+  "url_licence": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Euro_banknotes,_Europa_series.png"
+ },
+ "obj_parapluie": {
+  "fichier": "obj_parapluie.jpg",
+  "titre": "Closeup of black umbrella in rain.jpg",
+  "sujet": "Un parapluie : l'assurance",
+  "auteur": "Shixart1985",
+  "licence": "CC BY 2.0",
+  "url_licence": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Closeup_of_black_umbrella_in_rain.jpg"
+ },
  "saison_hiver": {
   "fichier": "saison_hiver.jpg",
   "titre": "Real snowflake - Flickr - Alexey Kljatov (6).jpg",
