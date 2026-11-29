@@ -27,8 +27,19 @@ function traduire(root){
     const v = e.getAttribute(a); if (v){ const w = traduireTexte(v); if (w !== v) e.setAttribute(a, w); } }));
 }
 // graphiques Plotly : titres d'axes, légendes, annotations et noms de séries traduits avant le dessin
+// libellés de données (épisodes, mois) : mots courants remplacés un à un
+const MOTS_EN = [[/Grippe de Hong Kong/g, "Hong Kong flu"], [/\bGrippe\b/g, "Flu"], [/\bHiver\b/g, "Winter"], [/\bCanicule\b/g, "Heatwave"],
+  [/\bChaleur\b/g, "Heat"], [/\bcumulé\b/g, "cumulated"], [/\bannée\b/g, "year"], [/\b(\d+) ans\b/g, "$1 years"], [/\b1re vague\b/g, "1st wave"],
+  [/\b2e vague\b/g, "2nd wave"], [/\b3e vague\b/g, "3rd wave"], [/\bvague\b/g, "wave"], [/\bd'août\b/g, "Aug."], [/\bde juillet\b/g, "July"],
+  [/\bjanv\./g, "Jan."], [/\bfévr\./g, "Feb."], [/\bmars\b/g, "Mar."], [/\bavr\./g, "Apr."], [/\bmai\b/g, "May"], [/\bjuin\b/g, "June"],
+  [/\bjuil\./g, "July"], [/\baoût\b/g, "Aug."], [/\bsept\./g, "Sept."], [/\boct\./g, "Oct."], [/\bnov\./g, "Nov."], [/\bdéc\./g, "Dec."],
+  [/\bHors épisode\b/g, "Outside episodes"], [/\bAutre\b/g, "Other"], [/\bAutres\b/g, "Others"]];
+const libelleEN = v => { if (typeof v !== "string" || v.length > 70) return v; const t = traduireTexte(v); if (t !== v) return t;
+  let r = v; MOTS_EN.forEach(([a, b]) => { r = r.replace(a, b); }); return r; };
 function traduirePlot(tr, lay){
   if (LANGUE !== "en") return;
+  tr.forEach(x => ["x", "y", "labels", "text"].forEach(k => { if (Array.isArray(x[k]) && x[k].some(v => typeof v === "string")) x[k] = x[k].map(libelleEN); }));
+  if (lay){ lay.separators = ".,"; ["xaxis", "yaxis", "yaxis2", "xaxis2"].forEach(a => { const ax = lay[a]; if (ax && Array.isArray(ax.ticktext)) ax.ticktext = ax.ticktext.map(libelleEN); }); }
   const t = o => { if (!o) return; if (typeof o.text === "string") o.text = traduireTexte(o.text.replace(/<[^>]+>/g, m => m)); };
   tr.forEach(x => { if (typeof x.name === "string") x.name = traduireTexte(x.name); });
   if (lay){ ["xaxis", "yaxis", "yaxis2", "xaxis2"].forEach(a => { if (lay[a] && lay[a].title) { if (typeof lay[a].title === "string") lay[a].title = traduireTexte(lay[a].title); else t(lay[a].title); } });
