@@ -28,7 +28,7 @@ RENDER.rythme = () => {
     ${card("a-sea", "Le poids de chaque saison dans les décès de l'année", "Part des décès par saison et par décennie (diagramme empilé à 100 %)", "ch lg", `<div id="a-sleg"></div>`)}</div><div class="mt">` +
     ins([`L'amplitude hiver/été est passée de <b>×${nf(A.k.amp50, 2)}</b> dans les années 1950 à <b>×${nf(A.k.ampmin, 2)}</b> (chauffage, vaccination antigrippale) ; elle remonte depuis à <b>×${nf(A.k.amp20, 2)}</b>.`,
       `Le pic d'hiver arrive plus tôt : jour ${A.k.pic70} de l'année en 1970, jour ${A.k.pic25} en 2025.`,
-      `[[info]]<b>Violons :</b> à chaque décennie, le corps de la distribution reste centré près de zéro mais la queue haute (les chocs) reste longue ; la décennie 2020 se décale vers le haut (Covid, canicules). C'est cette queue que l'assureur provisionne.`,
+      `[[info]]Dans les violons, à chaque décennie, le corps de la distribution reste centré près de zéro mais la queue haute (les chocs) reste longue ; la décennie 2020 se décale vers le haut (Covid, canicules). C'est cette queue que l'assureur provisionne.`,
       `Pour l'assureur : une table annuelle lisse masque un risque concentré sur <b>décembre-février</b> ; tarification et provisions gagnent à être saisonnalisées.`]) + `</div>`);
   if (D.B && D.B.weekly){ const W = D.B.weekly, dec = W.t.map(t => Math.floor(+t.slice(0, 4) / 10) * 10), ds = [...new Set(dec)], ramp = ["#c9d6e8","#a9c0dd","#86a6cf","#5f88bf","#3e6aa8","#2b4f86"];
     plot("a-vio", ds.map((d, i) => { const y = W.obs.map((o, k) => dec[k] === d ? 100*(o/W.att[k] - 1) : null).filter(v => v != null);

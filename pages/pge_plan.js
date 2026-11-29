@@ -9,10 +9,10 @@ RENDER.plan = () => {
     [T ? nf(T.evites) : "–", "décès évités 2004-2025 (borne haute)"]], KN.plan) +
     `<div class="g g2">${card("h-its", "Séries interrompues : avant et après 2004", "Excès estival annuel (2003 exclu) et droites ajustées", "ch lg")}
     ${card("h-rr", "Effet d'un degré de chaleur", "% de décès en plus par °C au-dessus du seuil", "ch lg")}</div><div class="mt">` +
-    ins([`<b>Par épisode :</b> le bilan moyen d'un épisode de chaleur passe de ${nf(H.avant.moy)} à ${nf(H.apres.moy)} décès en excès.`,
-      `<b>Séries interrompues :</b> saut de niveau en 2004 de ${sgn(H.saut, 0)} décès par été (p = ${nf(H.saut_p, 2)}) ; sans contrôle de la température, l'effet n'est pas significatif.`,
-      T && `<b>Avec la température :</b> l'effet d'un degré passe de +${nf(T.rr_av, 1)} % à +${nf(T.rr_ap, 1)} % (−${nf(T.reduc, 0)} %, p < 0,001), soit de l'ordre de ${nf(T.evites)} décès évités depuis 2004 si toute cette baisse est attribuée à l'action publique.`,
-      `<b>Prudence :</b> climatisation, progrès des soins et information du public jouent aussi. Ce chiffre est une borne haute de l'effet du dispositif.`,
+    ins([`Le bilan moyen d'un épisode de chaleur passe de ${nf(H.avant.moy)} à ${nf(H.apres.moy)} décès en excès.`,
+      `En séries interrompues, le niveau saute en 2004 de ${sgn(H.saut, 0)} décès par été (p = ${nf(H.saut_p, 2)}) ; sans contrôle de la température, l'effet n'est pas significatif.`,
+      T && `Une fois la température prise en compte, l'effet d'un degré passe de +${nf(T.rr_av, 1)} % à +${nf(T.rr_ap, 1)} % (−${nf(T.reduc, 0)} %, p < 0,001), soit de l'ordre de ${nf(T.evites)} décès évités depuis 2004 si toute cette baisse est attribuée à l'action publique.`,
+      `Climatisation, progrès des soins et information du public jouent aussi. Ce chiffre est une borne haute de l'effet du dispositif.`,
       `Pour l'assureur : la prévention réduit le coût d'un épisode de chaleur ; un scénario ORSA peut en tenir compte, mais en prenant cet effet comme une borne haute, jamais comme acquis.`]) + `</div>`);
   const pre = H.an.map((a, i) => a < 2004 ? i : -1).filter(i => i >= 0), post = H.an.map((a, i) => a >= 2004 ? i : -1).filter(i => i >= 0);
   plot("h-its", [{x:H.an, y:H.v, type:"scatter", mode:"markers", marker:{color:H.an.map(a => a >= 2004 ? C.chaleur : "#c9c4bc"), size:8}, hovertemplate:"%{x} : %{y:+,.0f}<extra></extra>"},

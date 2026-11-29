@@ -87,3 +87,10 @@ Chaque position des cartes annotées a son propre objet : cœur / moniteur cardi
 éclair (choc ponctuel) / coffre-fort (choc qui dure) ; voiture / voiture chargée pour les vacances ; sablier / canne ;
 lit d'hôpital / billets en euros ; carte de France en relief dessinée depuis nos SMR / balance ; marteau du juge / parapluie.
 Photos libres et créditées (section OBJETS de scripts/recuperer_photos.py). Le stéthoscope n'est plus utilisé.
+
+## Moins « généré » : écriture et tics visuels (30/11/2026)
+Écriture : les « À retenir » ne commencent plus par une étiquette en gras suivie de deux-points (« **Tendance :** ») ;
+chaque point est une phrase simple (réécrites à la main, chiffres inchangés). Titres des cartes à objets rendus descriptifs
+(fini les formules en miroir « Deux virus, deux profils »). Visuel : plus d'emojis (icônes au trait dans la note explicative),
+plus de petites capitales espacées, plus de pictogrammes décoratifs dans les KPI, ombres allégées. Restent volontairement
+les étiquettes « Pour l'assureur » et les trois publics de l'introduction (Société, Assureur, Régulateur).

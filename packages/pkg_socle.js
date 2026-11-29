@@ -30,6 +30,13 @@ const MO = ["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.",
 
 // ================================================================ ICÔNES (traits 24 × 24)
 const IC = {
+  help:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9.2a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.5V14M12 17.2h.01",
+  db:"M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3",
+  eye:"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6z",
+  alert:"M12 3.5 2.5 20h19zM12 9.5v5M12 17.3h.01",
+  gear:"M12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM12 2.5v3M12 18.5v3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M2.5 12h3M18.5 12h3M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1",
+  bulb:"M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z",
+  trend:"M3 17l6-6 4 4 8-8M15 7h6v6",
   pulse:"M3 12h4l2.5-6 4 13 3-9 1.5 2H21",
   home:"M3 11 12 4l9 7M5 10v10h5v-6h4v6h5V10",
   book:"M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5zM4 19.5A1.5 1.5 0 0 0 5.5 21H20v-3",
@@ -462,9 +469,9 @@ let pendingReveal = null;
 function openNote(id, first){
   const n = NOTES[id], p = PG(id); if (!n) return;
   $("#m-i").innerHTML = icon(p.ic); $("#m-k").textContent = "Note explicative" + (p.grp ? " · " + p.grp : ""); $("#m-t").textContent = n[0];
-  const EMO = {question:"🎯", "données":"🗂️", "donnée":"🗂️", "modèle":"🧮", "modèles":"🧮", lecture:"👀", "pour l'assureur":"🛡️", limite:"⚠️", limites:"⚠️", "méthode":"🧮", "résultat":"📈", "résultats":"📈", principe:"⚙️", "intérêt":"💡"};
+  const PIC = {question:"help", "données":"db", "donnée":"db", "modèle":"sigma", "modèles":"sigma", lecture:"eye", "pour l'assureur":"shield", limite:"alert", limites:"alert", "méthode":"sigma", "résultat":"trend", "résultats":"trend", principe:"gear", "intérêt":"bulb"};
   const ph = photoOf(id); $("#m-ph").innerHTML = ph ? `<img src="${ph.src}" alt="${ph.sujet}"><span>${ph.sujet} · photo ${ph.auteur}, ${ph.licence}</span>` : ""; $("#m-ph").hidden = !ph;
-  $("#m-b").innerHTML = n[1].map(([a, b]) => `<div class="row"><b><span class="emo">${EMO[a.toLowerCase()] || "💡"}</span>${a}</b><div>${b}</div></div>`).join("");
+  $("#m-b").innerHTML = n[1].map(([a, b]) => `<div class="row"><b><span class="emo">${icon(PIC[a.toLowerCase()] || "info")}</span>${a}</b><div>${b}</div></div>`).join("");
   $("#m-meth").onclick = () => { closeNote(); go("methodo", "m-" + id); };
   pendingReveal = first ? id : null;
   $("#modal").classList.remove("hidden");

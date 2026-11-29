@@ -94,7 +94,7 @@ function virusAnnote(){
     return {nom, media, ecg:ys && {lab:`Décès par semaine, ${d0.slice(0, 4)}-${d1.slice(0, 4)}`, val:nf(tot) + " en excès", ys, col},
       tags:e.slice(0, 3).map((x, i) => ({ax:pos[i][0], ay:pos[i][1], cote:pos[i][2], ty:pos[i][3], val:nf(x.exces), lab:`${oaLib(x.lab)}<i> · +${nf(x.pct, 0)}\u00a0%</i>`, col}))
         .concat([{ax:pos[3][0], ay:pos[3][1], cote:"d", ty:.52, val:nf(e.length), lab:`épisodes de ce type depuis ${M.debut.slice(0, 4)}`, col:C.ink2}])}; };
-  return objetAnnote({id:"oa-virus", titre:"Deux virus, deux profils de choc", sous:"Les trois plus gros épisodes de chaque type, en décès en excès ; la courbe suit les décès hebdomadaires",
+  return objetAnnote({id:"oa-virus", titre:"Covid-19 et grippe : les plus gros épisodes", sous:"Les trois plus gros épisodes de chaque type, en décès en excès ; la courbe suit les décès hebdomadaires",
     jeux:[jeu("covid", "Covid-19", true, "2020-01-01", "2022-12-31"), jeu("hiver", "Épidémies d'hiver", false, "2014-07-01", "2017-06-30")]});
 }
 // le thermomètre : exposition et vulnérabilité (page Été)
@@ -102,7 +102,7 @@ function thermoAnnote(){
   const F = D.F; if (!ok("F") || !F.temp) return "";
   const T = F.temp, P = T.periodes, p0 = P[0], p1 = P[P.length - 1], ys = T.jours.v;
   const ecg = {lab:`Jours de chaleur extrême par an, ${T.jours.an[0]}-${T.jours.an[T.jours.an.length - 1]}`, val:`${nf(T.j_apres, 1)} j depuis 2004`, ys, col:C.chaleur};
-  return objetAnnote({id:"oa-thermo", titre:"La chaleur : exposition et adaptation", sous:"Seuil de chaleur extrême, exposition et vulnérabilité ; chiffres de cette page",
+  return objetAnnote({id:"oa-thermo", titre:"Exposition à la chaleur et adaptation", sous:"Seuil de chaleur extrême, exposition et vulnérabilité ; chiffres de cette page",
     jeux:[{nom:"Exposition", media:oaImg("obj_thermo_ext", "Un thermomètre d'extérieur", 72) || thermo3d(C.chaleur), ecg, tags:[
         {ax:.62, ay:.18, cote:"d", ty:.08, val:`${nf(T.seuil, 1)} °C`, lab:"seuil de chaleur extrême (99e centile estival 1968-1997)", col:C.chaleur},
         {ax:.33, ay:.62, cote:"g", ty:.30, val:`${nf(T.j_apres, 1)} j`, lab:`de chaleur extrême par an depuis 2004, contre ${nf(T.j_avant, 1)} avant`, col:C.chaleur},
@@ -122,7 +122,7 @@ function bouclierAnnote(){
   if (!ok("I")) return "";
   const I = D.I, g = I.gpd, cu = I.cum, col = C.accent, ys = oaHebdo("2020-01-01", "2022-12-31");
   const an = cu.annees.map(a => `${a.an} : ${nf(a.pt, 3)} pt`).join(" ; ");
-  return objetAnnote({id:"oa-bouclier", titre:"Le capital réglementaire face aux chocs", sous:`Choc catastrophe vie de la formule standard : hausse instantanée de ${nf(I.seuil, 2)} point du taux de mortalité`,
+  return objetAnnote({id:"oa-bouclier", titre:"Le choc réglementaire face aux chocs observés", sous:`Choc catastrophe vie de la formule standard : hausse instantanée de ${nf(I.seuil, 2)} point du taux de mortalité`,
     jeux:[{nom:"Choc ponctuel", media:oaImg("obj_eclair", "Un éclair", 74, true) || bouclier3d(col), ecg:{lab:"Charge annuelle simulée des chocs (densité)", val:`VaR ${nf(g.var995, 0)} / 100 000`, ys:g.hist.y.slice(0, 45), col},
         tags:[oaT(.52, .1, "g", .06, nf(I.deces_choc), `décès couverts par le choc de ${nf(I.seuil, 2)} pt (population ${AN_OFF})`, col),
           oaT(.46, .5, "g", .36, `${nf(100 * I.c03.pt / I.seuil, 0)} %`, "du choc réglementaire : la canicule de 2003", C.chaleur),
@@ -138,7 +138,7 @@ function bouclierAnnote(){
 function voitureAnnote(){
   if (!ok("J")) return "";
   const J = D.J, col = C.accent, mr = oaMax(J.saison), mt = oaMax(J.saison_tot), jr = oaMax(J.dow), ag = J.age || {}, ka = Object.keys(ag), am = ka[oaMax(ka.map(k => ag[k]))];
-  return objetAnnote({id:"oa-voiture", titre:"La route, l'autre risque de mortalité", sous:"Tués sur la route (BAAC, ONISR) : tendance, saison et profil",
+  return objetAnnote({id:"oa-voiture", titre:"Tués sur la route : tendance et saison", sous:"Tués sur la route (BAAC, ONISR) : tendance, saison et profil",
     jeux:[{nom:"Tendance", media:oaImg("obj_voiture", "Une voiture", 56, true) || voiture3d(col), ecg:{lab:`Tués par an, ${J.an[0]}-${J.last}`, val:`${nf(J.n_last)} en ${J.last}`, ys:J.v, col},
         tags:[oaT(.5, .2, "g", .06, nf(J.n_last), `tués sur la route en ${J.last}`, col),
           oaT(.17, .74, "g", .36, `${sgn(J.baisse, 0)} %`, `depuis ${J.an[0]}`, C.ok),
@@ -159,7 +159,7 @@ function sablierAnnote(){
   if (!ok("D")) return "";
   const Dd = D.D, ref = (Dd.ages || {}).ref || {}, ages = Object.keys(ref).reverse().slice(0, 4), col = C.chaleur, cv = Dd.curves["Canicule d'août 2003"];
   const ecg = cv && {lab:"Excès cumulé, canicule de 2003, jusqu'à J+90", val:`${nf(cv.c[cv.c.length - 1])} décès`, ys:cv.c, col};
-  return objetAnnote({id:"oa-sablier", titre:"Le temps rendu, ou perdu", sous:"Après un choc, les décès en excès sont-ils compensés dans les 90 jours qui suivent ?",
+  return objetAnnote({id:"oa-sablier", titre:"Compensation après un choc et âge des décès", sous:"Après un choc, les décès en excès sont-ils compensés dans les 90 jours qui suivent ?",
     jeux:[{nom:"Compensation", media:oaImg("obj_sablier", "Un sablier en bois", 96) || sablier3d(col), ecg, tags:[
         oaT(.5, .3, "g", .06, `${sgn(Dd.med.chaleur, 0)} %`, "compensation médiane à 90 jours, chaleur : rien n'est rendu", C.chaleur),
         oaT(.5, .5, "g", .36, `${sgn(Dd.med.hiver, 0)} %`, "épidémies d'hiver", C.hiver),
@@ -171,7 +171,7 @@ function sablierAnnote(){
 function croixAnnote(){
   if (!ok("S")) return "";
   const S = D.S, k = S.k, col = C.ok;
-  return objetAnnote({id:"oa-croix", titre:"Ce que les chocs coûtent à la santé", sous:"Comptes de la santé (Eurostat) et valeur statistique de la vie",
+  return objetAnnote({id:"oa-croix", titre:"Le coût des chocs pour la santé", sous:"Comptes de la santé (Eurostat) et valeur statistique de la vie",
     jeux:[{nom:"Dépense", media:oaImg("obj_lit", "Un lit d'hôpital", 64, true) || croix3d(col), ecg:{lab:`Écart à la tendance, ${S.first}-${S.last} (Md€)`, val:`${nf(k.exc_cov, 0)} Md€ de surcoût`, ys:S.exc, col:C.accent},
         tags:[oaT(.35, .3, "g", .06, `${nf(k.tot, 0)} Md€`, `dépense courante de santé en ${S.last}`, col),
           oaT(.15, .62, "g", .36, `${nf(k.pib, 1)} %`, "du PIB", C.ink2),
@@ -200,14 +200,14 @@ function balanceAnnote(){
       oaT(.72, .2, "d", .08, nf(R.quint.smr.m[4], 0), "SMR des départements les plus aisés", C.hiver),
       oaT(.3, .62, "g", .4, `${sgn(R.ecart, 1)} pts`, "d'écart de mortalité à âge égal", col),
       R.cor && R.cor.smr && R.cor.smr.pauv ? oaT(.58, .74, "d", .5, `ρ = ${nf(R.cor.smr.pauv.rho, 2)}`, "corrélation entre pauvreté et mortalité", C.ink2) : null].filter(Boolean)});
-  return objetAnnote({id:"oa-balance", titre:"Inégalités : territoires et niveau de vie", sous:"Mortalité à âge et sexe égaux (SMR), du département le plus exposé au moins exposé", jeux});
+  return objetAnnote({id:"oa-balance", titre:"Mortalité selon le territoire et le niveau de vie", sous:"Mortalité à âge et sexe égaux (SMR), du département le plus exposé au moins exposé", jeux});
 }
 // le marteau du juge : ce que les chiffres demandent au régulateur et à l'assureur
 function marteauAnnote(){
   const I = D.I, A = D.A, H = D.H, V = D.V; if (!I || !I.dispo) return "";
   const img = oaImg("obj_marteau", "Le marteau d'un juge", 80); if (!img) return "";
   const E = V && V.ete, col = C.accent;
-  return objetAnnote({id:"oa-marteau", titre:"Ce que les chiffres demandent", sous:"Les faits sur lesquels reposent les recommandations",
+  return objetAnnote({id:"oa-marteau", titre:"Les chiffres derrière les recommandations", sous:"Les faits sur lesquels reposent les recommandations",
     jeux:[{nom:"Régulateur", media:img, tags:[
         oaT(.62, .2, "g", .06, `${nf(I.seuil, 2)} pt`, "choc catastrophe annuel de la formule standard", C.ink2),
         oaT(.25, .55, "g", .4, `${nf(I.cum.pt, 3)} pt`, `Covid-19 cumulé sur trois ans : ${I.cum.pt > I.seuil ? "au-dessus" : "en dessous"} du choc annuel`, C.covid),
@@ -223,7 +223,7 @@ function marteauAnnote(){
 function saisonsCarte(sp, sn){
   const K = ["saison_hiver", "saison_printemps", "saison_ete", "saison_automne"]; if (!K.every(k => PHOTOS[k])) return "";
   const mx = sp.indexOf(Math.max(...sp));
-  return `<div class="card rv mt saisons"><h3>Quatre saisons, quatre poids</h3><p class="s">Part des décès de l'année par saison, 2015-2025 (25 % = part égale)</p>
+  return `<div class="card rv mt saisons"><h3>Part des décès par saison</h3><p class="s">Part des décès de l'année par saison, 2015-2025 (25 % = part égale)</p>
     <div class="sz-row">${K.map((k, i) => `<figure class="sz${i === mx ? " fort" : ""}"><img src="${PHOTOS[k].src}" alt="${PHOTOS[k].sujet}"><figcaption><b>${nf(sp[i], 1)} %</b><span>${sn[i]}</span>
       <em>${sgn(sp[i] - 25, 1)} pt</em></figcaption></figure>`).join("")}</div></div>`;
 }

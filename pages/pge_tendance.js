@@ -37,9 +37,9 @@ RENDER.tendance = () => {
     <div class="g g3 mt" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1.4fr) minmax(0,1fr)">${card("t-dec", "Le nombre de décès monte…", "Décès annuels, France métropolitaine (Insee, T1DEC)")}
     ${card("t-std", "… mais le risque baisse", "Taux standardisé pour 1 000 (structure par âge et sexe de 2025) et taux brut ; 1997 exclu (fichier incomplet)", "ch")}
     ${card("t-jg", `Le risque de ${T.taux.an[T.taux.an.length - 1]} face à celui de 2004`, "Taux standardisé pour 1 000 ; trait : niveau de 2004", "gx-box")}</div><div class="mt">` +
-    ins([`<b>Tendance :</b> les décès augmentent de <b>+${nf(k.hausse_deces, 0)} %</b> depuis 2004, mais à structure par âge égale le taux de mortalité <b>baisse de ${nf(-k.baisse_risque, 0)} %</b> (${nf(k.std04, 1)} → ${nf(k.std25, 1)} ‰).`,
-      `[[hausse]]<b>Vieillissement :</b> l'arrivée des générations nombreuses aux grands âges ajoute <b>${nf(d.structure)}</b> décès ; la croissance de la population en ajoute <b>${nf(d.taille)}</b> ; la baisse du risque en retire <b>${nf(-d.risque)}</b>.`,
-      `[[info]]<b>Robustesse :</b> le découpage des âges change l'effet de structure (${d.sens.map(x => nf(x.structure)).join(" à ")}), jamais le sens du résultat ; avec la structure de 2004 comme référence, la baisse du risque est de ${nf(-k.baisse_risque_ref2004, 0)} %.`,
+    ins([`Les décès augmentent de <b>+${nf(k.hausse_deces, 0)} %</b> depuis 2004, mais à structure par âge égale le taux de mortalité <b>baisse de ${nf(-k.baisse_risque, 0)} %</b> (${nf(k.std04, 1)} → ${nf(k.std25, 1)} ‰).`,
+      `[[hausse]]L'arrivée des générations nombreuses aux grands âges ajoute <b>${nf(d.structure)}</b> décès ; la croissance de la population en ajoute <b>${nf(d.taille)}</b> ; la baisse du risque en retire <b>${nf(-d.risque)}</b>.`,
+      `[[info]]Changer le découpage des âges fait varier l'effet de structure (${d.sens.map(x => nf(x.structure)).join(" à ")}), jamais le sens du résultat ; avec la structure de 2004 comme référence, la baisse du risque est de ${nf(-k.baisse_risque_ref2004, 0)} %.`,
       `Pour l'assureur : un nombre de sinistres en hausse ne signifie pas un risque en hausse. On tarife et on provisionne en <b>taux par âge</b>, jamais en nombre de décès.`]) + `</div>`);
   const base = [0, d.d04, d.d04 + d.taille, d.d04 + d.taille + d.structure, 0];
   const val = [d.d04, d.taille, d.structure, d.risque, d.d25];

@@ -22,10 +22,10 @@ RENDER.ete = () => {
     ${card("f-share", "Part de la chaleur dans les chocs", "Excès des épisodes de chaleur / total, par décennie", "ch lg")}</div>${eteEnCours()}${thermoAnnote()}
     <div class="g g2 mt">${card("f-days", "Jours de chaleur extrême par an", "Température nationale au-dessus du 99e centile estival 1968-1997", "ch")}
     ${card("f-rr", "Effet d'un degré de chaleur, par période", "% de décès en plus par °C au-dessus du seuil (IC à 95 %)", "ch")}</div><div class="mt">` +
-    ins([T && `<b>Exposition :</b> l'été moyen se réchauffe de ${nf(T.tendance, 2)} °C par décennie ; ${nf(T.j_apres, 1)} jours par an dépassent ${nf(T.seuil, 1)} °C depuis 2004, contre ${nf(T.j_avant, 1)} avant.`,
-      T && `<b>Vulnérabilité :</b> un degré au-dessus du seuil ajoute ${T.periodes.map(p => `${nf(p.rr, 1)} % (${p.p})`).join(", ")} de décès : l'adaptation est réelle.`,
+    ins([T && `L'été moyen se réchauffe de ${nf(T.tendance, 2)} °C par décennie ; ${nf(T.j_apres, 1)} jours par an dépassent ${nf(T.seuil, 1)} °C depuis 2004, contre ${nf(T.j_avant, 1)} avant.`,
+      T && `Pourtant, un degré au-dessus du seuil ajoute de moins en moins de décès : ${T.periodes.map(p => `${nf(p.rr, 1)} % (${p.p})`).join(", ")}. L'adaptation est réelle.`,
       (() => { const t = F.an.map((a, i) => [F.ete[i], a]).sort((x, y) => y[0] - x[0]).slice(0, 2).map(x => x[1]);
-        return `<b>Bilan :</b> deux étés dominent, ${t[0]} et ${t[1]}. Moins de décès par degré, mais davantage de degrés : la chaleur doit entrer dans les tables et les scénarios.`; })(),
+        return `Deux étés dominent, ${t[0]} et ${t[1]}. Moins de décès par degré, mais davantage de degrés : la chaleur doit entrer dans les tables et les scénarios.`; })(),
       `Pour l'assureur : l'été n'est plus la saison creuse ; un scénario de canicule doit figurer dans les tests de résistance, à côté de l'épidémie d'hiver.`]) + `</div>`);
   oaActiver("oa-thermo");
   plot("f-ete", [{x:F.an, y:F.ete, type:"bar", marker:{color:F.ete.map((v, i) => v > 0 ? (F.an[i] >= 2004 ? C.chaleur : "#f6c9b3") : "#dcd8d1")}, hovertemplate:"Été %{x} : %{y:+,.0f} décès<extra></extra>"}],

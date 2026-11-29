@@ -23,8 +23,8 @@ RENDER.moisson = () => {
     <div class="g g12 mt">${card("d-ann", AGEF.titreA, "Décès habituels par âge (fichier des décès, 2015-2025) : la référence des chocs", "gx-box")}
     ${card("d-flux", AGEF.titreF, "Décès en excès des cinq grands chocs étudiés : du type de choc à l'âge des personnes décédées", "gx-box")}</div>
     <div class="g g2 mt">${card("d-age", "Qui meurt pendant les chocs ?", "Répartition par âge des décès en excès (fichier des décès, 2015-2025)", "ch")}<div class="rv" id="d-ins"></div></div>`);
-  $("#d-ins").innerHTML = ins([`<b>Compensation :</b> médiane à 90 jours de ${nf(Dd.med.chaleur, 0)} % pour la chaleur, ${nf(Dd.med.hiver, 0)} % pour l'hiver. ${Dd.med.chaleur < 0 ? "Après une canicule, la surmortalité <b>se poursuit</b> au lieu de se résorber." : ""}`,
-    a22 && `<b>Âge :</b> pendant les canicules de 2022, ${nf(a22["85+"], 0)} % des décès en excès concernent les 85 ans et plus, contre ${nf(Dd.ages.ref["85+"], 0)} % des décès habituels.`,
+  $("#d-ins").innerHTML = ins([`La compensation médiane à 90 jours est de ${nf(Dd.med.chaleur, 0)} % pour la chaleur, ${nf(Dd.med.hiver, 0)} % pour l'hiver. ${Dd.med.chaleur < 0 ? "Après une canicule, la surmortalité <b>se poursuit</b> au lieu de se résorber." : ""}`,
+    a22 && `Pendant les canicules de 2022, ${nf(a22["85+"], 0)} % des décès en excès concernent les 85 ans et plus, contre ${nf(Dd.ages.ref["85+"], 0)} % des décès habituels.`,
     `<b>Pour l'assureur :</b> ces décès sont une perte définitive de capitaux sous risque, pas un simple décalage de trésorerie ; les rentes viagères en sont allégées d'autant.`]);
   const ks = Object.keys(Dd.curves), cc = {"Canicule d'août 2003":C.chaleur, "Canicules 2022":"#f0a37f", "Canicules 2019":"#f6c9b3", "Covid-19, 1re vague":C.covid, "Grippe 2016-17":C.hiver, "Grippe de Hong Kong 1969-70":"#9cc0ea"};
   $("#d-leg").innerHTML = legend(ks.map(k => [cc[k] || C.autre, k]));

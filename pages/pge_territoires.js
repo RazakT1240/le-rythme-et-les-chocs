@@ -53,12 +53,12 @@ RENDER.territoires = () => {
   } else { miss("g-pipe"); }
   const q = G.quartiles;
   $("#g-ins").innerHTML = ins([
-    NS.rho != null && `<b>Nord-sud :</b> la mortalité à âge égal monte avec la latitude (corrélation de rang ρ = ${nf(NS.rho, 2)}, p = ${nf(NS.p, 3)}) : SMR moyen de ${nf(NS.smr_nord, 1)} dans la moitié nord des départements, ${nf(NS.smr_sud, 1)} dans la moitié sud.`,
-    G.smr && `<b>À âge et sexe égaux,</b> le SMR va de ${nf(G.k.smr_min, 0)} (${G.k.dep_min}) à ${nf(G.k.smr_max, 0)} (${G.k.dep_max}). Les valeurs isolées peuvent refléter un grand hôpital, les décès étant comptés au lieu de décès.`,
-    `<b>Géographie :</b> I de Moran = ${nf(G.moran.I, 2)} (p = ${nf(G.moran.p, 3)}). ${G.moran.p < .05 ? "La surmortalité forme des grappes régionales (Nord et Hauts-de-France au-dessus, Ouest francilien et Alpes en dessous) : voir la carte LISA." : ""}`,
-    cor.pauv && `<b>Social :</b> le SMR croît avec le taux de pauvreté (ρ = ${nf(cor.pauv.rho, 2)}, p = ${nf(cor.pauv.p, 3)})${q ? ` ; SMR moyen de ${nf(q["0"], 0)} dans le quart des départements les plus modestes contre ${nf(q["3"], 0)} dans le quart le plus aisé` : ""}.`,
-    cor.tete && `[[info]]<b>Climat :</b> les départements plus chauds en été ont une mortalité structurelle plus <b>basse</b> (ρ = ${nf(cor.tete.rho, 2)}) : le gradient nord-sud domine, la chaleur tue lors des chocs mais pas « en moyenne ».`,
-    G.reg && `<b>Régression multiple :</b> R² = ${nf(G.reg.r2, 2)}. Les facteurs sont corrélés entre eux (niveau de vie et pauvreté) : la lecture bivariée est plus robuste que les coefficients isolés.`,
+    NS.rho != null && `Plus on va vers le nord, plus la mortalité à âge égal augmente (corrélation de rang ρ = ${nf(NS.rho, 2)}, p = ${nf(NS.p, 3)}) : SMR moyen de ${nf(NS.smr_nord, 1)} dans la moitié nord des départements, ${nf(NS.smr_sud, 1)} dans la moitié sud.`,
+    G.smr && `À âge et sexe égaux, le SMR va de ${nf(G.k.smr_min, 0)} (${G.k.dep_min}) à ${nf(G.k.smr_max, 0)} (${G.k.dep_max}). Les valeurs isolées peuvent refléter un grand hôpital, les décès étant comptés au lieu de décès.`,
+    `L'indice de Moran vaut ${nf(G.moran.I, 2)} (p = ${nf(G.moran.p, 3)}). ${G.moran.p < .05 ? "La surmortalité forme des grappes régionales (Nord et Hauts-de-France au-dessus, Ouest francilien et Alpes en dessous) : voir la carte LISA." : ""}`,
+    cor.pauv && `Le SMR croît avec le taux de pauvreté (ρ = ${nf(cor.pauv.rho, 2)}, p = ${nf(cor.pauv.p, 3)})${q ? ` ; SMR moyen de ${nf(q["0"], 0)} dans le quart des départements les plus modestes contre ${nf(q["3"], 0)} dans le quart le plus aisé` : ""}.`,
+    cor.tete && `[[info]]Les départements plus chauds en été ont une mortalité structurelle plus <b>basse</b> (ρ = ${nf(cor.tete.rho, 2)}) : le gradient nord-sud domine, la chaleur tue lors des chocs mais pas « en moyenne ».`,
+    G.reg && `La régression multiple atteint un R² de ${nf(G.reg.r2, 2)}. Les facteurs sont corrélés entre eux (niveau de vie et pauvreté) : la lecture bivariée est plus robuste que les coefficients isolés.`,
     `<b>Pour l'assureur :</b> la concentration d'un portefeuille sur les départements modestes du Nord cumule surmortalité structurelle et exposition aux épidémies d'hiver.`]);
 };
 

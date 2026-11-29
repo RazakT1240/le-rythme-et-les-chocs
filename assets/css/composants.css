@@ -295,3 +295,17 @@ body.printing .ins.replie li.plus{display:grid}body.printing .ins.replie li > di
 .oa-m.vec:has(.f3d){height:86%;aspect-ratio:1}
 .oa-m svg.f3d{filter:drop-shadow(0 18px 20px rgba(0,0,0,.16))}
 .oa-m svg.f3d path{transition:filter .2s}.oa-m svg.f3d path:hover{filter:brightness(.9)}
+
+/* ---------- note explicative : icônes au trait dans une pastille sobre (plus d'emojis) */
+#modal .row .emo{width:32px;height:32px;flex:0 0 32px;border-radius:8px;border:1px solid var(--line);background:color-mix(in srgb,var(--accent) 6%,var(--surface));box-shadow:none;font-size:0;color:var(--accent)}
+#modal .row .emo .ic{width:17px;height:17px;stroke-width:1.6}
+
+/* ---------- « À retenir » : des phrases simples, plus d'étiquettes en gras ; titres en casse normale */
+.ins li > div::first-letter{text-transform:uppercase}
+#splash.cv .cv-tag,.sp-th b,.sp-chal,.sp-kick,.h-top .hch,.h-kick,.team .lab,.ins h4,.t th,.prob .k,.rank b.h,#modal .mh small,.msec h3 small,.ctl .sec,.pband,#print-cover .pk{text-transform:none!important;letter-spacing:normal!important}
+.ins h4{font-size:13px;font-weight:600}
+#splash.cv .cv-tag{letter-spacing:.02em!important;font-size:13px}
+/* pictogrammes décoratifs des KPI et des tuiles retirés */
+.kpi .kpic,.tcard .kpic{display:none!important}
+/* ombres allégées sur les étiquettes posées sur les objets */
+.oa-t,.oa-ecg{box-shadow:0 2px 8px rgba(0,0,0,.05)}
