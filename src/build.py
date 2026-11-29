@@ -137,7 +137,7 @@ if fe.exists():
             print(f"   photo introuvable pour {m.get('nom')} : {fp.name}")
         equipe.append(m)
 html = html.replace("/*__EQUIPE__*/[]", json.dumps(equipe, ensure_ascii=False))
-manque = [m["nom"] for m in equipe if not (m.get("role") and m.get("formation") and m.get("statut"))]
+manque = [m["nom"] for m in equipe if m.get("provisoire") or not (m.get("role") and m.get("formation") and m.get("statut"))]
 print(f"   équipe : {len(equipe)} fiches" + (f" (à compléter : {', '.join(manque)})" if manque else ""))
 print(f"   photos intégrées : {len(photos)} ({sum(len(p['src']) for p in photos.values()) * 3 / 4 / 1e6:.2f} Mo)")
 html = html.replace("/*__DRSN__*/", (H / "drsn.js").read_text(encoding="utf-8"))

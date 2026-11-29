@@ -54,7 +54,7 @@ Python : `C:/Users/user/anaconda3/python.exe` avec `PYTHONUTF8=1`.
 
 ## En attente / à faire
 
-- **Équipe** : remplir `assets/equipe/equipe.json` (rôle, master, alternance / recherche de stage, LinkedIn) et déposer
+- **Équipe** (à faire à la fin) : fiches actuellement par défaut (« provisoire »). Remplir `assets/equipe/equipe.json` (rôle, master, alternance / recherche de stage, LinkedIn) et déposer
   les photos dans `assets/equipe/photos/`, puis `python src/build.py`. Tant que c'est vide, la page « L'équipe » montre
   les initiales ; `build.py` liste les fiches incomplètes.
 - Poids du HTML : 7 Mo (21 photos). Si le dépôt impose une limite, baisser la qualité JPEG dans `scripts/recuperer_photos.py`.
