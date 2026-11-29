@@ -54,9 +54,16 @@ Python : `C:/Users/user/anaconda3/python.exe` avec `PYTHONUTF8=1`.
 8. Chiffres écrits à la main reliés à `data.json` : légendes des vignettes d'accueil (amplitude, surcoût santé,
    risque chaleur/froid), effet du Plan canicule et SMR Belfort/Yvelines dans l'aide du simulateur.
 
+11. Liste du 29/11 à 16 h 30 (`docs/TACHES.md`, lots 1 à 5 faits) : identité « Systole » (logo pouls, charte
+   `docs/CHARTE.md`), logos Institut des actuaires et UBO/EURIA, jauges, anneau, roses, flux, cartes sur fond Esri avec
+   zoom et classement, nuage en forme de France, KPI retournables, menu ⋯ des graphiques, filtre de période,
+   navigation par scènes, gradient nord-sud calculé (ρ = 0,30), bande d'objets 3D (page Chocs), **traduction FR/EN**
+   (bouton dans le menu ; dictionnaire `assets/i18n/en_0*.json`, 1 474 textes).
+
 ## En attente / à faire
 
-- **G3 à trancher** (voir DECISIONS.md) : « gradient nord-sud » du titre Territoires non mesuré ; Niveau de vie non monotone.
+- G3 : gradient nord-sud désormais mesuré et testé ; Niveau de vie non monotone (titre conditionné, voir DECISIONS.md).
+- Traduction : tout nouveau texte français doit recevoir sa traduction dans un `assets/i18n/en_0N.json`, sinon il reste en français en mode EN.
 - Reste du plan « Risque routier » non fait : seuil d'effectif G6 dans `src/analyse.py`, `config/references.yaml` (G8),
   baisse des couleurs en dur (140), script de captures Playwright, `docs/SYNTHESE.md` (base du script vidéo).
 
