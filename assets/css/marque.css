@@ -36,5 +36,8 @@ html body .hero .prov .ic{color:#c2410c!important}
 /* cartes blanches, filet de couleur de partie */
 html body .card{background:var(--surface)!important;border-color:var(--line)!important}
 html body .kpi.ac{border-top:3px solid var(--brand)!important}
+/* écran étroit : le texte occupe toute la largeur, le voile devient uniforme pour rester lisible */
+@media (max-width:820px){html body .hero .prov .pl{display:none}html body .hero .crumb{flex-wrap:wrap}}
+@media (max-width:820px){html body .hero{background:linear-gradient(180deg,color-mix(in srgb,var(--brand) 90%,transparent),color-mix(in srgb,var(--brand-2) 82%,transparent)),var(--photo,none) center/cover no-repeat,var(--brand)!important}}
 @media print{html body aside.sb{display:none}html body .hero{background:none!important;color:var(--ink)}html body .hero h2,html body .hero .crumb b{color:var(--ink)!important}}
 /* === MARQUE : fin === */

@@ -1,6 +1,6 @@
 // ================================================================ SYNTHÈSE
 const ONE = {
-  T: () => ok("T") && `Décès +${nf(D.T.k.hausse_deces, 0)} % depuis 2004, mais risque à âge égal ${nf(D.T.k.baisse_risque, 0)} % : c'est le vieillissement.`,
+  T: () => ok("T") && `Décès +${nf(D.T.k.hausse_deces, 0)} % depuis 2004, mais risque à âge égal ${sgn(D.T.k.baisse_risque, 0).replace("-", "−")} % : c'est le vieillissement.`,
   A: () => ok("A") && `Hiver +${nf(D.A.k.hiver, 0)} %, fin d'été −${nf(D.A.k.ete, 0)} % par rapport à la moyenne.`,
   B: () => ok("B") && `${nf(D.B.k.n)} chocs ; les épidémies d'hiver pèsent ${nf(D.B.k.part_hiver, 0)} % de l'excès.`,
   C: () => ok("C") && `${D.C.k} signatures distinctes, retrouvées sans connaître la cause.`,
@@ -34,8 +34,9 @@ function tile(k, pid, nom){
   const dec = g ? (g.dec != null ? g.dec : (Math.abs(g.v) < 10 && g.v % 1 ? (Math.abs(g.v) < 1 ? 2 : 1) : 0)) : 0;
   const val = g && g.v != null ? (g.fmt || "{v}").replace("{v}", (g.v > 0 && k === "R" ? "+" : "") + nf(g.v, dec)) : "–";
   const over = g && g.seuil != null && g.v > g.seuil;
+  const v2 = val.replace(/^-(?=\d)/, "−");
   return `<div class="card tcard rv" data-p="${pid}" style="--gc:${col}"><div class="gt"><i>${icon(p.ic)}</i>${nom}${p.ap ? `<em class="apt">+</em>` : ""}</div>
-    <div class="tv${over ? " over" : ""}">${val}</div><div class="tl">${g ? g.lab : "Données à collecter"}</div>
+    <div class="tv${over ? " over" : ""}">${v2}</div><div class="tl">${g ? g.lab : "Données à collecter"}</div>
     ${(SPARK[k] && spark(SPARK[k](), col)) || ""}<div class="one">${(ONE[k] && ONE[k]()) || ""}</div></div>`;
 }
 RENDER.synthese = () => {

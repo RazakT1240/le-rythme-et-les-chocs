@@ -42,6 +42,9 @@ Python : `C:/Users/user/anaconda3/python.exe` avec `PYTHONUTF8=1`.
    Puis : photos libres (`scripts/recuperer_photos.py`, crédits en introduction), emojis de la note rétablis,
    code réorganisé façon Crépin : `app/layout.html` + `pages/pge_*.js` + `packages/pkg_*.js` + `assets/css/`
    (voir README ; `app/template.html` n'existe plus, `src/build.py` assemble).
+   Passe unslop finale (mode retouche) : voile de photo uniforme et badge « Provisoire » court sur mobile,
+   signe moins typographique dans les tuiles. Choix assumés contre l'avis du skill : emojis dans la note
+   explicative, mini-courbes dans les tuiles de synthèse.
 8. Chiffres écrits à la main reliés à `data.json` : légendes des vignettes d'accueil (amplitude, surcoût santé,
    risque chaleur/froid), effet du Plan canicule et SMR Belfort/Yvelines dans l'aide du simulateur.
 

@@ -357,7 +357,7 @@ function pband(id){ const P_ = PART_OF[id]; return P_ ? `<div class="pband print
 const TEMP_PAGES = new Set(["chocs", "ete", "plan", "territoires", "solva", "catnat", "route"]);
 function provisoire(id){
   const px = M.temp_proxy || []; if (!px.length || !TEMP_PAGES.has(id)) return "";
-  return `<span class="prov" title="Températures de ${px.length} département${px.length > 1 ? "s" : ""} (${px.join(", ")}) approchées par celles de leurs voisins, en attendant le téléchargement complet. Les chiffres de cette page peuvent encore bouger légèrement.">${icon("warn")}Provisoire : température de ${px.length} département${px.length > 1 ? "s" : ""} approchée</span>`;
+  return `<span class="prov" title="Températures de ${px.length} département${px.length > 1 ? "s" : ""} (${px.join(", ")}) approchées par celles de leurs voisins, en attendant le téléchargement complet. Les chiffres de cette page peuvent encore bouger légèrement.">${icon("warn")}Provisoire<span class="pl"> : température de ${px.length} département${px.length > 1 ? "s" : ""} approchée</span></span>`;
 }
 // gabarit commun : question → réponse (titre) → graphiques → pour l'assureur → à retenir
 function head(id, title, q){
