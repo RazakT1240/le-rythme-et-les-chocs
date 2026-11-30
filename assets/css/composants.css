@@ -100,10 +100,10 @@ select{max-width:100%}
 html body .rv{transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)!important;transform:translateY(14px)}
 html body .page.shown .rv{transition-delay:var(--d,0ms)!important}
 @media (prefers-reduced-motion:reduce){html body .rv{transition:none!important;transform:none!important}}
-/* --- identité Systole ---------------------------------------------------- */
-.mark i svg.logo{width:22px;height:22px;display:block}
+/* --- identité DSR : monogramme sur trait de pouls ------------------------- */
+.mark i svg.logo{width:38px;height:24px;display:block;overflow:visible}
 .mark i{display:grid!important;place-items:center}
-.grp .grp-l{display:inline-grid;vertical-align:-6px;margin-right:8px}.grp .grp-l svg{width:30px;height:30px}
+.grp .grp-l{display:inline-grid;vertical-align:-7px;margin-right:10px}.grp .grp-l svg{width:52px;height:32px}
 .grp b{font-weight:600;letter-spacing:.02em}.grp small{font-size:12px;font-weight:400;opacity:.7;margin-left:6px;font-family:var(--sans)}
 /* --- logos Institut des actuaires et UBO / EURIA ------------------------- */
 .logos{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
@@ -342,3 +342,21 @@ body.printing .ins.replie li.plus{display:grid}body.printing .ins.replie li > di
 
 .assures .lst{margin:8px 0 0;padding-left:18px}.assures .lst li{margin:6px 0;line-height:1.5}
 .t tr.hl td{font-weight:500}
+
+/* monogramme DSR : la pastille prend la largeur des trois lettres */
+html body .mark i{width:auto!important;min-width:48px;height:32px!important;padding:0 6px;border-radius:9px!important}
+html body .sb-h .mark i{min-width:44px;height:30px!important;flex:0 0 auto!important}
+html body .mark i svg.logo{stroke:none!important}
+html body .mark i svg.logo path{stroke:currentColor!important}
+html body .mark span{font-weight:500!important;letter-spacing:.01em!important}
+/* le monogramme porte déjà le nom : à côté, on ne répète pas « DSR », on dit ce qu'est l'équipe */
+#home .team .grp b[data-marque]{display:none}
+#home .team .grp small{margin-left:0;font-size:13px;opacity:.85}
+/* --- identité DSR : une seule capitale de titre (Cormorant Garamond, intégrée) de la couverture aux pages ------ */
+html body{--serif:"Cormorant Garamond",Georgia,"Iowan Old Style","Palatino Linotype",serif}
+html body .hero h2{font-weight:600;letter-spacing:-.005em}
+html body .kpi b{font-weight:600;font-variant-numeric:lining-nums tabular-nums;letter-spacing:0}
+/* focus clavier visible partout, dans l'accent de la marque */
+html body :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+/* formules : défilement horizontal dans leur bloc sur petit écran, jamais de la page */
+html body .msec .eq{overflow-x:auto;overflow-y:hidden;max-width:100%;-webkit-overflow-scrolling:touch}

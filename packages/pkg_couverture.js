@@ -1,6 +1,33 @@
 // ================================================================ COUVERTURE (écran d'ouverture)
 // Inspiration : la couverture de « The World of Peaches » (Gus Bavia, Power BI World Champion 2026) :
 // photo plein écran, titre révélé par un flou, puis le pouls réel de la France qui se trace et les chocs qui s'allument.
+// étiquettes des chocs sur le pouls : placées à l'écran, sans chevauchement ni débordement, quelle que soit la taille de la fenêtre.
+// Chaque étiquette s'ancre pour rester dans la fenêtre, monte d'un étage si elle croise une voisine, et se masque
+// s'il n'y a plus la place sous le bloc du titre (les priorités, choc de l'année et grippe récente, passent en premier).
+function placerEtiquettes(){
+  const box = $("#cv-mks"), pulse = $("#splash .cv-pulse"), center = $("#splash .cv-center"); if (!box || !pulse) return;
+  const W = pulse.clientWidth, H = pulse.clientHeight, top0 = pulse.getBoundingClientRect().top, lim = (($("#splash .cv-cta") || center).getBoundingClientRect().bottom) + 10;
+  const mks = [...box.querySelectorAll(".cv-mk")], gap = 12, marge = 8;
+  mks.forEach(m => { m.style.display = ""; });
+  // largeur du texte seul (le trait et le point, placés en pixels, ne doivent pas élargir l'étiquette)
+  mks.forEach(m => { m.style.setProperty("--ax", "0px"); m.style.setProperty("--ix", "0px"); });
+  const info = mks.map(m => { const b = m.querySelector("b"), sp = m.querySelector("span"), vis = sp && getComputedStyle(sp).display !== "none";
+    const w = Math.ceil(Math.max(b.getBoundingClientRect().width, vis ? sp.getBoundingClientRect().width : 0)) + 2;
+    return {m, x: parseFloat(m.style.left) / 100 * W, y: parseFloat(m.style.top) / 100 * H, w, h: (b.offsetHeight + (vis ? sp.offsetHeight : 0)) || 30}; });
+  // collisions en deux dimensions : on cherche l'étage le plus bas où le texte ne touche ni un autre texte, ni un trait montant
+  const boites = [];
+  info.forEach(o => {
+    const left = Math.max(marge, Math.min(W - marge - o.w, o.x - o.w / 2)), ax = Math.max(0, Math.min(o.w, o.x - left));
+    const boite = lv => { const dy = lv * (o.h + 8), top = top0 + o.y - 6 - 13 - dy - o.h; return {l: left, r: left + o.w, t: top, b: top + o.h, dy, x: o.x, pied: top0 + o.y}; };
+    const touche = (a, c) => a.l < c.r + gap && a.r + gap > c.l && a.t < c.b + 4 && a.b + 4 > c.t;
+    const coupe = (a, c) => (c.x > a.l - 4 && c.x < a.r + 4 && a.b < c.pied && a.t > c.b) || (a.x > c.l - 4 && a.x < c.r + 4 && c.b < a.pied && c.t > a.b);
+    let lv = 0, B = boite(0);
+    while (lv < 3 && boites.some(c => touche(B, c) || coupe(B, c))) B = boite(++lv);
+    if (boites.some(c => touche(B, c) || coupe(B, c)) || B.t < lim){ o.m.style.display = "none"; return; }
+    boites.push(B);
+    o.m.style.width = o.w + "px"; o.m.style.setProperty("--ax", `-${ax.toFixed(1)}px`); o.m.style.setProperty("--ix", `${ax.toFixed(1)}px`); o.m.style.setProperty("--dy", `${B.dy}px`);
+  });
+}
 function splashInit(){
   const sp = $("#splash"), ph = PHOTOS.ouverture;
   if (ph){ sp.querySelector(".cv-photo").style.setProperty("--photo", `url('${ph.src}')`); $("#cv-credit").textContent = `Photo : ${ph.auteur}, ${ph.licence}`; }
@@ -36,6 +63,7 @@ function splashInit(){
       return `<div class="cv-mk" style="left:${(100 * f).toFixed(2)}%;top:${(100 * (1 - (yv - lo) / (hi - lo))).toFixed(1)}%;--c:${C[e.typ] || C.accent};transition-delay:${Math.round(delay + f * tr)}ms;--ax:-${ax}%;--ix:${ax}%;--dy:${e._dy}px">
         <b>${e.lab}</b><span title="${nf(e.exces)} décès en excès">${nf(e.t100k, e.t100k < 20 ? 1 : 0)} pour 100 000</span><em></em><i></i></div>`; }).join("");
     $("#cv-years").innerHTML = [1968, 1980, 1990, 2000, 2010, 2020, AN_FIN].map(a => `<span>${a}</span>`).join("");
+    placerEtiquettes(); addEventListener("resize", () => { clearTimeout(placerEtiquettes._t); placerEtiquettes._t = setTimeout(placerEtiquettes, 120); });
   }
 
   // chiffres clés, qui apparaissent quand le tracé est fini

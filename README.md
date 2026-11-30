@@ -1,7 +1,7 @@
 # Le rythme et les chocs — ACTUAVIZ DRS
 
 Challenge Data Visualisation en Actuariat 2026 (Institut des actuaires).
-Équipe Systole : Deselie, Razak, Serges, Nils.
+Équipe DSR : Deselie, Razak, Serges, Nils.
 
 Tableau de bord HTML **autonome** (un seul fichier, hors ligne) sur la saisonnalité et les chocs de la
 mortalité journalière en France, lus par un assureur. Version 4 : reconstruite à partir du projet de
@@ -24,7 +24,7 @@ Les données ne sont pas dans le code : elles sont jointes, en zip, à la Releas
 | refaire ou changer les calculs | `python src/analyse.py` puis `python src/build.py` (quelques minutes) |
 | vérifier que rien n'est cassé | `python -m pytest -q` |
 
-Le tableau de bord sort dans `dist/Systole_le_rythme_et_les_chocs.html` : double-cliquer pour l'ouvrir.
+Le tableau de bord sort dans `dist/DSR_le_rythme_et_les_chocs.html` : double-cliquer pour l'ouvrir.
 Sous Windows, lancer les commandes avec `PYTHONUTF8=1` (ou `set PYTHONUTF8=1` avant).
 
 `scripts/preparer_donnees.py` n'est utile que pour reconstruire `data/entree/` depuis les projets d'origine
@@ -39,7 +39,7 @@ python src/analyse.py                # calculs -> build/data.json
 python scripts/recuperer_photos.py   # photos libres (Wikimedia Commons) -> assets/photos (une fois)
 python scripts/unslop_patch.py       # assets/css/unslop.css
 python scripts/marque_patch.py       # assets/css/marque.css (bandeau bordeaux)
-python src/build.py                  # assemblage -> dist/Systole_le_rythme_et_les_chocs.html
+python src/build.py                  # assemblage -> dist/DSR_le_rythme_et_les_chocs.html
 ```
 
 ## Organisation du code

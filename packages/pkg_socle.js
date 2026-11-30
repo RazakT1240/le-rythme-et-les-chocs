@@ -133,9 +133,10 @@ const PDFS = /*__PDFS__*/{};
 const PHOTOS = /*__PHOTOS__*/{};
 // fiches de l'équipe (assets/equipe/equipe.json), avec leurs photos
 const EQUIPE = /*__EQUIPE__*/[];
-const photoOf = id => PHOTOS[id];   // une photo par page (clé = identifiant de la page)
+const PHOTO_REPLI = {tables:"methodo"};   // pages sans photo propre : une photo du même registre
+const photoOf = id => PHOTOS[id] || PHOTOS[PHOTO_REPLI[id]];   // une photo par page (clé = identifiant de la page)
 const heroAttr = id => { const p = photoOf(id); return p ? ` style="--photo:url('${p.src}')"` : ""; };
-const DOCS = {rapport:["Systole_rapport_complet.pdf", "Rapport complet"], note:["Systole_note_de_synthese.pdf", "Note de synthèse"], guide:["ACTUAVIZ_DRS_guide_utilisation.pdf", "Guide d'utilisation"]};
+const DOCS = {rapport:["DSR_rapport_complet.pdf", "Rapport complet"], note:["DSR_note_de_synthese.pdf", "Note de synthèse"], guide:["ACTUAVIZ_DRS_guide_utilisation.pdf", "Guide d'utilisation"]};
 function dl(k){
   if (!PDFS[k]){ if (k === "rapport") return exportPDF(); alert("Document non intégré à cette version."); return; }
   const bin = atob(PDFS[k]), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
