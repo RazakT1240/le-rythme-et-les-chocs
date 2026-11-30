@@ -9,7 +9,8 @@ Serges (v3) et des données corrigées du projet `mortality-challenge`.
 
 ## Démarrer sur sa machine (membres de l'équipe)
 
-Les données ne sont pas dans le code : elles sont jointes, en zip, à la Release
+**Pour les pages, les textes et le design, rien à télécharger** : `build/data.json` (tous les chiffres calculés)
+est dans le dépôt. Les données d'entrée, nécessaires seulement pour refaire les calculs, sont jointes, en zip, à la Release
 [« Données de travail »](https://github.com/RazakT1240/le-rythme-et-les-chocs/releases/tag/donnees-2026-11-30) du dépôt privé.
 
 1. Cloner le dépôt : `git clone https://github.com/RazakT1240/le-rythme-et-les-chocs.git`

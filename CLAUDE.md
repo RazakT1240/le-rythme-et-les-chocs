@@ -25,7 +25,20 @@ python scripts/marque_patch.py       # assets/css/marque.css
 python src/build.py                  # dist/DSR_le_rythme_et_les_chocs.html
 python -m pytest -q                  # garde-fous (section 5)
 ```
-Python : `C:/Users/user/anaconda3/python.exe`, avec `PYTHONUTF8=1`. Aperçu : config `livrable` de `..\.claude\launch.json`.
+Python 3.11 ou plus (Anaconda conseillé), toujours avec `PYTHONUTF8=1` (Windows). Sur la machine de Razak :
+`C:/Users/user/anaconda3/python.exe`. Aperçu : config `livrable` de `.claude/launch.json` (serveur sur `dist/`, port 8765).
+
+### Reprendre le projet sur une autre machine (membre de l'équipe, sans aide)
+
+1. `git clone https://github.com/RazakT1240/le-rythme-et-les-chocs.git` puis `pip install -r requirements.txt`.
+2. **Pages, textes, design, traduction** : rien d'autre à télécharger. `build/data.json` (tous les chiffres) est
+   dans le dépôt ; `python src/build.py` reconstruit `dist/DSR_le_rythme_et_les_chocs.html` ; `python -m pytest -q`.
+3. **Refaire les calculs** (`src/analyse.py`) : il faut `data/entree/`, jamais dans le dépôt. Le télécharger :
+   `gh release download donnees-2026-11-30 -p "*.zip"` puis le décompresser à la racine (il contient aussi `build/data.json`).
+   `scripts/preparer_donnees.py` sert seulement à reconstruire `data/entree/` depuis les projets d'origine de Razak.
+4. Toujours : une branche `prenom/tache`, jamais `main` ; tests avant chaque commit ; Pull Request vers `main`.
+   Retour arrière : `git revert`, jalon `stable-30-nov`. Si l'analyse change des chiffres, commiter le nouveau `build/data.json`.
+5. État du travail et tâches restantes : `docs/REPRISE.md` (section du haut).
 
 ## 3. Organisation (façon Crépin / Risque routier, un seul HTML à la sortie)
 

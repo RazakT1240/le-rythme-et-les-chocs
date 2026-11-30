@@ -1,4 +1,35 @@
-# Note de reprise — état au 29/11/2026 (soir)
+# Note de reprise — état au 30/11/2026
+
+Lire aussi : `CLAUDE.md` (règles, et « Reprendre le projet sur une autre machine »), `README.md` (démarrage, travail
+à plusieurs) et `docs/DECISIONS.md` (choix faits). Dépôt GitHub privé : `RazakT1240/le-rythme-et-les-chocs`.
+Dépôt du concours : **4 décembre 2026, 12 h** (HTML + code) ; vidéo de 3 à 6 min : 10 décembre, 12 h.
+
+## Où en est le livrable
+
+- Équipe **DSR** (Deselie, Razak, Serges, Nils) ; titre **« Le rythme et les chocs »** ; fichier `dist/DSR_le_rythme_et_les_chocs.html`.
+- Parcours de 13 scènes : introduction, synthèse, tendance, rythme, chocs, territoires, été, Solvabilité II,
+  **tables réglementaires** (rapport A/E face à TH/TF 00-02 et TGH/TGF05), simulateur, recommandations, méthodologie, équipe ;
+  8 approfondissements (signature, moisson, rythme des chocs, plan canicule, niveau de vie, route, CatNat, santé).
+- Validations faites : prévision hors échantillon, sensibilité de la détection, grippe de 1918, incertitude de la VaR,
+  Weibull testé contre le hasard saisonnier (méthodologie, sections 14 et 15).
+- Couverture adaptative (aucun chevauchement de 390 à 2560 px) ; identité DSR (monogramme) ; typographie française.
+- Version publiée : Release GitHub `v2026-11-30-b` ; jalon de retour : tag `stable-30-nov`.
+- Note « la logique du tableau de bord » : `docs/fil/fil_du_tableau_de_bord.pdf`.
+
+## Reste à faire (par ordre d'utilité)
+
+1. **Page Équipe** : vraies photos et rôles (`assets/equipe/equipe.json`, champs `role`, `formation`, `statut`, photo).
+2. **Doublons repérés** (à retirer ou passer en annexe, décision d'équipe) : jauge « 2025 face à 2004 » (Tendance),
+   parts par saison affichées trois fois (Rythme), espérance de vie non utilisée (Tendance).
+3. **Vérifier l'été 2026** : 23,0 °C de moyenne nationale et 35 jours au-dessus de 24,6 °C dans nos données ;
+   à confronter au bilan de Météo-France avant le dépôt.
+4. **Rapport PDF** (`rapport/rapport.py`, LaTeX) : en attente de relecture par Razak, ne pas le régénérer sans accord ;
+   il porte encore l'ancien titre.
+5. Relire la version anglaise ; préparer la vidéo.
+
+---
+
+# Historique — état au 29/11/2026 (soir)
 
 Lire aussi : `CLAUDE.md` (règles) et `docs/DECISIONS.md` (choix faits).
 

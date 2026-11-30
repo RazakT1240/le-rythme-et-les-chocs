@@ -1,6 +1,7 @@
 # Données : jamais versionnées ni déposées (retéléchargées / reconstruites)
 data/
-build/
+build/*
+!build/data.json
 dist/
 docs/pdf/out/
 docs/pdf/build/
