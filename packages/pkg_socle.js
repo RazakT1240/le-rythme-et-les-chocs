@@ -85,7 +85,7 @@ const NAV = [
      {id:"moisson", t:"Effet moisson", ic:"hourglass", ax:"D", ap:true}, {id:"recurrence", t:"Rythme des chocs", ic:"repeat", ax:"E", ap:true}]},
   {g:"4. Qui, où, avec quoi", gc:"#357a57", ic:"map", items:[{id:"territoires", t:"Inégalités et territoires", ic:"pin", ax:"G"}, {id:"ete", t:"Déplacement vers l'été", ic:"thermo", ax:"F"},
      {id:"plan", t:"Plan canicule", ic:"shield", ax:"H", ap:true}, {id:"niveau", t:"Niveau de vie et pauvreté", ic:"euro", ax:"R", ap:true}, {id:"route", t:"Route et assurance auto", ic:"car", ax:"J", ap:true}]},
-  {g:"5. Ce que ça coûte, et à qui", gc:"#8f3a34", ic:"landmark", items:[{id:"solva", t:"Solvabilité II et ORSA", ic:"scale", ax:"I"}, {id:"tables", t:"Tables réglementaires", ic:"sigma", ax:"TR", ap:true}, {id:"risque", t:"Simulateur de risque", ic:"shield"},
+  {g:"5. Ce que ça coûte, et à qui", gc:"#8f3a34", ic:"landmark", items:[{id:"solva", t:"Solvabilité II et ORSA", ic:"scale", ax:"I"}, {id:"tables", t:"Tables réglementaires", ic:"sigma", ax:"TR"}, {id:"risque", t:"Simulateur de risque", ic:"shield"},
      {id:"catnat", t:"CatNat et non-vie", ic:"warn", ax:"N", ap:true}, {id:"sante", t:"Santé et coût sociétal", ic:"heart", ax:"S", ap:true}]},
   {sep:true},
   {id:"conclusion", t:"Recommandations", ic:"flag"},

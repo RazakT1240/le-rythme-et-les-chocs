@@ -1526,6 +1526,9 @@ def synthese():
         k["N"] = dict(v=RES["N"]["temp"]["rho"], min=-1, max=1, fmt="ρ = {v}", dec=2, lab="Lien sécheresse CatNat - chaleur estivale")
     if RES.get("J", {}).get("dispo"):
         k["J"] = dict(v=RES["J"]["baisse"], min=-60, max=0, fmt="{v} %", lab=f"Tués sur la route {RES['J']['an'][0]}-{RES['J']['last']}")
+    if RES.get("TR", {}).get("dispo"):
+        tk = RES["TR"]["k"]
+        k["TR"] = dict(v=tk["ae_th"], min=0, max=150, fmt="{v} %", lab=f"Décès observés / prévus par la table TH 00-02 (hommes {tk['ages_mom']} ans, {tk['an']})")
     RES["synth"] = k
 
 

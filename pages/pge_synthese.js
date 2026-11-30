@@ -12,6 +12,7 @@ const ONE = {
   I: () => ok("I") && `Pire choc annuel : ${nf(100*D.I.top[0].pt/D.I.seuil, 0)} % du choc réglementaire.`,
   I2: () => ok("I") && `Le Covid : ${nf(D.I.cum.pt_max_an, 2)} pt sur sa pire année, ${(D.I.cum.pt_max_an < D.I.seuil ? "sous" : "au-dessus de")} 0,15 pt ; ${nf(D.I.cum.pt, 2)} pt sur trois ans, moins de la moitié du choc de mortalité de +${nf(D.I.mort15 ? D.I.mort15.pct : 0, 0)} % : un choc qui dure relève du risque de mortalité (art. 137).`,
   R: () => ok("R") && `SMR de ${nf(D.R.quint.smr.m[0], 0)} chez les 20 % de départements les plus modestes, ${nf(D.R.quint.smr.m[4], 0)} chez les plus aisés.`,
+  TR: () => ok("TR") && `La population meurt ${nf(100 - D.TR.k.ae_th, 0)} % de moins que la table des contrats décès TH 00-02, mais ${nf(D.TR.k.ae_tgh - 100, 0)} % de plus que la table des rentes TGH05.`,
   N: () => ok("N") && D.N.temp && `La sécheresse reconnue suit la chaleur de l'été (ρ = ${nf(D.N.temp.rho, 2)}), pas la mortalité (ρ = ${nf(D.N.mort.rho, 2)}).`,
   S: () => ok("S") && `${nf(D.S.k.tot, 0)} Md€ de dépense de santé en ${D.S.last} ; ${nf(D.S.k.pib, 1)} % du PIB.`,
   J: () => ok("J") && `${nf(D.J.n_last)} tués en ${D.J.last} ; la route culmine en été.`,
@@ -38,6 +39,7 @@ const JAUGES = {
   I: () => ({min:0, max:150, fmt:pc_, ref:100, refCourt:"choc SII", refLab:"choc catastrophe de Solvabilité II"}),
   I2: () => ({min:0, max:150, fmt:pc_, ref:100, refCourt:"choc SII", refLab:"choc catastrophe de Solvabilité II"}),
   N: () => ({min:-1, max:1, fmt:v => "ρ " + nf(v, 2), ref:0, refCourt:"0", refLab:"aucun lien"}),
+  TR: () => ({min:0, max:150, fmt:pc_, ref:100, refCourt:"table", refLab:"la table colle à la mortalité observée"}),
 };
 function dessinerJauges(){ Object.keys(JAUGES).forEach(k => { const g = (D.synth || {})[k], el = document.getElementById("tj-" + k); if (!g || !el) return;
   const o = JAUGES[k](); jauge(el, g.v, Object.assign(o, {lab:g.lab, nom:g.lab, col:(PG((el.closest(".tcard") || {}).dataset ? el.closest(".tcard").dataset.p : "") || {}).gc})); }); }
@@ -81,7 +83,7 @@ RENDER.synthese = () => {
     ["2. Le rythme", [["A","rythme","Rythme saisonnier"]]],
     ["3. Les chocs", [["B","chocs","Chocs et causes"],["C","signature","Signature des chocs"],["D","moisson","Effet moisson"],["E","recurrence","Rythme des chocs"]]],
     ["4. Qui, où, avec quoi", [["G","territoires","Territoires"],["F","ete","Déplacement vers l'été"],["H","plan","Plan canicule"],["R","niveau","Niveau de vie"],["J","route","Route"]]],
-    ["5. Ce que ça coûte, et à qui", [["I","solva","Solvabilité II"],["I2","solva","Choc persistant"],["N","catnat","CatNat"],["S","sante","Santé"]]]];
+    ["5. Ce que ça coûte, et à qui", [["I","solva","Solvabilité II"],["I2","solva","Choc persistant"],["TR","tables","Tables réglementaires"],["N","catnat","CatNat"],["S","sante","Santé"]]]];
   app("synthese", simpleHead("synthese", "Les chiffres clés, dans l'ordre du récit", "Un chiffre par axe, rangé dans les cinq parties de l'étude ; cliquez sur une tuile pour ouvrir l'analyse détaillée.") +
     coeurAnnote() + `<div class="tparts mt">${(() => { const part = ([t, ks]) => `<div class="tpart" style="--n:${Math.min(ks.length, 4)}"><h3>${t}</h3><div class="tgrid">${ks.map(([k, pid, nom]) => tile(k, pid, nom)).join("")}</div></div>`;
       const lien = `<div class="tlien rv" aria-hidden="false"><svg viewBox="0 0 300 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0,40 H70 L82,40 L92,14 L104,58 L116,6 L128,40 H180 L190,40 L198,24 L208,52 L216,40 H300"/></svg>

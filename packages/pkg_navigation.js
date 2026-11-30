@@ -1,7 +1,7 @@
 // ================================================================ NAVIGATION ENTRE SCÈNES (inspiration « Risque routier »)
 // Le fil principal se lit de scène en scène : phrase de liaison, boutons précédente / suivante, barre de progression.
 // Les approfondissements (ap) renvoient à leur scène principale. Aucun chiffre dans les liaisons.
-const FIL = ["intro", "synthese", "tendance", "rythme", "chocs", "territoires", "ete", "solva", "risque", "conclusion", "methodo", "equipe"];
+const FIL = ["intro", "synthese", "tendance", "rythme", "chocs", "territoires", "ete", "solva", "tables", "risque", "conclusion", "methodo", "equipe"];
 const PONTS = {
   intro: "Avant le détail, les chiffres clés de chaque axe.",
   synthese: "Premier constat : il y a de plus en plus de décès. Le risque augmente-t-il pour autant ?",
@@ -10,7 +10,8 @@ const PONTS = {
   chocs: "On sait quand les chocs surviennent et d'où ils viennent. Reste à savoir qui ils frappent, et où.",
   territoires: "Parmi les causes, l'une progresse : la chaleur.",
   ete: "Ces chocs ont un prix. Combien, et pour qui ?",
-  solva: "Ce qui vaut pour la population vaut-il pour un portefeuille ? À vous d'en régler les hypothèses.",
+  solva: "Ces chocs se mesurent en population générale. Que disent-ils face aux tables des assureurs ?",
+  tables: "Ce qui vaut pour la population vaut-il pour un portefeuille ? À vous d'en régler les hypothèses.",
   risque: "Ce que l'actuaire en retient : trois recommandations.",
   conclusion: "Pour vérifier chaque chiffre : les méthodes et les formules.",
   methodo: "Ceux qui ont construit ce tableau de bord.",
