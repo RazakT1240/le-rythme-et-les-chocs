@@ -33,7 +33,8 @@ Sous Windows, lancer les commandes avec `PYTHONUTF8=1` (ou `set PYTHONUTF8=1` av
 ## Travailler à plusieurs (et pouvoir revenir en arrière)
 
 **La branche `main` est la version de référence : elle marche toujours.** Personne n'y pousse directement ;
-tout passe par une Pull Request (la branche est protégée sur GitHub).
+tout passe par une Pull Request. C'est une règle d'équipe : sur un dépôt privé, la protection automatique
+de `main` par GitHub demande GitHub Pro (gratuit pour les étudiants avec le GitHub Student Developer Pack).
 
 1. Repartir de la dernière version : `git switch main` puis `git pull`
 2. Créer sa branche, une par tâche : `git switch -c prenom/ce-que-je-fais` (ex. `razak/titres-synthese`)
