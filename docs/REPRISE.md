@@ -80,10 +80,13 @@ Python : `C:/Users/user/anaconda3/python.exe` avec `PYTHONUTF8=1`.
   les initiales ; `build.py` liste les fiches incomplètes.
 - Poids du HTML : 7 Mo (21 photos). Si le dépôt impose une limite, baisser la qualité JPEG dans `scripts/recuperer_photos.py`.
 
-- **Températures** : 6 départements (90 à 95) approchés par leurs voisins (11 % de la population), quota Open-Meteo.
-  Relancer après 1 h du matin : `cd ..\mortality-challenge ; python -m src.finalisation` (télécharge, reconstruit, DLNM,
-  figures, et **reconstruit aussi pouls_de_la_france**, puis commite). La tâche programmée de la session d'origine
-  disparaît si cette session est fermée : la reprogrammer.
+- **Températures** : fait le 30/11. Les 96 départements Open-Meteo sont réels sur 1968-2025 (`meta.temp_proxy` = [],
+  DLNM définitif, commit `96c2129` dans mortality-challenge). La température 2026 est intégrée pour les 96 départements,
+  du 01/01 au 24/11/2026 (description seulement, modèles calibrés sur 1968-2025) : 35 jours au-dessus du seuil de
+  chaleur extrême en 2026 ; l'épisode d'août 2026 passe de « Été, autre cause » à « Chaleur » ; la canicule de juin
+  2026 reste en chaleur. Pour prolonger 2026 plus tard : `python scripts/temperatures_recentes.py`, puis la chaîne de
+  construction. `preparer_donnees.py` conserve désormais les fichiers `temperature_*_recentes.csv` de `data/entree`
+  (avant le correctif, il les effaçait et 2026 n'arrivait pas à l'analyse).
 - Relire les 6 nouvelles lignes « Pour l'assureur » (textes sans chiffre, à valider par l'équipe).
 - Écran d'accueil : à retravailler avec le skill **Frontend Design** (activé sur le compte, à charger dans une nouvelle session).
 - Relire les textes et titres de Serges face aux nouveaux chiffres (notamment : la 2e vague Covid devient le plus gros choc en volume).
