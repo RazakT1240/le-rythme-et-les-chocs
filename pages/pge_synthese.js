@@ -4,7 +4,7 @@ const ONE = {
   A: () => ok("A") && `Hiver +${nf(D.A.k.hiver, 0)} %, fin d'été −${nf(D.A.k.ete, 0)} % par rapport à la moyenne.`,
   B: () => ok("B") && `${nf(D.B.k.n)} chocs ; les épidémies d'hiver pèsent ${nf(D.B.k.part_hiver, 0)} % de l'excès.`,
   C: () => ok("C") && `${D.C.k} signatures distinctes, retrouvées sans connaître la cause.`,
-  D: () => ok("D") && (D.D.med.chaleur < 0 ? "Après une canicule, pas de compensation : des années de vie perdues." : "Une partie des décès de chaleur n'est qu'avancée."),
+  D: () => ok("D") && (D.D.med.chaleur < 0 ? "Après une canicule, les décès sont rarement rattrapés : surtout des années de vie perdues." : "Une partie des décès de chaleur n'est qu'avancée."),
   E: () => ok("E") && D.E.majeurs && `${D.E.majeurs.k > 1.1 ? "Le risque d'un choc majeur remonte avec le temps" : "Pas de rythme net"} (Weibull k = ${nf(D.E.majeurs.k, 2)}) : ${D.E.majeurs.k > 1.1 ? "le risque se reconstitue après chaque choc" : D.E.majeurs.k < .9 ? "chocs en grappes" : "chocs au hasard"}.`,
   F: () => ok("F") && (D.F.temp ? `${nf(D.F.temp.j_apres, 1)} jours de chaleur extrême par an depuis 2004, contre ${nf(D.F.temp.j_avant, 1)} avant.` : `La chaleur pèse ${nf(D.F.share[D.F.share.length-1], 0)} % des chocs récents.`),
   G: () => ok("G") && `Départements voisins semblables (indice de Moran ${nf(D.G.moran.I, 2)}) : ${D.G.moran.p < .05 ? "la surmortalité forme des grappes régionales" : "pas de structure spatiale nette"}.`,
@@ -85,7 +85,7 @@ RENDER.synthese = () => {
     ["4. Qui, où, avec quoi", [["G","territoires","Territoires"],["F","ete","Déplacement vers l'été"],["H","plan","Plan canicule"],["R","niveau","Niveau de vie"],["J","route","Route"]]],
     ["5. Ce que ça coûte, et à qui", [["I","solva","Solvabilité II"],["I2","solva","Choc persistant"],["TR","tables","Tables réglementaires"],["N","catnat","CatNat"],["S","sante","Santé"]]]];
   app("synthese", simpleHead("synthese", "Les chiffres clés, dans l'ordre du récit", "Un chiffre par axe, rangé dans les cinq parties de l'étude ; cliquez sur une tuile pour ouvrir l'analyse détaillée.") +
-    coeurAnnote() + `<div class="tparts mt">${(() => { const part = ([t, ks]) => `<div class="tpart" style="--n:${Math.min(ks.length, 4)}"><h3>${t}</h3><div class="tgrid">${ks.map(([k, pid, nom]) => tile(k, pid, nom)).join("")}</div></div>`;
+    coeurAnnote() + `<div class="tparts mt">${(() => { const part = ([t, ks]) => `<div class="tpart" style="--n:${Math.min(ks.length, 4)};--c:${ks.length}"><h3>${t}</h3><div class="tgrid">${ks.map(([k, pid, nom]) => tile(k, pid, nom)).join("")}</div></div>`;
       const lien = `<div class="tlien rv" aria-hidden="false"><svg viewBox="0 0 300 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0,40 H70 L82,40 L92,14 L104,58 L116,6 L128,40 H180 L190,40 L198,24 L208,52 L216,40 H300"/></svg>
         <p>${(typeof PONTS !== "undefined" && PONTS.tendance) || ""}</p><span class="fl" aria-hidden="true">→</span></div>`;
       return `<div class="tpair">${part(PARTIES[0])}${lien}${part(PARTIES[1])}</div>` + PARTIES.slice(2).map(part).join(""); })()}</div>` + `

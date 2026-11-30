@@ -25,12 +25,12 @@ RENDER.chocs = () => {
       `L'état de crise (+${nf(B.hmm.mu[2], 0)} % de décès) dure ${nf(B.hmm.duree[2], 1)} semaines en moyenne ; il occupe ${nf(B.hmm.crise_recent, 0)} % des semaines des cinq dernières années contre ${nf(B.hmm.crise_70s, 0)} % en 1968-1977.`,
       `Pour l'assureur : un choc n'est pas un aléa sans cause ; attribué à la grippe, au froid, à la chaleur ou au Covid-19, il devient un <b>scénario</b> que l'on peut chiffrer et provisionner à l'avance.`]) + `</div>`);
   const W = B.weekly, big = EPS.filter(e => e.t100k >= ((D.E && D.E.seuils) ? D.E.seuils.majeur : 0));
-  const AN = [["Grippe de Hong Kong 1969-70",.97],["Canicule d'août 2003",.97],["Grippe 2016-17",.88],["Covid-19, 1re vague",.97],["Covid-19, 2e vague",.82],["Canicules 2022",.7],["Triple épidémie 2022-23",.9]];
+  const AN = [["Grippe de Hong Kong 1969-70",.97,"center"],["Canicule d'août 2003",.97,"center"],["Grippe 2016-17",.9,"center"],["Covid-19, 1re vague",.99,"right"],["Covid-19, 2e vague",.89,"left"],["Canicules 2022",.79,"right"],["Triple épidémie 2022-23",.69,"left"]];
   oaActiver("oa-virus");
   plot("b-week", [{x:W.t, y:W.att, type:"scatter", mode:"lines", line:{color:"#cfcac2", width:3}, hovertemplate:"Attendu : %{y:,.0f}<extra></extra>"},
     {x:W.t, y:W.obs, type:"scatter", mode:"lines", line:{color:C.ink, width:1.2}, hovertemplate:"Semaine du %{x|%d/%m/%Y}<br>Observé : %{y:,.0f}<extra></extra>"}],
     {hovermode:"x unified", margin:{l:52,r:12,t:20,b:20}, shapes:big.map(e => ({type:"rect", yref:"paper", x0:e.debut, x1:e.fin, y0:0, y1:1, fillcolor:C[e.typ], opacity:.15, line:{width:0}})),
-     annotations:AN.map(([l, y]) => { const e = EPS.find(x => x.lab === l); return e && {x:e.picd, y, yref:"paper", text:l, showarrow:false, font:{size:10.5, color:C.ink}, bgcolor:rgba(C.surface, .85)}; }).filter(Boolean),
+     annotations:AN.map(([l, y, xa]) => { const e = EPS.find(x => x.lab === l); return e && {x:e.picd, y, yref:"paper", xanchor:xa, text:l, showarrow:false, font:{size:10.5, color:C.ink}, bgcolor:rgba(C.surface, .85), borderpad:2}; }).filter(Boolean),
      xaxis:{type:"date", range:["2001-06-01", W.t[W.t.length-1]], rangeslider:{thickness:.08, bgcolor:C.bg, range:[W.t[0], W.t[W.t.length-1]]}}, yaxis:{tickformat:",.0f", title:T_("décès / semaine")}}, {static:true});
   const top = [...EPS].sort((a, b) => b.t100k - a.t100k).slice(0, 10);
   const mxE = top[0].t100k, mxP = Math.max(...top.map(e => e.pct)), mxD = Math.max(...top.map(e => e.duree));

@@ -63,7 +63,7 @@ RENDER.tendance = () => {
     {x:[V.an], y:[V.reste], base:[V.deces], type:"bar", name:`${V.an} : estimé`, marker:{color:"rgba(0,0,0,0)", line:{color:C.chaleur, width:1.4}, pattern:{shape:"/", fgcolor:C.chaleur, size:6}},
      hovertemplate:`${V.an}, reste de l'année estimé (référence) : %{y:,.0f}<br>total estimé : ${nf(V.estime)}<extra></extra>`});
   plot("t-dec", trDec, {barmode:"overlay", showlegend:false, yaxis:{title:T_("décès"), range:[480000, Math.max(...L.n.slice(i0), V ? V.estime : 0) * 1.04], tickformat:",.0f"}, bargap:.15,
-    annotations:V && !L.an.includes(V.an) ? [{x:V.an, y:V.estime, text:`${V.an} estimé`, showarrow:false, yanchor:"bottom", font:{size:10.5, color:C.ink2}}] : []});
+    annotations:V && !L.an.includes(V.an) ? [{x:V.an, y:V.estime, text:`${V.an} estimé`, showarrow:false, yanchor:"bottom", xanchor:"right", font:{size:10.5, color:C.ink2}}] : []});
   plot("t-e0", ["F", "H"].map((sx, i) => ({x:T.e0[sx].an, y:T.e0[sx].v, type:"scatter", mode:"lines", line:{color:[C.hiver, C.accent][i], width:2.2}, name:sx === "F" ? "Femmes" : "Hommes",
     hovertemplate:"%{x} : %{y:.1f} ans<extra>" + (sx === "F" ? "Femmes" : "Hommes") + "</extra>"})), {yaxis:{title:T_("années")}, showlegend:false, hovermode:"x unified"});
   { const tx = T.taux, v = tx.std[tx.std.length - 1], r04 = tx.std[tx.an.indexOf(2004)];

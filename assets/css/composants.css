@@ -360,3 +360,6 @@ html body .kpi b{font-weight:600;font-variant-numeric:lining-nums tabular-nums;l
 html body :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
 /* formules : défilement horizontal dans leur bloc sur petit écran, jamais de la page */
 html body .msec .eq{overflow-x:auto;overflow-y:hidden;max-width:100%;-webkit-overflow-scrolling:touch}
+
+/* synthèse : une partie de cinq tuiles reste sur une seule ligne sur grand écran */
+@media (min-width:1101px){ html body .tpart .tgrid{grid-template-columns:repeat(var(--c,var(--n)),minmax(0,1fr))} }

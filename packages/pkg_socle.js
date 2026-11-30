@@ -133,6 +133,8 @@ const PDFS = /*__PDFS__*/{};
 const PHOTOS = /*__PHOTOS__*/{};
 // fiches de l'équipe (assets/equipe/equipe.json), avec leurs photos
 const EQUIPE = /*__EQUIPE__*/[];
+// typographie française : espace fine insécable avant ; : ? ! et à l'intérieur des guillemets (jamais de ponctuation seule en début de ligne)
+const fineFR = t => typeof t === "string" ? t.replace(/ ([;:?!»])/g, "\u202f$1").replace(/« /g, "«\u202f") : t;
 const PHOTO_REPLI = {tables:"methodo"};   // pages sans photo propre : une photo du même registre
 const photoOf = id => PHOTOS[id] || PHOTOS[PHOTO_REPLI[id]];   // une photo par page (clé = identifiant de la page)
 const heroAttr = id => { const p = photoOf(id); return p ? ` style="--photo:url('${p.src}')"` : ""; };
@@ -288,6 +290,7 @@ $("#go-home").onclick = $("#brand").onclick = () => { $("#app").classList.add("h
 const AX = o => Object.assign({gridcolor:C.grid, zeroline:false, linecolor:C.line, ticks:"", automargin:true, tickfont:{color:C.ink2}}, o||{});
 const LAY = (o={}) => { const b = {font:{family:'"Segoe UI",system-ui,Roboto,Arial,sans-serif', size:12, color:C.ink2}, margin:{l:50,r:12,t:10,b:36}, paper_bgcolor:"rgba(0,0,0,0)", plot_bgcolor:"rgba(0,0,0,0)", showlegend:false,
   hovermode:"closest", separators:", ", hoverlabel:{bgcolor:C.surface, bordercolor:C.line, font:{color:C.ink, size:12}}};
+  if (o.annotations && o.annotations.length && !o.margin) b.margin = Object.assign({}, b.margin, {t:26});
   const r = Object.assign(b, o); r.xaxis = AX(o.xaxis); r.yaxis = AX(o.yaxis); return r; };
 const CFG = {displayModeBar:false, responsive:true};
 const T_ = s => ({text:s, font:{size:11}});
@@ -349,7 +352,7 @@ function tagOf(s){
 const ASSUR = /^(?:\[\[assur\]\])?(?:<b>)?Pour l'assureur((?: [^:<]+?)?)\s*:\s*(?:<\/b>)?\s*/;
 const insList = arr => `<ul>${arr.map(x => { const [k, txt] = tagOf(x);
   return `<li><span class="bdg ${k}" title="${k}">${icon(TAGS[k] || "info")}</span><div>${txt}</div></li>`; }).join("")}</ul>`;
-const ins = (arr, t="À retenir") => { arr = arr.filter(Boolean);
+const ins = (arr, t="À retenir") => { arr = arr.filter(Boolean).map(fineFR);
   const as = arr.filter(x => ASSUR.test(x)).map(x => { const q = x.match(ASSUR)[1].trim(), rest = x.replace(ASSUR, "");
     const lab = /^et /.test(q) ? "Pour " + q.slice(3) + " aussi" : q ? q[0].toUpperCase() + q.slice(1) : "";
     return "[[assur]]" + (lab ? `<b>${lab} :</b> ${rest}` : rest[0].toUpperCase() + rest.slice(1)); });
@@ -392,7 +395,7 @@ function provisoire(id){
   return `<span class="prov" title="Températures de ${px.length} département${px.length > 1 ? "s" : ""} (${px.join(", ")}) approchées par celles de leurs voisins, en attendant le téléchargement complet. Les chiffres de cette page peuvent encore bouger légèrement.">${icon("warn")}Provisoire<span class="pl"> : température de ${px.length} département${px.length > 1 ? "s" : ""} approchée</span></span>`;
 }
 // gabarit commun : question → réponse (titre) → graphiques → pour l'assureur → à retenir
-function head(id, title, q){
+function head(id, title, q){ title = fineFR(title); q = fineFR(q);
   const p = PG(id), n = NOTES[id];
   return pband(id) + `<div class="hero"${heroAttr(id)}><div class="crumb">${p.grp ? `<span>${p.grp}</span><span>›</span>` : ""}<b>${p.t}</b>${provisoire(id)}</div>
   <div class="ph"><div class="tt"><span class="hico">${icon(p.ic)}</span><div><p class="q"><span class="ql">Question</span>${q}</p><h2>${title}</h2></div></div><div class="acts noprint">
