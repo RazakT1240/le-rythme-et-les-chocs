@@ -309,3 +309,24 @@ body.printing .ins.replie li.plus{display:grid}body.printing .ins.replie li > di
 .kpi .kpic,.tcard .kpic{display:none!important}
 /* ombres allégées sur les étiquettes posées sur les objets */
 .oa-t,.oa-ecg{box-shadow:0 2px 8px rgba(0,0,0,.05)}
+
+/* ---------- verre dépoli (glassmorphism), réservé aux éléments posés sur une photo ----------
+   panneau semi-transparent qui floute l'image derrière, liseré clair, reflet discret en haut */
+:root{--verre:rgba(255,255,255,.13);--verre-fort:rgba(255,255,255,.2);--verre-bord:rgba(255,255,255,.32);--verre-reflet:rgba(255,255,255,.42)}
+@supports ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){
+  /* couverture */
+  #splash.cv .cv-logos [class*="logo"],#splash.cv .cv-logos > div{backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%)}
+  #splash.cv .cv-cta .btn.ghost,html body #home .h-hero .btn.sec,html body .hero .lnk{background:var(--verre)!important;border:1px solid var(--verre-bord)!important;
+    backdrop-filter:blur(12px) saturate(150%);-webkit-backdrop-filter:blur(12px) saturate(150%);box-shadow:inset 0 1px 0 var(--verre-reflet)}
+  #splash.cv .cv-cta .btn.ghost:hover,html body #home .h-hero .btn.sec:hover,html body .hero .lnk:hover{background:var(--verre-fort)!important}
+  #splash.cv .cv-row{padding:12px 20px;border-radius:16px;background:rgba(20,19,18,.28);border:1px solid rgba(255,255,255,.16);
+    backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+  /* bandeaux de page : pastille « Question » et badge « Provisoire » en verre */
+  html body .hero .prov{background:rgba(255,255,255,.78)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  /* accueil : le panneau des axes flotte au-dessus du fond animé */
+  #home .h-axes{background:color-mix(in srgb,var(--surface) 72%,transparent)!important;border:1px solid color-mix(in srgb,var(--surface) 60%,var(--line))!important;
+    backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 10px 30px rgba(0,0,0,.06)!important}
+  /* fenêtre « Note explicative » : la page derrière est floutée */
+  #modal:not(.hidden){backdrop-filter:blur(6px) saturate(120%);-webkit-backdrop-filter:blur(6px) saturate(120%)}
+}
+@media (prefers-reduced-transparency:reduce){#splash.cv .cv-row,#home .h-axes,html body .hero .lnk{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}

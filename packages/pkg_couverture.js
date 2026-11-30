@@ -28,12 +28,13 @@ function splashInit(){
       else if (v.length === 1 && !v[0]._dy && (e.typ === v[0].typ || prio.includes(v[0]))) { e._dy = 56; big.push(e); }
     });
     big.splice(8); big.sort((a, b) => a._f - b._f);
+    if ($("#h-foot-t")) $("#h-foot-t").textContent = `Tracé en fond : rapport entre décès hebdomadaires observés et attendus, France métropolitaine, ${PERIODE}${PROV} (Insee).`;
     if ($("#cv-per")) $("#cv-per").textContent = `${M.debut.slice(0, 4)} → ${AN_FIN}${AN_FIN > AN_OFF ? " (provisoire)" : ""}`;
     $("#cv-mks").innerHTML = big.map(e => {
       const f = e._f, i = Math.round(f * (n - 1)), ax = f < .1 ? 12 : f > .9 ? 88 : 50;   // bords : l'étiquette s'ancre vers l'intérieur
       const yv = Math.max(lo, Math.min(hi, Math.max(...r.slice(Math.max(0, i - 3), i + 4))));
       return `<div class="cv-mk" style="left:${(100 * f).toFixed(2)}%;top:${(100 * (1 - (yv - lo) / (hi - lo))).toFixed(1)}%;--c:${C[e.typ] || C.accent};transition-delay:${Math.round(delay + f * tr)}ms;--ax:-${ax}%;--ix:${ax}%;--dy:${e._dy}px">
-        <b>${e.lab}</b><span>${nf(e.t100k, 0)} pour 100 000 · ${nf(e.exces)} décès</span><em></em><i></i></div>`; }).join("");
+        <b>${e.lab}</b><span title="${nf(e.exces)} décès en excès">${nf(e.t100k, 0)} pour 100 000</span><em></em><i></i></div>`; }).join("");
     $("#cv-years").innerHTML = [1968, 1980, 1990, 2000, 2010, 2020, AN_FIN].map(a => `<span>${a}</span>`).join("");
   }
 
