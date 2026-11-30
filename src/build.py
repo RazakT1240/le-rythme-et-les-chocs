@@ -156,6 +156,7 @@ manque = [m["nom"] for m in equipe if m.get("provisoire") or not (m.get("role") 
 print(f"   équipe : {len(equipe)} fiches" + (f" (à compléter : {', '.join(manque)})" if manque else ""))
 print(f"   photos intégrées : {len(photos)} ({sum(len(p['src']) for p in photos.values()) * 3 / 4 / 1e6:.2f} Mo)")
 html = html.replace("/*__DRSN__*/", (H / "drsn.js").read_text(encoding="utf-8"))
+out.parent.mkdir(parents=True, exist_ok=True)   # dist/ n est pas versionné : on le crée sur un clone neuf
 out.write_text(html, encoding="utf-8")
 print("   documents embarqués :", ", ".join(f"{k} {len(v) * 3 / 4 / 1e6:.2f} Mo" for k, v in docs.items()) or "aucun")
 print(f"{out.name} : {out.stat().st_size / 1e6:.2f} Mo (dont Plotly {len(plotly) / 1e6:.2f} Mo, carte "
