@@ -1,13 +1,36 @@
 # Le rythme et les chocs — ACTUAVIZ DRS
 
 Challenge Data Visualisation en Actuariat 2026 (Institut des actuaires).
-Équipe : Serges, Deselie, Razak, Nils.
+Équipe Systole : Deselie, Razak, Serges, Nils.
 
 Tableau de bord HTML **autonome** (un seul fichier, hors ligne) sur la saisonnalité et les chocs de la
 mortalité journalière en France, lus par un assureur. Version 4 : reconstruite à partir du projet de
 Serges (v3) et des données corrigées du projet `mortality-challenge`.
 
-## Construire
+## Démarrer sur sa machine (membres de l'équipe)
+
+Les données ne sont pas dans le code : elles sont jointes, en zip, à la Release
+[« Données de travail »](https://github.com/RazakT1240/le-rythme-et-les-chocs/releases/tag/donnees-2026-11-30) du dépôt privé.
+
+1. Cloner le dépôt : `git clone https://github.com/RazakT1240/le-rythme-et-les-chocs.git`
+2. Télécharger `donnees_le_rythme_et_les_chocs.zip` depuis la Release et le **décompresser à la racine du dépôt** :
+   on obtient `data/entree/` (données d'entrée) et `build/data.json` (tous les chiffres déjà calculés).
+3. Installer Python 3.11 ou plus (Anaconda conseillé) puis : `pip install -r requirements.txt`
+4. Selon ce que l'on veut faire :
+
+| Je veux… | Je lance |
+| --- | --- |
+| modifier les pages, les textes, le design | `python src/build.py` (utilise `build/data.json`, quelques secondes) |
+| refaire ou changer les calculs | `python src/analyse.py` puis `python src/build.py` (quelques minutes) |
+| vérifier que rien n'est cassé | `python -m pytest -q` |
+
+Le tableau de bord sort dans `dist/Systole_le_rythme_et_les_chocs.html` : double-cliquer pour l'ouvrir.
+Sous Windows, lancer les commandes avec `PYTHONUTF8=1` (ou `set PYTHONUTF8=1` avant).
+
+`scripts/preparer_donnees.py` n'est utile que pour reconstruire `data/entree/` depuis les projets d'origine
+(`mortality-challenge`, tables du projet PMT) : avec le zip, on peut s'en passer.
+
+## Construire (chaîne complète)
 
 ```powershell
 pip install -r requirements.txt
@@ -42,7 +65,7 @@ pouls_de_la_france/
 
 | Dossier hors code | Contenu |
 | --- | --- |
-| `data/` | données d'entrée — non versionnées, jamais déposées |
+| `data/` | données d'entrée — non versionnées ; pour l'équipe, zip joint à une Release ; jamais déposées au jury |
 | `build/` | fichiers intermédiaires (`data.json`, journaux) |
 | `dist/` | le livrable HTML |
 | `docs/` | rapport sur les données, note de reprise, scripts des PDF |
