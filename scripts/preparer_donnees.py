@@ -46,9 +46,14 @@ DELAI_CONSOLIDATION = 21              # jours : les derniers jours publiés sont
 
 
 def copier_serges() -> None:
+    # les températures de l'année en cours (scripts/temperatures_recentes.py) sont écrites dans data/entree :
+    # on les garde de côté pendant la reconstruction du dossier, sinon elles ne parviendraient jamais à l'analyse
+    garder = {p.name: p.read_bytes() for p in OUT.glob("temperature_*_recentes.csv")} if OUT.exists() else {}
     if OUT.exists():
         shutil.rmtree(OUT)
     shutil.copytree(EXT, OUT, ignore=shutil.ignore_patterns("temperature_*.csv", "deces_detail", "RAPPORT_COLLECTE.txt"))
+    for nom, contenu in garder.items():
+        (OUT / nom).write_bytes(contenu)
     print(f"copié depuis data/externe : {sorted(p.name for p in OUT.iterdir())}")
 
 
