@@ -30,6 +30,37 @@ Sous Windows, lancer les commandes avec `PYTHONUTF8=1` (ou `set PYTHONUTF8=1` av
 `scripts/preparer_donnees.py` n'est utile que pour reconstruire `data/entree/` depuis les projets d'origine
 (`mortality-challenge`, tables du projet PMT) : avec le zip, on peut s'en passer.
 
+## Travailler à plusieurs (et pouvoir revenir en arrière)
+
+**La branche `main` est la version de référence : elle marche toujours.** Personne n'y pousse directement ;
+tout passe par une Pull Request (la branche est protégée sur GitHub).
+
+1. Repartir de la dernière version : `git switch main` puis `git pull`
+2. Créer sa branche, une par tâche : `git switch -c prenom/ce-que-je-fais` (ex. `razak/titres-synthese`)
+3. Travailler par petites étapes et commiter souvent, avec un message clair :
+   `git add .` puis `git commit -m "synthese : titres plus courts"`
+4. Vérifier que rien n'est cassé : `python -m pytest -q` (et ouvrir `dist/DSR_le_rythme_et_les_chocs.html`)
+5. Pousser sa branche : `git push -u origin prenom/ce-que-je-fais`, puis ouvrir une **Pull Request** sur GitHub
+6. Un camarade relit ; on fusionne dans `main` quand c'est bon.
+
+### Revenir en arrière
+
+| Situation | Commande |
+| --- | --- |
+| J'ai cassé un fichier, pas encore commité | `git restore chemin/du/fichier` |
+| Un commit déjà poussé était une erreur | `git revert <numéro du commit>` (crée un commit inverse ; rien n'est effacé) |
+| Une Pull Request fusionnée casse quelque chose | bouton **Revert** sur la Pull Request, dans GitHub |
+| Repartir d'une version qui marchait | `git switch -c reparation stable-30-nov` (un jalon) |
+
+`git log --oneline` liste les commits et leur numéro ; `git tag` liste les jalons.
+**Jamais** de `git reset --hard` ni de `git push --force` sur `main` : on annule, on n'efface pas.
+
+Avant chaque étape importante (version publiée, envoi au jury), on pose un jalon :
+`git tag stable-<date>` puis `git push origin stable-<date>`.
+
+Sans ligne de commande : **GitHub Desktop** fait tout cela avec des boutons (onglet *History*, clic droit
+sur un commit → *Revert changes in commit* ; création de branche et Pull Request en un clic).
+
 ## Construire (chaîne complète)
 
 ```powershell
