@@ -1,4 +1,4 @@
-# CLAUDE.md — « Le pouls de la France » (ACTUAVIZ DRS)
+# CLAUDE.md — « Le rythme et les chocs » (ACTUAVIZ DRS ; ancien titre « Le pouls de la France », dossier pouls_de_la_france)
 
 > Lu à chaque session. À lire avant toute modification, avec `docs/REPRISE.md` (état du travail) et
 > `docs/DECISIONS.md` (choix déjà faits). Les règles G* reprennent celles du projet « Risque routier »
@@ -22,7 +22,7 @@ python src/analyse.py                # build/data.json (tous les chiffres)
 python scripts/recuperer_photos.py   # assets/photos (une fois)
 python scripts/unslop_patch.py       # assets/css/unslop.css
 python scripts/marque_patch.py       # assets/css/marque.css
-python src/build.py                  # dist/Systole_le_pouls_de_la_France.html
+python src/build.py                  # dist/Systole_le_rythme_et_les_chocs.html
 python -m pytest -q                  # garde-fous (section 5)
 ```
 Python : `C:/Users/user/anaconda3/python.exe`, avec `PYTHONUTF8=1`. Aperçu : config `livrable` de `..\.claude\launch.json`.

@@ -14,5 +14,5 @@ const bandeauLogos = (cls = "") => (LOGOS.institut || LOGOS.ubo) ? `<div class="
   document.querySelectorAll("[data-marque]").forEach(e => e.textContent = MARQUE.nom);
   document.querySelectorAll("[data-marque-base]").forEach(e => e.textContent = MARQUE.base);
   ["mk0", "mk1", "mk2", "mk3"].forEach(id => { const e = document.getElementById(id); if (e) e.innerHTML = logoSVG(); });
-  document.title = "Le pouls de la France · " + MARQUE.nom;
+  document.title = traduireTexte("Le rythme et les chocs") + " · " + MARQUE.nom;
 })();

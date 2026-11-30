@@ -2,7 +2,7 @@
 function printFront(){
   const c03 = EPS.find(e => e.lab === "Canicule d'août 2003"), today = new Date().toLocaleDateString("fr-FR", {day:"numeric", month:"long", year:"numeric"});
   $("#print-cover").innerHTML = `<div class="pk">Challenge Data Visualisation en Actuariat 2026 · Institut des Actuaires</div>
-    <h1>Le pouls de la <em>France</em></h1>
+    <h1>Le rythme <em>et les chocs</em></h1>
     <p class="pq">La mortalité française suit un rythme prévisible, brisé par des chocs : pourquoi ces chocs surviennent-ils, qui frappent-ils, et que coûtent-ils à la société, aux assureurs et au régulateur&nbsp;?</p>
     <div class="pt"><b>${MARQUE.nom}</b> : Deselie, Razak, Serges, Nils</div>
     <div class="pfig">${[[nf(M.total/1e6, 1) + " M", `décès quotidiens analysés, ${PERIODE}${PROV}`], [nf(M.n_ep), "chocs détectés"],

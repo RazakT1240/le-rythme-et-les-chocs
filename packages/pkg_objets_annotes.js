@@ -63,7 +63,7 @@ const dateFR_ = s => { const [a, m] = s.split("-"); return ["janv.", "févr.", "
 const oaEp = t => EPS.filter(e => e.typ === t).sort((a, b) => b.t100k - a.t100k);   // classés en taux (G5)
 const oaHebdo = (d0, d1) => { const W = (D.B || {}).weekly; if (!W) return null;
   const ys = W.t.map((t, i) => t >= d0 && t <= d1 ? W.obs[i] : null).filter(v => v != null); return ys.length > 3 ? ys : null; };
-// le cœur : le pouls de la France (synthèse)
+// le cœur : le rythme et les chocs (synthèse)
 function coeurAnnote(){
   if (!PHOTOS.coeur3d || !ok("A") || !ok("B")) return "";
   const A = D.A.k, B = D.B.k, h = oaEp("chaleur")[0], cv = oaEp("covid"), cvt = cv.reduce((s, e) => s + e.exces, 0);
@@ -83,7 +83,7 @@ function coeurAnnote(){
        {ax:.3, ay:.58, cote:"g", ty:.40, val:`${nf(B.part_hiver, 0)} %`, lab:"de l'excès vient des épidémies d'hiver", col:C.hiver},
        {ax:.6, ay:.32, cote:"d", ty:.30, val:h ? `${nf(h.t100k, 0)} / 100 000` : "—", lab:h ? `décès en excès :<i> ${oaLib(h.lab)} (${nf(h.exces)} décès)</i>` : "Donnée indisponible", col:C.chaleur},
        {ax:.78, ay:.62, cote:"d", ty:.66, val:nf(cvt), lab:`décès en excès en ${cv.length} vagues de Covid-19`, col:C.covid}]}];
-  return objetAnnote({id:"oa-coeur", titre:"Le pouls de la France", sous:`${nf(M.total)} décès quotidiens lus comme un électrocardiogramme, ${PERIODE}${PROV}`, jeux});
+  return objetAnnote({id:"oa-coeur", titre:"Le rythme et les chocs", sous:`${nf(M.total)} décès quotidiens lus comme un électrocardiogramme, ${PERIODE}${PROV}`, jeux});
 }
 // le virus : Covid-19 et grippe (page Chocs)
 function virusAnnote(){

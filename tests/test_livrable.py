@@ -14,7 +14,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "build" / "data.json"
-DIST = ROOT / "dist" / "Systole_le_pouls_de_la_France.html"
+DIST = ROOT / "dist" / "Systole_le_rythme_et_les_chocs.html"
 JS = sorted((ROOT / "pages").glob("*.js")) + sorted((ROOT / "packages").glob("*.js"))
 NODE = shutil.which("node")
 

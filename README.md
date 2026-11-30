@@ -1,4 +1,4 @@
-# Le pouls de la France — ACTUAVIZ DRS
+# Le rythme et les chocs — ACTUAVIZ DRS
 
 Challenge Data Visualisation en Actuariat 2026 (Institut des actuaires).
 Équipe : Serges, Deselie, Razak, Nils.
@@ -16,7 +16,7 @@ python src/analyse.py                # calculs -> build/data.json
 python scripts/recuperer_photos.py   # photos libres (Wikimedia Commons) -> assets/photos (une fois)
 python scripts/unslop_patch.py       # assets/css/unslop.css
 python scripts/marque_patch.py       # assets/css/marque.css (bandeau bordeaux)
-python src/build.py                  # assemblage -> dist/Systole_le_pouls_de_la_France.html
+python src/build.py                  # assemblage -> dist/Systole_le_rythme_et_les_chocs.html
 ```
 
 ## Organisation du code

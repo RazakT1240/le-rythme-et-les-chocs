@@ -143,7 +143,7 @@ SORTIE.write_text("\n".join(couche) + "\n", encoding="utf-8")
 # 4. Textes : un seul titre de produit, plus de citation décorative, un bouton qui dit ce qu'il fait
 rep = [
     ('<div class="sp-kick">Thème de l\'étude</div>\n    <h1 class="sp-title">Gestion du risque de <em>mortalité journalière</em></h1>',
-     '<h1 class="sp-title">Le pouls de la France</h1>'),
+     '<h1 class="sp-title">Le rythme et les chocs</h1>'),
     ('<p class="sp-sub">Analyse des chocs de mortalité en France, 1968-2025 : causes, populations exposées, coûts et capital de solvabilité</p>',
      '<p class="sp-sub">58 ans de décès quotidiens lus par un assureur : ce qui revient chaque hiver, et ce qui coûte quand le rythme casse</p>'),
     ('    <p class="sp-fil">«&nbsp;Le rythme se tarife, les chocs se provisionnent, la chaleur doit entrer dans nos&nbsp;modèles.&nbsp;»</p>\n', ''),
