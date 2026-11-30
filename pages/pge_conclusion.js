@@ -13,12 +13,15 @@ RENDER.conclusion = () => {
   <h3 style="margin:26px 0 12px;font-family:var(--serif);font-weight:400;font-size:24px">Recommandations</h3>
   <div class="who">
     <div class="card rv"><h3>${icon("landmark")}Société et pouvoirs publics</h3>${li(["Cibler l'alerte canicule sur les 85 ans et plus et les grandes villes denses (Effet moisson, Été) ; le niveau de vie du département n'y change rien (Niveau de vie).", "Traiter l'hiver comme un risque majeur : vaccination, capacités hospitalières (Chocs et causes).", "Suivre la mortalité quotidienne en temps réel avec la référence proposée."])}</div>
-    <div class="card rv"><h3>${icon("shield")}Assureurs</h3>${li(["Saisonnaliser tarification et provisions (Rythme saisonnier).", "Scénario ORSA « 2003 en 2026 » couplé à un choc de frais de santé ; choc persistant sur trois ans (Solvabilité II, Santé).", "Mesurer la concentration géographique des portefeuilles ; tarifer l'automobile à l'usage (Territoires, Route)."])}</div>
-    <div class="card rv"><h3>${icon("scale")}Régulateur</h3>${li(["Compléter le choc instantané de 0,15 pt par un choc pluriannuel.",
+    <div class="card rv"><h3>${icon("shield")}Assureurs</h3>${li(["Saisonnaliser tarification et provisions (Rythme saisonnier).", "Scénario ORSA « 2003 en 2026 » couplé à un choc de frais de santé ; choc persistant sur trois ans ; pandémie sévère de type 1918 (Solvabilité II, Santé).", "Mesurer la concentration géographique des portefeuilles ; tarifer l'automobile à l'usage (Territoires, Route)."])}</div>
+    <div class="card rv"><h3>${icon("scale")}Régulateur</h3>${li([I.g1918 && I.g1918.pt > I.seuil ? "Garder le choc catastrophe de 0,15 pt : aucun choc depuis 1968 ne l'atteint, mais une pandémie de type 1918 le dépasserait." : "Le choc catastrophe de 0,15 pt couvre les chocs observés, grippe de 1918 comprise.",
+    "Le choc de mortalité de +15 % couvre une pandémie longue comme le Covid-19 : un modèle interne doit garder les deux chocs, ponctuel et durable.",
       I.catnat && I.catnat.p < .05 && I.catnat.rho > 0 ? "Réexaminer la corrélation vie / non-vie nulle : sécheresse et surmortalité vont de pair." : "La corrélation vie / non-vie nulle tient au niveau national annuel ; la tester sur des portefeuilles régionaux.",
       "Intégrer la température dans les scénarios de stress de mortalité."])}</div>
   </div>
-  <div class="card rv mt"><h3>Limites et prolongements</h3>${li(["La base Insee du concours est nationale, sans âge ni cause : l'âge et la géographie viennent du fichier des décès (2015-2025) et des estimations de population.",
+  <div class="card rv mt"><h3>Limites et prolongements</h3>${li(["La base Insee du concours est nationale, sans âge ni cause : l'âge et la géographie viennent du fichier des décès (1990-2025 pour la tendance, 2015-2025 pour les âges des chocs) et des estimations de population.",
+    "La pire année sur 200 repose sur 58 ans de chocs : son intervalle est large, et aucune pandémie de type 1918 n'y figure.",
+    "Les intervalles statistiques de la référence sont trop étroits : c'est le seuil d'excès minimal (+6 %) qui décide en pratique d'un choc (voir Méthodologie).",
     "Les effets du Plan canicule sont observationnels : d'autres changements coïncident avec 2004.", "Les décès départementaux sont comptés au lieu de décès, et non de domicile.",
     "La dépense de santé est nationale et annuelle : le lien avec la mortalité est établi par les écarts à la tendance, pas par un modèle causal.",
     "Prolongements : causes médicales de décès (CépiDc), mortalité par catégorie sociale, projections climatiques des vagues de chaleur."])}</div>

@@ -87,7 +87,7 @@ const DRSN = (() => {
     {c:"def", k:["quasi-poisson","quasi poisson","poisson","glm","modele lineaire generalise","surdispersion"], t:"Modèle quasi-Poisson", p:"methodo",
      a:() => `Modèle linéaire généralisé pour des comptages (ici les décès quotidiens) avec lien log. « Quasi » : la variance est autorisée à dépasser la moyenne (<b>surdispersion</b>, φ = ${n2(g(() => M.phi, 0))} ici), ce qui élargit honnêtement les intervalles de confiance.`},
     {c:"def", k:["z-score","zscore","ecart type","z7","seuil de detection"], t:"Score Z de détection", p:"chocs",
-     a:() => `Écart entre observé et attendu, divisé par l'écart-type attendu. Un choc est détecté quand ce score dépasse 3 (et l'excès 6 %) pendant au moins 5 jours.`},
+     a:() => `Écart entre observé et attendu, divisé par l'écart-type attendu. Un choc est détecté quand les décès dépassent l'attendu d'au moins 6 % et que ce score dépasse 3, pendant au moins 5 jours. Le seuil de 6 % est le plus exigeant des deux : c'est lui qui décide en pratique.`},
     {c:"def", k:["dlnm","retards distribues","distributed lag","modele a retards","lag"], t:"DLNM (modèle à retards distribués non linéaires)", p:"chocs",
      a:() => `Modèle qui décrit l'effet d'une exposition (la température) à la fois selon son <b>intensité</b> (non linéaire : courbe en U) et selon le <b>délai</b> (effet le jour même et les jours suivants). Ici : 0 à 5 jours en été, 0 à 21 jours en hiver.`},
     {c:"def", k:["risque relatif","rr","multiplie le risque"], t:"Risque relatif", p:"chocs",

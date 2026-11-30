@@ -1338,6 +1338,9 @@ def axe_M():
         ev_list.insert(0, dict(lab="Covid-19 cumulé 2020-2022", typ="covid", x=r(1000 * I["cum"]["pt"], 1)))
     if I.get("c03"):
         ev_list.insert(1, dict(lab="Canicule d'août 2003", typ="chaleur", x=r(1000 * I["c03"]["pt"], 1)))
+    if I.get("g1918"):
+        # pandémie de type 1918, rejouée en proportion sur la mortalité récente (majorant : décès de guerre inclus)
+        ev_list.insert(1, dict(lab="Grippe de 1918 rejouée (majorant)", typ="hiver", x=r(1000 * I["g1918"]["pt"], 1)))
     seen, evs = set(), []
     for e in ev_list:
         if e["lab"] not in seen:

@@ -126,8 +126,9 @@ function bouclierAnnote(){
     jeux:[{nom:"Choc ponctuel", media:oaImg("obj_eclair", "Un éclair", 74, true) || bouclier3d(col), ecg:{lab:"Charge annuelle simulée des chocs (densité)", val:`VaR ${nf(g.var995, 0)} / 100 000`, ys:g.hist.y.slice(0, 45), col},
         tags:[oaT(.52, .1, "g", .06, nf(I.deces_choc), `décès couverts par le choc de ${nf(I.seuil, 2)} pt (population ${AN_OFF})`, col),
           oaT(.46, .5, "g", .36, `${nf(100 * I.c03.pt / I.seuil, 0)} %`, "du choc réglementaire : la canicule de 2003", C.chaleur),
-          oaT(.58, .32, "d", .08, `${nf(g.rp_sii)} ans`, "période de retour d'un choc aussi fort que le choc réglementaire", col),
-          oaT(.5, .86, "d", .5, nf(g.var995, 0), `décès pour 100 000 : VaR 99,5 % du modèle collectif (IC ${nf(g.var_lo, 0)}-${nf(g.var_hi, 0)})`, C.ink2)]},
+          I.g1918 ? oaT(.58, .32, "d", .08, `${nf(I.g1918.pt, 2)} pt`, `grippe de 1918 rejouée aujourd'hui : ${I.g1918.pt > I.seuil ? "au-dessus" : "en dessous"} du choc réglementaire`, C.hiver)
+            : oaT(.58, .32, "d", .08, `${nf(g.rp_sii)} ans`, "période de retour d'un choc aussi fort que le choc réglementaire", col),
+          oaT(.5, .86, "d", .5, nf(g.var995, 0), `décès pour 100 000 la pire année sur 200 (VaR 99,5 %), incertaine : ${nf(g.var_lo, 0)} à ${nf(g.var_hi, 0)}`, C.ink2)].filter(Boolean)},
       {nom:"Choc qui dure", media:oaImg("obj_coffre", "Un coffre-fort", 96) || bouclier3d(col), ecg:ys && {lab:"Décès par semaine, 2020-2022", val:`${nf(cu.ex)} en excès`, ys, col:C.covid},
         tags:[oaT(.32, .17, "g", .06, `${nf(cu.pt_max_an, 3)} pt`, "pire année du Covid-19, sous le choc annuel", C.covid),
           oaT(.3, .45, "g", .36, `${nf(cu.pt, 3)} pt`, `cumul 2020-2022 : ${cu.pt > I.seuil ? "au-dessus" : "en dessous"} du choc réglementaire`, C.covid),
@@ -211,11 +212,12 @@ function marteauAnnote(){
         oaT(.62, .2, "g", .06, `${nf(I.seuil, 2)} pt`, "choc catastrophe annuel de la formule standard", C.ink2),
         oaT(.25, .55, "g", .4, `${nf(I.cum.pt, 3)} pt`, `Covid-19 cumulé sur trois ans : ${I.cum.pt > I.seuil ? "au-dessus" : "en dessous"} du choc catastrophe, mais sous le choc de mortalité (+${nf(I.mort15 ? I.mort15.pct : 0, 0)} % des taux)`, C.covid),
         oaT(.62, .42, "d", .08, `ρ = ${nf(I.catnat ? I.catnat.rho_mort ?? I.catnat.rho ?? 0 : 0, 2)}`, "sécheresse et surmortalité d'été, année par année", C.hiver),
-        E ? oaT(.62, .78, "d", .5, nf(E.exces), `décès en excès : ${E.lab} (provisoire)`, C.chaleur) : null].filter(Boolean)},
+        I.g1918 ? oaT(.62, .78, "d", .5, `${nf(I.g1918.pt, 2)} pt`, `pandémie de type 1918 rejouée : ${I.g1918.pt > I.seuil ? "au-dessus" : "en dessous"} du choc catastrophe`, C.hiver)
+          : E ? oaT(.62, .78, "d", .5, nf(E.exces), `décès en excès : ${E.lab} (provisoire)`, C.chaleur) : null].filter(Boolean)},
       {nom:"Assureurs", media:oaImg("obj_parapluie", "Un parapluie", 66, true) || img, tags:[
         oaT(.55, .12, "g", .06, `× ${nf(A.k.amp, 2)}`, "écart entre le mois le plus chargé et le plus calme : saisonnaliser", col),
         H && H.temp ? oaT(.25, .5, "g", .4, `−${nf(H.temp.reduc, 0)} %`, "effet d'un degré de chaleur depuis le Plan canicule : la prévention paie", C.ok) : null,
-        oaT(.78, .38, "d", .08, `${nf(I.gpd.var995, 0)}`, "décès pour 100 000 : VaR 99,5 % des chocs", C.ink2),
+        oaT(.78, .38, "d", .08, `${nf(I.gpd.var995, 0)}`, `décès pour 100 000 la pire année sur 200, incertaine (${nf(I.gpd.var_lo, 0)} à ${nf(I.gpd.var_hi, 0)})`, C.ink2),
         E ? oaT(.6, .82, "d", .5, `+${nf(E.pic, 0)} %`, `pic de décès de l'été ${E.ete.an} : la chaleur dans les scénarios`, C.chaleur) : null].filter(Boolean)}]});
 }
 // les quatre saisons : médaillons et part des décès de l'année

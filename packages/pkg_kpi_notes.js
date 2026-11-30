@@ -52,7 +52,7 @@ const KN = {
     {lire:"Décès qu'ajouterait le choc catastrophe de la formule standard, appliqué à la population de 2025.",
      assur:"L'ordre de grandeur que la formule standard demande de supporter en une année."},
     {lire:"Pire charge annuelle sur deux cents ans, d'après le modèle collectif ajusté sur les chocs observés.",
-     assur:"À comparer au choc réglementaire pour juger de sa prudence."},
+     assur:"À comparer au choc réglementaire, en gardant en tête son intervalle large : 58 ans de chocs, sans pandémie de type 1918, ne suffisent pas à la fixer."},
     {lire:"Excès de décès de la pire année Covid, exprimé en points de taux de mortalité.",
      assur:"Un choc qui dure se mesure année par année : il relève du risque de mortalité, pas du choc catastrophe."},
     {lire:"Canicule d'intensité 2003 appliquée à la population de 2026, plus âgée.",

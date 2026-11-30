@@ -414,7 +414,7 @@ const NOTES = {
     ["Lecture","Un facteur de 1,15 signifie 15 % de décès de plus que la moyenne de l'année ce jour-là. Le calendrier colore chaque mois : rouge au-dessus de la moyenne, bleu en dessous."]]],
   chocs:["Chocs et causes", [["Question","Quand la mortalité s'écarte-t-elle durablement de la référence, et à quoi attribuer ces écarts ?"],
     ["Données","Décès quotidiens Insee, incidence grippale (Réseau Sentinelles), température quotidienne nationale (ERA5)."],
-    ["Modèles","Détection : au moins 5 jours au-dessus de l'attendu de plus de 3 écarts-types et de 6 %. Attribution : modèle à retards distribués non linéaires (DLNM) pour la température, retards de la grippe, indicatrices des vagues de Covid-19. Régimes : chaîne de Markov cachée à 3 états."],
+    ["Modèles","Détection : un choc, ce sont au moins 5 jours où les décès dépassent l'attendu d'au moins 6 % (c'est ce seuil qui décide en pratique) et de plus de 3 écarts-types. Attribution : modèle à retards distribués non linéaires (DLNM) pour la température, retards de la grippe, indicatrices des vagues de Covid-19. Régimes : chaîne de Markov cachée à 3 états."],
     ["Lecture","Les barres empilées répartissent l'excès de chaque année entre ses causes ; la courbe en U donne le risque relatif selon la température."]]],
   signature:["Signature des chocs", [["Question","Tous les chocs se ressemblent-ils ? La forme d'un épisode trahit-elle sa cause ?"],
     ["Données","Les épisodes détectés à l'onglet « Chocs et causes »."],

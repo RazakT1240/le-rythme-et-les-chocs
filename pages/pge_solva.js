@@ -1,7 +1,8 @@
 // ================================================================ I. SOLVABILITÉ II
 RENDER.solva = () => {
   const I = D.I;
-  app("solva", head("solva", "Aucun choc observé n'atteint le choc catastrophe annuel ; ce qui dure relève du risque de mortalité", "Solvabilité II, modèle collectif des chocs, scénario ORSA « canicule 2003 en 2026 » et lien vie / non-vie."));
+  app("solva", head("solva", ok("I") && I.g1918 && I.g1918.pt > I.seuil && I.top[0].pt < I.seuil ? "Depuis 1968, aucun choc n'atteint le choc catastrophe ; une pandémie comme celle de 1918 le dépasserait"
+    : "Aucun choc observé n'atteint le choc catastrophe annuel ; ce qui dure relève du risque de mortalité", "Solvabilité II, modèle collectif des chocs, scénario ORSA « canicule 2003 en 2026 » et lien vie / non-vie."));
   if (!ok("I")){ app("solva", `<div id="i-x"></div>`); miss("i-x"); return; }
   const g = I.gpd, O = I.orsa;
   app("solva", kpis([[nf(I.deces_choc), "décès représentés par le choc SII de 0,15 pt (population 2025)"], [nf(g.var995, 0), `décès pour 100 000 la pire année sur 200 (VaR 99,5 %), intervalle à ${nf(g.niv_ic, 0)} % : ${nf(g.var_lo, 0)} à ${nf(g.var_hi, 0)}`],
