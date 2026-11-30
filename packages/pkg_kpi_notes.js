@@ -57,6 +57,15 @@ const KN = {
      assur:"Un choc qui dure se mesure année par année : il relève du risque de mortalité, pas du choc catastrophe."},
     {lire:"Canicule d'intensité 2003 appliquée à la population de 2026, plus âgée.",
      assur:"Le vieillissement suffit à alourdir le même choc."}],
+  tables: () => [
+    {lire:"Décès réellement observés, rapportés à ceux que prévoit la table pour la même population (même âge, même sexe).",
+     assur:"Sous cent, la table surestime la mortalité : prudente pour un contrat décès, la marge grandit chaque année."},
+    {lire:"Même mesure pour les femmes, avec la table TF 00-02.",
+     assur:"L'écart diffère selon le sexe : une table par sexe, ou un abattement par sexe."},
+    {lire:"Décès observés en % de la table des rentes, qui suppose des rentiers en meilleure santé et des progrès futurs.",
+     assur:"Au-dessus de cent, c'est attendu ; c'est le resserrement de l'écart qui signale le risque de longévité."},
+    {lire:"Hausse des décès de 2020 par rapport à 2019, mesurée en % de la table.",
+     assur:"Le Covid reste loin du choc de mortalité réglementaire : le choc de Solvabilité II couvre largement cette pandémie."}],
   // approfondissements : même verso, mêmes règles
   signature: () => [
     {lire:"Nombre de groupes que le modèle de mélange retient de lui-même, en arbitrant entre précision et simplicité (critère BIC).",

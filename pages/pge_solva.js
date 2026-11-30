@@ -18,7 +18,7 @@ RENDER.solva = () => {
     <div class="card rv mt assures"><h3>Des Français aux assurés : ce que ces chiffres ne disent pas</h3>
       <p class="s">Toute cette étude porte sur la population générale. Un portefeuille d'assurés en diffère, et l'actuaire doit corriger avant d'utiliser nos résultats.</p>
       <ul class="lst">
-        <li><b>Les assurés meurent moins.</b> Sélection médicale à l'adhésion, revenus plus élevés : les assureurs appliquent des abattements aux tables réglementaires (TH/TF 00-02 en décès, TGH05/TGF05 en rentes) ou bâtissent leurs propres tables d'expérience.</li>
+        <li><b>Les assurés meurent moins.</b> Sélection médicale à l'adhésion, revenus plus élevés : les assureurs appliquent des abattements aux tables réglementaires (TH/TF 00-02 en décès, TGH05/TGF05 en rentes) ou bâtissent leurs propres tables d'expérience. Comparaison chiffrée à la page <a href="#" onclick="go('tables');return false">Tables réglementaires</a>.</li>
         <li><b>Les chocs ne les frappent pas de la même façon.</b> Un choc concentré sur les très grands âges pèse peu sur un contrat emprunteur et beaucoup sur un contrat obsèques (voir le simulateur, qui en tient compte par âge).</li>
         <li><b>Le risque de base.</b> Un portefeuille régional ou social s'écarte de la moyenne nationale (voir Territoires et Niveau de vie).</li>
         <li><b>Comment s'en servir.</b> Reprendre nos écarts <b>relatifs</b> (en % de l'attendu, par âge) et les appliquer à la mortalité attendue du portefeuille, plutôt que nos niveaux.</li></ul></div><div class="mt">` +

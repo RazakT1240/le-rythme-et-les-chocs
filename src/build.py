@@ -61,7 +61,7 @@ out = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "dist" / "Systole_le_ry
 CSS = ["style", "unslop", "marque", "couverture", "accueil", "composants"]                       # assets/css/*.css, dans cet ordre (les couches l'emportent)
 PACKAGES_DEBUT = ["pkg_socle", "pkg_i18n", "pkg_identite", "pkg_graphiques", "pkg_couverture", "pkg_kpi_notes", "pkg_menu_graphiques", "pkg_navigation", "pkg_periode", "pkg_carte", "pkg_objets3d","pkg_objets_annotes"]          # packages/ : outils communs (icônes, navigation, cartes, graphiques)
 PAGES = ["intro", "synthese", "tendance", "rythme", "chocs", "signature", "moisson", "recurrence", "ete", "plan",
-         "territoires", "solva", "niveau", "catnat", "risque", "sante", "route", "methodo", "conclusion", "equipe"]   # pages/pge_*.js
+         "territoires", "solva", "tables", "niveau", "catnat", "risque", "sante", "route", "methodo", "conclusion", "equipe"]   # pages/pge_*.js
 PACKAGES_FIN = ["pkg_rapport_pdf", "pkg_demarrage"]       # export PDF, puis démarrage de l'application
 
 

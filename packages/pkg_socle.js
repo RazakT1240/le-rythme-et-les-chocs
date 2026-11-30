@@ -85,7 +85,7 @@ const NAV = [
      {id:"moisson", t:"Effet moisson", ic:"hourglass", ax:"D", ap:true}, {id:"recurrence", t:"Rythme des chocs", ic:"repeat", ax:"E", ap:true}]},
   {g:"4. Qui, où, avec quoi", gc:"#357a57", ic:"map", items:[{id:"territoires", t:"Inégalités et territoires", ic:"pin", ax:"G"}, {id:"ete", t:"Déplacement vers l'été", ic:"thermo", ax:"F"},
      {id:"plan", t:"Plan canicule", ic:"shield", ax:"H", ap:true}, {id:"niveau", t:"Niveau de vie et pauvreté", ic:"euro", ax:"R", ap:true}, {id:"route", t:"Route et assurance auto", ic:"car", ax:"J", ap:true}]},
-  {g:"5. Ce que ça coûte, et à qui", gc:"#8f3a34", ic:"landmark", items:[{id:"solva", t:"Solvabilité II et ORSA", ic:"scale", ax:"I"}, {id:"risque", t:"Simulateur de risque", ic:"shield"},
+  {g:"5. Ce que ça coûte, et à qui", gc:"#8f3a34", ic:"landmark", items:[{id:"solva", t:"Solvabilité II et ORSA", ic:"scale", ax:"I"}, {id:"tables", t:"Tables réglementaires", ic:"sigma", ax:"TR", ap:true}, {id:"risque", t:"Simulateur de risque", ic:"shield"},
      {id:"catnat", t:"CatNat et non-vie", ic:"warn", ax:"N", ap:true}, {id:"sante", t:"Santé et coût sociétal", ic:"heart", ax:"S", ap:true}]},
   {sep:true},
   {id:"conclusion", t:"Recommandations", ic:"flag"},
@@ -94,7 +94,7 @@ const NAV = [
 const PAGES = NAV.flatMap(n => n.items ? n.items.map(i => Object.assign({grp:n.g, gc:n.gc}, i)) : (n.id ? [n] : []));
 const PARTS = [["Introduction",["intro"]],["Synthèse",["synthese"]],["Plus de décès, moins de risque",["tendance"]],["Le rythme",["rythme"]],
   ["Les chocs",["chocs","signature","moisson","recurrence"]],["Qui, où, avec quoi",["territoires","ete","plan","niveau","route"]],
-  ["Ce que ça coûte, et à qui",["solva","risque","catnat","sante"]],["Recommandations",["conclusion"]],["Annexe : méthodologie",["methodo"]],["L'équipe",["equipe"]]];
+  ["Ce que ça coûte, et à qui",["solva","tables","risque","catnat","sante"]],["Recommandations",["conclusion"]],["Annexe : méthodologie",["methodo"]],["L'équipe",["equipe"]]];
 const PART_OF = {}; PARTS.forEach(([t, ids], i) => ids.forEach((id, j) => PART_OF[id] = {n:i + 1, t, first:j === 0}));
 const PG = id => PAGES.find(p => p.id === id);
 const AXDESC = {tendance:"Décès en hausse, risque individuel en baisse", risque:"Portefeuille, capital, réassurance", rythme:"Saisonnalité, amplitude, calendrier", chocs:"Détection et attribution des causes", signature:"Typologie automatique des épisodes",

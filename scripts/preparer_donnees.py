@@ -138,6 +138,18 @@ def resultats_projet() -> None:
     print(f"résultats du projet copiés : {sorted(p.name for p in out.iterdir())}")
 
 
+def tables_reglementaires() -> None:
+    """Tables réglementaires françaises (arrêtés du 20 décembre 2005) : TH 00-02, TF 00-02 (décès, du moment),
+    TGH05, TGF05 (rentes, générationnelles). Copiées depuis le projet PMT de l'équipe ; jamais déposées."""
+    src = Path.home() / "Desktop" / "03_Projets" / "Actuariat" / "PMT" / "data"
+    dst = OUT / "tables_reglementaires"
+    dst.mkdir(parents=True, exist_ok=True)
+    for f in ("TH002.xlsx", "TF002.xlsx", "TGF05-TGH05.xls"):
+        if (src / f).exists():
+            shutil.copy2(src / f, dst / f)
+    print("tables réglementaires :", ", ".join(x.name for x in dst.iterdir()))
+
+
 def main() -> int:
     for p in (EXT,):
         if not p.exists():
@@ -149,6 +161,7 @@ def main() -> int:
     deces()
     deces_recents()
     resultats_projet()
+    tables_reglementaires()
     print(f"données d'entrée prêtes dans {OUT.relative_to(ROOT)}")
     return 0
 

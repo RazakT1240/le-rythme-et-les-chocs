@@ -1309,6 +1309,96 @@ def axe_Q():
     return out
 
 
+# =================================================================== TR. Tables réglementaires : la population face aux tables des assureurs
+# Rapport « décès observés / décès prévus par la table » (A/E), classe d'âge quinquennale par sexe : décès du fichier des
+# personnes décédées, exposition = population moyenne de l'année (Insee). TH/TF 00-02 : tables du moment (contrats décès) ;
+# TGH05/TGF05 : tables générationnelles (rentes viagères), lues pour l'année calendaire (génération = année - âge).
+def _lx_moment(f):
+    x = pd.read_excel(f, header=None)
+    a = pd.to_numeric(x.iloc[1:, 0], errors="coerce"); l = pd.to_numeric(x.iloc[1:, 1], errors="coerce")
+    return pd.Series(l.values, index=a.values).dropna().astype(float)
+
+
+def _tg(f, feuille):
+    x = pd.read_excel(f, sheet_name=feuille, header=None)
+    t = x.iloc[2:, 1:].apply(pd.to_numeric, errors="coerce")
+    t.index = pd.to_numeric(x.iloc[2:, 0]).astype(int).values
+    t.columns = pd.to_numeric(x.iloc[1, 1:]).astype(int).values
+    return t
+
+
+def _q_de_l(l):
+    q = 1 - l.shift(-1) / l
+    return q.where(l > 0).fillna(1.0).clip(0, 1)
+
+
+def _m_classes(q):
+    """taux central par classe de 5 ans (95 = 95-104 ans), moyenne des taux instantanés -ln(1-q) des âges simples
+    (âges non couverts par la table ignorés, ce qui rend le calcul possible pour les générations récentes de TG05)"""
+    q = q.reindex(range(0, 105)).where(lambda v: v < 1)
+    m = -np.log(1 - q)
+    cls = np.minimum(m.index // 5 * 5, 95)
+    return m.groupby(cls).mean()
+
+
+@axe("TR")
+def axe_TR():
+    R = D / "tables_reglementaires"
+    need(R / "TH002.xlsx", "table TH 00-02")
+    th, tf = _lx_moment(R / "TH002.xlsx"), _lx_moment(R / "TF002.xlsx")
+    tgh, tgf = _tg(R / "TGF05-TGH05.xls", "TGH05"), _tg(R / "TGF05-TGH05.xls", "TGF05")
+    m_mom = {"1": _m_classes(_q_de_l(th)), "2": _m_classes(_q_de_l(tf))}
+    def m_tg(tg, an):
+        q = pd.Series({x: (1 - tg.at[x + 1, an - x] / tg.at[x, an - x]) if (an - x) in tg.columns and x + 1 in tg.index and tg.at[x, an - x] > 0 else np.nan
+                       for x in range(0, 120)})
+        return _m_classes(q), q
+    dec = pd.read_csv(D / "deces_detail" / "deces_annee_departement_sexe_age.csv", sep=";", dtype={"dep": str, "sexe": str})
+    dec = dec[(dec.annee <= AN_COMPLET) & (dec.annee != 1997)]   # 1997 : fichier incomplet (comme la page Tendance)
+    dn = dec.groupby(["annee", "sexe", "age5"]).n.sum()
+    pp = POPD.groupby(["an", "sexe", "age5"])["pop"].sum()
+    def expo(an, sx):
+        a = pp.loc[an, sx] if (an, sx) in pp.index.droplevel(2) else None
+        b = pp.loc[an + 1, sx] if (an + 1, sx) in pp.index.droplevel(2) else None
+        return (a + b) / 2 if a is not None and b is not None else a
+    ans = sorted(set(dn.index.get_level_values(0)) & set(pp.index.get_level_values(0)))
+    def ae(an, sx, ref, ages):
+        e = expo(an, sx); o = dn.loc[an, sx].reindex(e.index).fillna(0)
+        sel = [a for a in ages if a in e.index]
+        return float(o[sel].sum() / (e[sel] * ref.reindex(sel)).sum())
+    A_MOM, A_TG = list(range(30, 80, 5)), list(range(60, 100, 5))
+    serie = dict(an=[], th=[], tf=[], tgh=[], tgf=[])
+    for an in ans:
+        serie["an"].append(int(an))
+        serie["th"].append(r(100 * ae(an, "1", m_mom["1"], A_MOM), 1)); serie["tf"].append(r(100 * ae(an, "2", m_mom["2"], A_MOM), 1))
+        if an >= 1996:
+            serie["tgh"].append(r(100 * ae(an, "1", m_tg(tgh, an)[0], A_TG), 1)); serie["tgf"].append(r(100 * ae(an, "2", m_tg(tgf, an)[0], A_TG), 1))
+        else:
+            serie["tgh"].append(None); serie["tgf"].append(None)
+    # profil par âge, dernière année complète : rapport observé / table, par classe
+    an = AN_COMPLET
+    prof = dict(ages=list(range(20, 100, 5)))
+    for nom, sx, ref in (("th", "1", m_mom["1"]), ("tf", "2", m_mom["2"]), ("tgh", "1", m_tg(tgh, an)[0]), ("tgf", "2", m_tg(tgf, an)[0])):
+        e = expo(an, sx); o = dn.loc[an, sx].reindex(e.index).fillna(0)
+        prof[nom] = [r(100 * float(o[a] / (e[a] * ref[a])), 0) if e.get(a, 0) > 0 and ref.get(a, 0) > 0 else None for a in prof["ages"]]
+    # le choc catastrophe (+0,15 pt de taux) rapporté au taux de la table, selon l'âge (hommes, TH 00-02)
+    qth = _q_de_l(th)
+    choc = dict(ages=list(range(30, 100, 10)), q=[r(100 * float(qth[a]), 3) for a in range(30, 100, 10)],
+                mult=[r(1 + REF["choc_cat_vie"] / (100 * float(qth[a])), 1) for a in range(30, 100, 10)])
+    i19, i20 = serie["an"].index(2019), serie["an"].index(2020)
+    k = dict(an=an, ae_th=serie["th"][-1], ae_tf=serie["tf"][-1], ae_tgh=serie["tgh"][-1], ae_tgf=serie["tgf"][-1],
+             ae_th_debut=serie["th"][0], an_debut=serie["an"][0],
+             covid_th=r(serie["th"][i20] - serie["th"][i19], 1), covid_tf=r(serie["tf"][i20] - serie["tf"][i19], 1),
+             covid_rel_th=r(100 * (serie["th"][i20] / serie["th"][i19] - 1), 1), covid_rel_tf=r(100 * (serie["tf"][i20] / serie["tf"][i19] - 1), 1),
+             derive_an=r(-100 * (1 - (serie["th"][-1] / serie["th"][serie["an"].index(2002)]) ** (1 / (AN_COMPLET - 2002))), 1),
+             an_table=2002, choc15=REF["choc_mortalite"],
+             # rentes : l'écart à TG05 se resserre-t-il ? rythme annuel du rapport A/E avant le Covid (1996-2019)
+             tg_derive_h=r(100 * ((serie["tgh"][i19] / serie["tgh"][serie["an"].index(1996)]) ** (1 / 23) - 1), 2),
+             tg_derive_f=r(100 * ((serie["tgf"][i19] / serie["tgf"][serie["an"].index(1996)]) ** (1 / 23) - 1), 2),
+             tgh_1996=serie["tgh"][serie["an"].index(1996)], tgh_2019=serie["tgh"][i19],
+             ages_mom="30-79", ages_tg="60-99", choc_mult40=choc["mult"][1], choc_mult80=choc["mult"][5])
+    return dict(serie=serie, prof=prof, choc=choc, k=k)
+
+
 # =================================================================== M. Gestion des risques : paramètres du simulateur
 @axe("M")
 def axe_M():
@@ -1432,7 +1522,7 @@ def synthese():
 
 
 # =================================================================== Exécution
-for f in (axe_T, axe_A, axe_B, axe_C, axe_D, axe_E, axe_F, axe_H, axe_G, axe_R, axe_I, axe_N, axe_J, axe_S, axe_M, axe_V, axe_Q):
+for f in (axe_T, axe_A, axe_B, axe_C, axe_D, axe_E, axe_F, axe_H, axe_G, axe_R, axe_I, axe_N, axe_J, axe_S, axe_M, axe_V, axe_Q, axe_TR):
     f()
 synthese()
 RES["refs"] = REFS
