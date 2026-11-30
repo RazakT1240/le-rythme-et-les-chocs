@@ -122,7 +122,7 @@ const KN = {
     {lire:"Baisse des tués pendant le premier confinement, à saison égale.",
      assur:"La fréquence suit les kilomètres parcourus : un argument pour la tarification à l'usage."}],
   catnat: () => [
-    {sp:D.N.fam && D.N.fam["Sécheresse"], lire:"Communes reconnues en état de catastrophe naturelle, tous périls ; la mini-courbe suit la sécheresse.",
+    {sp:D.N.fam && D.N.fam["Sécheresse"], lire:"Reconnaissances communales de catastrophe naturelle, tous périls (une commune peut être reconnue plusieurs fois) ; la mini-courbe suit la sécheresse.",
      assur:"Le versant non-vie des mêmes étés chauds."},
     {lire:"Part de la sécheresse (retrait-gonflement des argiles) dans les reconnaissances.",
      assur:"Le premier poste du régime CatNat, et celui qui grossit avec la chaleur."},

@@ -34,7 +34,7 @@ function splashInit(){
       const f = e._f, i = Math.round(f * (n - 1)), ax = f < .1 ? 12 : f > .9 ? 88 : 50;   // bords : l'étiquette s'ancre vers l'intérieur
       const yv = Math.max(lo, Math.min(hi, Math.max(...r.slice(Math.max(0, i - 3), i + 4))));
       return `<div class="cv-mk" style="left:${(100 * f).toFixed(2)}%;top:${(100 * (1 - (yv - lo) / (hi - lo))).toFixed(1)}%;--c:${C[e.typ] || C.accent};transition-delay:${Math.round(delay + f * tr)}ms;--ax:-${ax}%;--ix:${ax}%;--dy:${e._dy}px">
-        <b>${e.lab}</b><span title="${nf(e.exces)} décès en excès">${nf(e.t100k, 0)} pour 100 000</span><em></em><i></i></div>`; }).join("");
+        <b>${e.lab}</b><span title="${nf(e.exces)} décès en excès">${nf(e.t100k, e.t100k < 20 ? 1 : 0)} pour 100 000</span><em></em><i></i></div>`; }).join("");
     $("#cv-years").innerHTML = [1968, 1980, 1990, 2000, 2010, 2020, AN_FIN].map(a => `<span>${a}</span>`).join("");
   }
 

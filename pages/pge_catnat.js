@@ -10,10 +10,10 @@ RENDER.catnat = () => {
     common = topS.filter(a => topE.includes(a)); }
   app("catnat", kpis([[nf(N.n), "reconnaissances communales de catastrophe naturelle depuis 1982", 1], [nf(N.part_sec, 0) + " %", "des reconnaissances pour sécheresse"],
     [T ? "ρ = " + nf(T.rho, 2) : "–", T ? `lien sécheresse - chaleur estivale (${T.p < .01 ? "p < 0,01" : "p = " + nf(T.p, 2)})` : ""], ["ρ = " + nf(N.mort.rho, 2), `lien sécheresse - surmortalité estivale, ${N.mort.debut}-${N.mort.fin} (${N.mort.p < .05 ? "significatif" : "non significatif"})`]], KN.catnat) +
-    `<div class="card rv"><h3>Communes reconnues en catastrophe naturelle, par année et par péril</h3><p class="s">Année de l'événement ; base GASPAR (Géorisques)</p><div id="n-an" class="ch lg"></div></div>
+    `<div class="card rv"><h3>Reconnaissances communales de catastrophe naturelle, par année et par péril</h3><p class="s">Année de l'événement ; base GASPAR (Géorisques)</p><div id="n-an" class="ch lg"></div></div>
     <div class="g g3 mt">${card("n-t", "Sécheresse et chaleur de l'été", "Un point par année : la sécheresse reconnue suit la température", "ch")}
     ${card("n-m", "Sécheresse et surmortalité estivale", "Un point par année : pas de lien systématique", "ch")}
-    ${card("n-d", "Par département, été 2022", "Communes reconnues en sécheresse (2022) et excès de décès des canicules", "ch")}</div><div class="mt">` +
+    ${card("n-d", "Par département, été 2022", "Reconnaissances communales de sécheresse (2022) et excès de décès des canicules", "ch")}</div><div class="mt">` +
     ins([`On compte ${nf(N.n)} reconnaissances de catastrophe naturelle depuis 1982, dont ${nf(N.part_sec, 0)} % pour sécheresse (retrait-gonflement des argiles) ; l'année record pour la sécheresse est ${N.top_an["Sécheresse"]}.`,
       T && `[[hausse]]Les étés chauds produisent davantage de sécheresses reconnues (ρ = ${nf(T.rho, 2)}, p = ${nf(T.p, 3)}). La chaleur est donc bien un facteur commun aux deux bilans.`,
       `[[regle]]<b>Mais au niveau annuel,</b> sécheresse et surmortalité estivale ne vont pas ensemble (ρ = ${nf(N.mort.rho, 2)}, p = ${nf(N.mort.p, 2)}) : la mortalité réagit aux <b>pics</b> de chaleur de quelques jours, la sécheresse au <b>déficit d'eau</b> de toute une saison.`,

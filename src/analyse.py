@@ -1422,6 +1422,14 @@ def axe_M():
     norm = float((dsh * pd.Series(vage)).sum() / dsh.sum())
     vage = {a: r(x / norm, 3) for a, x in vage.items()}
     m100k = float(1e5 * dsh.sum() / pop26.sum())
+    # mortalité de base au choix du simulateur : tables réglementaires TH/TF 00-02 (moyenne hommes-femmes), par classe
+    q_tab = None
+    try:
+        Rt = D / "tables_reglementaires"
+        mh, mf = _m_classes(_q_de_l(_lx_moment(Rt / "TH002.xlsx"))), _m_classes(_q_de_l(_lx_moment(Rt / "TF002.xlsx")))
+        q_tab = [r(float(0.5 * (1 - np.exp(-mh[a])) + 0.5 * (1 - np.exp(-mf[a]))), 6) for a in range(0, 100, 5)]
+    except Exception:  # noqa: BLE001
+        pass
     I = RES.get("I", {})
     ev_list = [dict(lab=t["lab"], typ=t["typ"], x=r(1000 * t["pt"], 1)) for t in I.get("top", [])[:6]]
     if I.get("cum"):
@@ -1430,14 +1438,14 @@ def axe_M():
         ev_list.insert(1, dict(lab="Canicule d'août 2003", typ="chaleur", x=r(1000 * I["c03"]["pt"], 1)))
     if I.get("g1918"):
         # pandémie de type 1918, rejouée en proportion sur la mortalité récente (majorant : décès de guerre inclus)
-        ev_list.insert(1, dict(lab="Grippe de 1918 rejouée (majorant)", typ="hiver", x=r(1000 * I["g1918"]["pt"], 1)))
+        ev_list.insert(1, dict(lab="Grippe de 1918 rejouée (même hausse à tous les âges)", typ="hiver", plat=True, x=r(1000 * I["g1918"]["pt"], 1)))
     seen, evs = set(), []
     for e in ev_list:
         if e["lab"] not in seen:
             seen.add(e["lab"]); evs.append(e)
     smr = RES.get("G", {}).get("ind", {}).get("smr", {})
     return dict(ages=list(range(0, 100, 5)), q=L(q.values, 6), pop=L(pop26.values, 0), v=[vage[a] for a in range(0, 100, 5)],
-                m100k=r(m100k, 1), gpd=I.get("gpd", {}), evs=evs, smr=smr, noms=RES.get("G", {}).get("noms", {}),
+                m100k=r(m100k, 1), q_tab=q_tab, gpd=I.get("gpd", {}), evs=evs, smr=smr, noms=RES.get("G", {}).get("noms", {}),
                 vgrp={g: r(x, 2) for g, x in v.items()})
 
 

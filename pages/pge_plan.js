@@ -13,7 +13,6 @@ RENDER.plan = () => {
       `En comparant les tendances avant et après 2004 (séries interrompues), la surmortalité d'été change de ${sgn(H.saut, 0)} décès par été (p = ${nf(H.saut_p, 2)}) : sans tenir compte de la température, l'écart n'est pas significatif.`,
       T && `Une fois la température prise en compte, chaque degré au-dessus de ${nf(T.seuil, 1)} °C ajoutait ${nf(T.rr_av, 1)} % de décès avant 2004 (1968-2002), et ${nf(T.rr_ap, 1)} % depuis : une baisse de ${nf(T.reduc, 0)} % (${T.p < .001 ? "p < 0,001" : "p = " + nf(T.p, 3)}). C'est le même modèle que la page « Été », qui détaille trois périodes.`,
       T && `[[info]]Si toute cette baisse venait de l'action publique, elle aurait évité de l'ordre de ${nf(T.evites)} décès depuis 2004. C'est un maximum : on ne peut pas séparer le Plan de la climatisation ni des progrès des soins.`,
-      `Climatisation, progrès des soins et information du public jouent aussi. Ce chiffre est une borne haute de l'effet du dispositif.`,
       `Pour l'assureur : la prévention réduit le coût d'un épisode de chaleur ; un scénario ORSA peut en tenir compte, mais en prenant cet effet comme une borne haute, jamais comme acquis.`]) + `</div>`);
   const pre = H.an.map((a, i) => a < 2004 ? i : -1).filter(i => i >= 0), post = H.an.map((a, i) => a >= 2004 ? i : -1).filter(i => i >= 0);
   plot("h-its", [{x:H.an, y:H.v, type:"scatter", mode:"markers", marker:{color:H.an.map(a => a >= 2004 ? C.chaleur : "#c9c4bc"), size:8}, hovertemplate:"%{x} : %{y:+,.0f}<extra></extra>"},

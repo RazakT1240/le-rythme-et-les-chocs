@@ -11,13 +11,14 @@ RENDER.risque = () => {
   app("risque", `<div class="simw"><div class="card ctl rv noprint">
       <div class="sec">Portefeuille</div>
       <div class="f"><label>Profil d'assurés</label><select id="s-prof">${opt([["pop","Population française, tous âges"],["prev","Prévoyance collective, 25-64 ans"],["empr","Assurance emprunteur, 30-69 ans"],["sen","Obsèques et seniors, 60 ans et plus"]], "prev")}</select></div>
+      <div class="f"><label>Mortalité de base</label><select id="s-base">${opt([["pop","Population générale (2015-2019)"]].concat(D.M && D.M.q_tab ? [["tab","Tables réglementaires TH/TF 00-02"]] : []), "pop")}</select></div>
       <div class="f"><label>Nombre d'assurés</label><select id="s-n">${opt([[10000,"10 000"],[50000,"50 000"],[100000,"100 000"],[500000,"500 000"],[1000000,"1 million"],[5000000,"5 millions"]], 500000)}</select></div>
       <div class="f"><label>Capital décès moyen</label><select id="s-cap">${opt([[10000,"10 000 €"],[30000,"30 000 €"],[50000,"50 000 €"],[100000,"100 000 €"],[200000,"200 000 €"]], 50000)}</select></div>
       <div class="f"><label>Implantation</label><select id="s-dep" disabled><option value="">France entière</option></select>
-        <div class="hint">v4 : pas de modulation par département. Les SMR départementaux sont calculés par département de <b>décès</b> et reflètent en partie l'implantation des hôpitaux ${D.G && D.G.ind && D.G.ind.smr ? `(Territoire de Belfort ${nf(D.G.ind.smr["90"], 0)}, Yvelines ${nf(D.G.ind.smr["78"], 0)})` : ""} : ils ne mesurent pas le risque des habitants d'un territoire.</div></div>
+        <div class="hint">Pas de modulation par département. Les SMR départementaux sont calculés par département de <b>décès</b> et reflètent en partie l'implantation des hôpitaux ${D.G && D.G.ind && D.G.ind.smr ? `(Territoire de Belfort ${nf(D.G.ind.smr["90"], 0)}, Yvelines ${nf(D.G.ind.smr["78"], 0)})` : ""} : ils ne mesurent pas le risque des habitants d'un territoire.</div></div>
       <div class="sec">Scénario</div>
       <div class="f"><label>Fréquence des chocs (climat, épidémies)</label>${rng("s-clim", 1, 2, .25, 1)}<div class="hint">× 1 : fréquence observée depuis 1968 ; × 1,5 : un choc sur deux de plus.</div></div>
-      <div class="f"><label>Prévention (alerte canicule, vaccination)</label>${rng("s-prev", 0, 50, 10, 0)}<div class="hint">Réduction de la sévérité des chocs. ${D.H && D.H.temp && D.H.temp.reduc ? `Le Plan canicule a réduit l'effet de la chaleur d'environ ${nf(D.H.temp.reduc, 0)} %.` : ""}</div></div>
+      <div class="f"><label>Prévention (alerte canicule, vaccination)</label>${rng("s-prev", 0, 50, 10, 0)}<div class="hint">Réduction de la sévérité des chocs. ${D.H && D.H.temp && D.H.temp.reduc ? `Depuis 2004, l'effet d'un degré de chaleur a baissé d'environ ${nf(D.H.temp.reduc, 0)} % (Plan canicule, climatisation, soins).` : ""}</div></div>
       <div class="sec">Réassurance</div>
       <div class="f"><label>Traité</label><select id="s-re">${opt([["none","Aucune"],["qp20","Quote-part 20 %"],["qp50","Quote-part 50 %"],["sl1","Stop-loss : priorité 110 %, portée 40 %"],["sl2","Stop-loss : priorité 120 %, portée 100 %"]], "none")}</select>
         <div class="hint">Chargement du réassureur : ${nf(RF.chargement_reassureur)} % de la prime pure (hypothèse) ; coût du capital : ${nf(RF.cout_capital)} % (marge de risque Solvabilité II).</div></div>
@@ -41,7 +42,8 @@ RENDER.risque = () => {
   function simulate(P){
     const [a0, a1] = PROF[P.prof], idx = ages.map((a, i) => a >= a0 && a <= a1 ? i : -1).filter(i => i >= 0);
     const wt = idx.reduce((s_, i) => s_ + pop[i], 0), smr = 1;  // v4 : SMR par département de décès non appliqués à un portefeuille (effet hôpital)
-    let B = 0, V = 0; idx.forEach(i => { const n = P.n * pop[i] / wt; B += n * q[i] * smr; V += n * q[i] * smr * v[i]; });
+    let B = 0, V = 0; const qb = P.base === "tab" && Mp.q_tab ? Mp.q_tab : q;
+    idx.forEach(i => { const n = P.n * pop[i] / wt; B += n * qb[i] * smr; V += n * qb[i] * smr * v[i]; });
     const U = rand(20261204), gauss = () => { let u = 0, w = 0; while (!u) u = U(); while (!w) w = U(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(6.283185307 * w); };
     const pois = lam => { if (lam > 40) return Math.max(0, Math.round(lam + Math.sqrt(lam) * gauss())); let k = 0, p_ = 1, L_ = Math.exp(-lam); do { k++; p_ *= U(); } while (p_ > L_); return k - 1; };
     const L = new Float64Array(NS), lam = g.lam * P.clim, red = 1 - P.prev / 100;
@@ -64,7 +66,7 @@ RENDER.risque = () => {
   }
   const M_ = x => nf(x / 1e6, x < 1e7 ? 2 : 1) + " M€";
   function run(){
-    const P = {prof:$("#s-prof").value, n:+$("#s-n").value, cap:+$("#s-cap").value, dep:$("#s-dep").value, clim:+$("#s-clim").value, prev:+$("#s-prev").value, re:$("#s-re").value};
+    const P = {base:$("#s-base").value, prof:$("#s-prof").value, n:+$("#s-n").value, cap:+$("#s-cap").value, dep:$("#s-dep").value, clim:+$("#s-clim").value, prev:+$("#s-prev").value, re:$("#s-re").value};
     labels(); const tt = performance.now();
     const S = simulate(P);
     $("#s-kpi").innerHTML = [[nf(S.B, 0), "décès attendus par an dans le portefeuille"], [M_(S.mean), "charge annuelle moyenne (sinistres décès)"],
@@ -85,7 +87,7 @@ RENDER.risque = () => {
       marker:{color:["#9a958d", C.accent, "#1f5f6b"]}, text:[S.sf, S.scr, S.scrN].map(M_), textposition:"outside", cliponaxis:false, hovertemplate:"%{x} : %{y:.2f} M€<extra></extra>"}],
       LAY({yaxis:{title:T_("M€"), range:[0, Math.max(S.sf, S.scr) / 1e6 * 1.22]}, xaxis:{tickangle:0}, bargap:.35, margin:{l:46,r:10,t:16,b:50}}), CFG);
     $("#s-stress").innerHTML = `<table class="t"><thead><tr><th>Choc rejoué</th><th class="r">Décès en plus</th><th class="r">Coût</th><th class="r">vs capital standard</th></tr></thead><tbody>${Mp.evs.map(e => {
-      const d = e.x * (1 - P.prev / 100) / m100k * S.V, c = d * P.cap, pc = 100 * c / S.sf;
+      const d = e.x * (1 - P.prev / 100) / m100k * (e.plat ? S.B : S.V) /* 1918 : tous les âges touchés */, c = d * P.cap, pc = 100 * c / S.sf;
       return `<tr><td><i class="chip" style="background:${C[e.typ] || C.autre}"></i>${e.lab}</td><td class="r">${nf(d, 0)}</td><td class="r" style="white-space:nowrap">${M_(c)}</td><td class="r" style="color:${pc > 100 ? C.bad : "inherit"};font-weight:${pc > 100 ? 700 : 400}">${nf(pc, 0)} %</td></tr>`; }).join("")}</tbody></table>`;
     // verdict réassurance : économie de capital × 6 % contre marge du réassureur
     const gain = RF.cout_capital / 100 * (S.scr - S.scrN), cost = S.marge;
@@ -94,11 +96,12 @@ RENDER.risque = () => {
     const prof = $("#s-prof").selectedOptions[0].text, ratio = S.scr / S.sf;
     $("#s-ins").innerHTML = ins([
       `[[info]]Votre portefeuille compte ${nf(P.n)} assurés (${prof.toLowerCase()}), capital moyen ${nf(P.cap)} € ; ${nf(S.B, 0)} décès attendus par an, soit ${M_(S.mean)} de sinistres en moyenne.`,
+      `[[regle]]${P.base === "tab" ? "Mortalité de base : tables réglementaires TH/TF 00-02, comme un tarif décès prudent ; la population générale meurt nettement moins (page Tables réglementaires), ce qui gonfle la charge attendue et le choc de mortalité." : "Mortalité de base : population générale 2015-2019. Un tarif réglementaire partirait de TH/TF 00-02 (choix ci-dessus) ; un portefeuille réel, de sa propre table d'expérience."}`,
       `[[${ratio < 1 ? "baisse" : "hausse"}]]Le modèle interne demande ${M_(S.scr)}, soit ${nf(100 * ratio, 0)} % de la formule standard (${M_(S.sf)}, dont ${M_(S.sf_c)} pour le choc catastrophe). ${ratio < 1 ? "Calibrée sur les chocs français depuis 1968, sans pandémie de type 1918, la sinistralité extrême paraît moins lourde que le choc réglementaire : voir la grippe de 1918 dans les tests de résistance." : "Le portefeuille est plus exposé que ce que suppose la formule standard."} Ce « modèle interne » est calibré sur la population générale (pas sur des assurés), sur 58 ans d'historique, sans risque de tendance ni incertitude sur ses paramètres ; il n'a pas valeur de modèle interne au sens de Solvabilité II et ne montre pas que la formule standard est surdimensionnée.`,
-      `[[alerte]]${P.prof === "sen" ? "un portefeuille âgé concentre le risque de choc : les 85 ans et plus subissent " + nf(Mp.vgrp["85+"], 2) + " fois la surmortalité moyenne pendant un choc." : "les assurés de moins de 65 ans ne subissent que " + nf(Mp.vgrp["0-64"], 2) + " fois la surmortalité moyenne d'un choc : le risque principal est ici la volatilité, pas la catastrophe."}`,
+      `[[alerte]]${P.prof === "sen" ? "Un portefeuille âgé concentre le risque de choc : les 85 ans et plus subissent " + nf(Mp.vgrp["85+"], 2) + " fois la surmortalité moyenne pendant un choc." : "Les assurés de moins de 65 ans ne subissent que " + nf(Mp.vgrp["0-64"], 2) + " fois la surmortalité moyenne d'un choc : le risque principal est ici la volatilité, pas la catastrophe."}`,
       `[[regle]]Rejouer le Covid 2020-2022 coûterait ${M_(Mp.evs[0].x * (1 - P.prev / 100) / m100k * S.V * P.cap)} au portefeuille, à comparer au capital standard de ${M_(S.sf)}.`,
       P.prev > 0 && `[[baisse]]Réduire de ${P.prev} % la sévérité des chocs diminue la VaR à 99,5 % ; c'est le levier « Plan canicule » appliqué au bilan de l'assureur.`,
-      `[[assur]]${P.re === "none" ? "testez un stop-loss : il coupe la queue de distribution, là où se calcule le capital, pour un coût faible si la priorité est élevée." : (gain > cost ? "le traité choisi crée de la valeur : il libère plus de capital qu'il ne coûte." : "le traité choisi coûte plus que le capital qu'il libère ; préférez une priorité plus haute ou un stop-loss à une quote-part.")}`]);
+      `[[assur]]${P.re === "none" ? "Testez un stop-loss : il coupe la queue de distribution, là où se calcule le capital, pour un coût faible si la priorité est élevée." : (gain > cost ? "le traité choisi crée de la valeur : il libère plus de capital qu'il ne coûte." : "le traité choisi coûte plus que le capital qu'il libère ; préférez une priorité plus haute ou un stop-loss à une quote-part.")}`]);
   }
   plot("s-hist", [{x:[0], y:[0], type:"bar"}], {}, {static:true}); plot("s-ret", [{x:[1], y:[0], type:"scatter"}], {}, {static:true}); plot("s-cap-c", [{x:["a"], y:[0], type:"bar"}], {}, {static:true});
   function labels(){ const c = +$("#s-clim").value, p = +$("#s-prev").value; $("#s-clim-o").textContent = "× " + nf(c, 2); $("#s-prev-o").textContent = p ? "−" + p + " %" : "0 %"; }
@@ -106,7 +109,7 @@ RENDER.risque = () => {
   const go_ = () => { const b = $("#s-run"); b.disabled = true; b.classList.remove("dirty"); b.lastChild.textContent = "Calcul en cours…"; $("#s-state").textContent = "Simulation de 20 000 années…";
     setTimeout(() => { const t = performance.now(); run(); const ms = performance.now() - t; outs().forEach(e => e.classList.remove("stale"));
       b.disabled = false; b.lastChild.textContent = "Relancer la simulation"; $("#s-state").textContent = `Résultats à jour · 20 000 années simulées en ${nf(ms/1000, 1)} s`; }, 40); };
-  ["s-prof","s-n","s-cap","s-dep","s-clim","s-prev","s-re"].forEach(id => $("#" + id).addEventListener("input", () => { labels(); $("#s-run").classList.add("dirty"); $("#s-run").lastChild.textContent = "Lancer la simulation";
+  ["s-base","s-prof","s-n","s-cap","s-dep","s-clim","s-prev","s-re"].forEach(id => $("#" + id).addEventListener("input", () => { labels(); $("#s-run").classList.add("dirty"); $("#s-run").lastChild.textContent = "Lancer la simulation";
     $("#s-state").textContent = "Paramètres modifiés : cliquez pour recalculer"; outs().forEach(e => e.classList.add("stale")); }));
   $("#s-run").onclick = go_;
   run(); $("#s-state").textContent = "Paramètres par défaut · réglez puis lancez la simulation";
