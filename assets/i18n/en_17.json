@@ -13,5 +13,19 @@
  "Canicule de juin §: §décès en excès (§ pour §), le §e pic le plus haut depuis §": "June § heatwave: § excess deaths (§ per §), the §th highest peak since §",
  "§pour §· §décès": "§ per § · § deaths",
  "§ / §": "§ / §",
- "Tracé en fond : rapport entre décès hebdomadaires observés et attendus, France métropolitaine, §§(§provisoire) (Insee).": "Background trace: ratio of observed to expected weekly deaths, metropolitan France, §§ (§ provisional) (Insee)."
+ "Tracé en fond : rapport entre décès hebdomadaires observés et attendus, France métropolitaine, §§(§provisoire) (Insee).": "Background trace: ratio of observed to expected weekly deaths, metropolitan France, §§ (§ provisional) (Insee).",
+ "Charte d'utilisation de l'IA": "AI use charter",
+ "Comment nous avons utilisé l'intelligence artificielle, et ce que nous gardons sous notre responsabilité": "How we used artificial intelligence, and what remains our responsibility",
+ "Un assistant, pas un auteur.": "An assistant, not an author.",
+ "L'IA (Claude, d'Anthropic) a aidé à écrire et organiser le code, à proposer des visualisations, à traduire en anglais, à chercher des images libres de droits et à rédiger des premières versions de textes.": "The AI (Claude, by Anthropic) helped write and organise the code, suggest visualisations, translate into English, find royalty-free images and draft first versions of texts.",
+ "Les décisions restent les nôtres.": "The decisions remain ours.",
+ "Le choix des questions, des données, des méthodes et des conclusions revient à l'équipe. Chaque texte a été relu et validé par nous.": "The choice of questions, data, methods and conclusions belongs to the team. Every text was reviewed and approved by us.",
+ "Aucun chiffre écrit à la main.": "No hand-written figures.",
+ "Tous les nombres affichés sont calculés à partir des données publiques et contrôlés par des tests automatiques ; les valeurs externes sont citées avec leur source.": "Every number shown is computed from public data and checked by automated tests; external values are cited with their source.",
+ "Des données publiques uniquement.": "Public data only.",
+ "Aucune donnée personnelle n'a été transmise à l'IA ; le fichier des décès est utilisé agrégé.": "No personal data was shared with the AI; the deaths file is used in aggregated form.",
+ "Pas d'image inventée.": "No invented images.",
+ "Toutes les photos sont réelles, sous licence libre, avec leur auteur cité.": "All photos are real, under free licences, with their author credited.",
+ "L'IA peut se tromper.": "AI can be wrong.",
+ "Nous avons vérifié les résultats, recalculé les modèles et corrigé les erreurs trouvées ; celles qui resteraient sont de notre responsabilité.": "We checked the results, recomputed the models and fixed the errors found; any that remain are our responsibility."
 }
