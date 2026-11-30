@@ -4,10 +4,11 @@ function eteEnCours(){
   const E = D.V && D.V.ete; if (!E) return "";
   const dmy = s => s.split("-").reverse().join("/"), ag = E.ages || {}, vieux = (ag["75-84"] || 0) + (ag["85+"] || 0);
   return `<div class="card rv mt e26"><div class="e26-h"><span class="vlive" aria-hidden="true"></span><h3>${E.lab} : ${nf(E.exces)} décès en excès (${nf(E.t100k, 1)} pour 100 000), ${E.rang_pic === 1 ? "le pic le plus haut" : `le ${E.rang_pic}e pic le plus haut`} depuis ${M.debut.slice(0, 4)}</h3></div>
+    <p class="s">${E.majeur ? `Un choc majeur (au moins ${nf(E.seuil_majeur)} décès en excès pour 100 000 habitants).` : `Juste sous le seuil de choc majeur (${nf(E.seuil_majeur)} décès en excès pour 100 000 habitants) : il n'entre pas dans la récurrence des chocs majeurs.`}${E.ete_complet && E.reste < 0 ? ` Le reste de l'été est ensuite passé sous l'attendu (${sgn(E.reste)} décès) : environ ${nf(E.compens, 0)} % des décès de la canicule n'ont été qu'avancés de quelques semaines.` : ""}</p>
     <p class="s">Du ${dmy(E.debut)} au ${dmy(E.fin)} ; décès ${E.ete.an} provisoires (fichier des personnes décédées), comparés à la référence ajustée sur ${M.debut.slice(0, 4)}-${AN_OFF}.</p>
     <div class="e26-g"><div class="e26-k"><b>+${nf(E.pic, 0)} %</b><span>de décès au plus fort, le ${dmy(E.picd)}</span></div>
       <div class="e26-k"><b>${nf(E.ete.v)}</b><span>décès en excès sur l'été ${E.ete.an} : ${E.ete.rang === 1 ? "le plus lourd" : `${E.ete.rang}e été le plus lourd`} depuis ${M.debut.slice(0, 4)}</span></div>
-      <div class="e26-k"><b>${nf(vieux, 0)} %</b><span>des décès en excès après ${"75"} ans</span></div>
+      <div class="e26-k"><b>${nf(ag["85+"] || 0, 0)} %</b><span>des décès en excès après 85 ans (${nf(vieux, 0)} % après 75 ans)</span></div>
       ${E.spf ? `<div class="e26-k"><b>${nf(E.spf)}</b><span>estimation de Santé publique France (fenêtre plus courte, autre référence)</span></div>` : ""}</div>
     <div class="e26-d"><h4>Départements les plus touchés</h4>${E.deps.map(d => `<div class="e26-r"><span>${d.nom}</span><i style="--w:${(100 * d.v / E.deps[0].v).toFixed(0)}%"></i><b>+${nf(d.v, 0)} %</b></div>`).join("")}</div></div>`;
 }
@@ -21,9 +22,9 @@ RENDER.ete = () => {
     `<div class="g g21">${card("f-ete", "Surmortalité de juin à septembre, chaque année", "Somme des écarts à la référence ; couleur vive : après le Plan canicule", "ch lg")}
     ${card("f-share", "Part de la chaleur dans les chocs", "Excès des épisodes de chaleur / total, par décennie", "ch lg")}</div>${eteEnCours()}${thermoAnnote()}
     <div class="g g2 mt">${card("f-days", "Jours de chaleur extrême par an", "Température nationale au-dessus du 99e centile estival 1968-1997", "ch")}
-    ${card("f-rr", "Effet d'un degré de chaleur, par période", "% de décès en plus par °C au-dessus du seuil (IC à 95 %)", "ch")}</div><div class="mt">` +
+    ${card("f-rr", "Effet d'un degré de chaleur, par période", T ? `% de décès en plus par °C au-dessus de ${nf(T.seuil_effet, 1)} °C (température moyenne nationale), juin-septembre ; IC à 95 %` : "", "ch")}</div><div class="mt">` +
     ins([T && `L'été moyen se réchauffe de ${nf(T.tendance, 2)} °C par décennie ; ${nf(T.j_apres, 1)} jours par an dépassent ${nf(T.seuil, 1)} °C depuis 2004, contre ${nf(T.j_avant, 1)} avant.`,
-      T && `Pourtant, un degré au-dessus du seuil ajoute de moins en moins de décès : ${T.periodes.map(p => `${nf(p.rr, 1)} % (${p.p})`).join(", ")}. L'adaptation est réelle.`,
+      T && `Pourtant, chaque degré au-dessus de ${nf(T.seuil_effet, 1)} °C ajoute de moins en moins de décès : ${T.periodes.map(p => `${nf(p.rr, 1)} % (${p.p})`).join(", ")}. L'adaptation est réelle ; la page « Plan canicule » compare avant et après 2004 avec ce même modèle.`,
       (() => { const t = F.an.map((a, i) => [F.ete[i], a]).sort((x, y) => y[0] - x[0]).slice(0, 2).map(x => x[1]);
         return `Deux étés dominent, ${t[0]} et ${t[1]}. Moins de décès par degré, mais davantage de degrés : la chaleur doit entrer dans les tables et les scénarios.`; })(),
       `Pour l'assureur : l'été n'est plus la saison creuse ; un scénario de canicule doit figurer dans les tests de résistance, à côté de l'épidémie d'hiver.`]) + `</div>`);

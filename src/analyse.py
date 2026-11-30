@@ -199,6 +199,9 @@ EP["t100k"] = 1e5 * EP.exces / EP.debut.dt.year.map(POP)
 # seuils de « choc majeur » exprimés en taux : 8 000 et 1 500 décès à la population moyenne 1968-2025
 SEUIL_MAJEUR_100K = round(1e5 * 8000 / float(POP.loc[1968:2025].mean()))
 SEUIL_CHALEUR_100K = round(1e5 * 1500 / float(POP.loc[1968:2025].mean()), 1)
+# CatNat : les reconnaissances de sécheresse sont publiées avec un à deux ans de retard ; la dernière année complète
+# est donc exclue des corrélations. Période unique pour toutes les pages (Solvabilité II, CatNat, conclusion).
+AN_CATNAT_FIN = AN_COMPLET - 1
 EP["pic_pct"] = 100 * (EP.ratio_pic - 1)
 C03 = EP[EP.libelle == "Canicule d'août 2003"].sort_values("exces").iloc[-1]
 
@@ -544,6 +547,21 @@ def axe_E():
                         surv_emp=dict(x=L(np.sort(gaps), 3), y=L(1 - np.arange(1, len(gaps) + 1) / (len(gaps) + 1), 3)),
                         surv_w=L(np.exp(-(grid / sc) ** k_), 4), surv_e=L(np.exp(-lam * grid), 4),
                         dernier=str(t.iloc[-1].date()))
+        if nom == "majeurs":
+            # Hypothèse nulle saisonnière : mêmes dates dans l'année que les chocs observés, années tirées au hasard.
+            # Si le k observé ne dépasse pas ce que donne ce hasard, k > 1 ne traduit que le calendrier des saisons.
+            rng = np.random.default_rng(7)
+            doy, a0, a1 = t.dt.dayofyear.values, int(t.dt.year.min()), int(AN_COMPLET)
+            ks = []
+            for _ in range(1000):
+                yrs = rng.integers(a0, a1 + 1, len(t))
+                dd_ = np.sort(pd.to_datetime([f"{y}-01-01" for y in yrs]).values + pd.to_timedelta(rng.choice(doy, len(t)) - 1, unit="D").values)
+                gp = np.diff(dd_).astype("timedelta64[D]").astype(float) / 365.25
+                gp = gp[gp > 0]
+                if len(gp) >= 4:
+                    ks.append(stats.weibull_min.fit(gp, floc=0)[0])
+            ks = np.array(ks)
+            out[nom]["saison"] = dict(k_med=r(np.median(ks), 2), k_hi=r(np.quantile(ks, 0.95), 2), p=r(float(np.mean(ks >= k_)), 3), n=len(ks))
     per_dec = EP.assign(dec=EP.debut.dt.year // 10 * 10).groupby(["dec", "typ"]).size().unstack(fill_value=0)
     out["dec"] = dict(dec=[int(x) for x in per_dec.index], **{c: per_dec[c].tolist() for c in per_dec.columns})
     return out
@@ -567,16 +585,19 @@ def axe_F():
         seuil = float(np.percentile(ref[ref.index.month.isin([6, 7, 8])], 99))
         jours = (t > seuil).groupby(t.index.year).sum()
         summer_mean = t[t.index.month.isin([6, 7, 8])].groupby(t[t.index.month.isin([6, 7, 8])].index.year).mean()
-        # effet de la chaleur par période : log-linéaire au-dessus du seuil, retards 0-3
+        # effet de la chaleur par période : log-linéaire au-dessus du seuil d'effet, retards 0-3, été (juin-septembre).
+        # Même spécification que le modèle du Plan canicule (axe H), qui compare 1968-2002 et 2004-2025.
+        seuil_effet = r(seuil - 4, 1)
         res = []
-        for a, b, nom in ((1968, 1989, "1968-1989"), (1990, 2002, "1990-2002"), (2004, 2025, "2004-2025")):
+        for a, b, nom in ((1968, 1989, "1968-1989"), (1990, 2002, "1990-2002"), (2004, AN_COMPLET, f"2004-{AN_COMPLET}")):
             dd = DD.loc[f"{a}-01-01":f"{b}-12-31"]
-            h = (TEMP.loc[dd.index] - (seuil - 4)).clip(lower=0).rolling(4, min_periods=1).mean()
+            dd = dd[(dd.index.month >= 6) & (dd.index.month <= 9)]
+            h = (TEMP.loc[dd.index] - seuil_effet).clip(lower=0).rolling(4, min_periods=1).mean()
             m = sm.GLM(dd.obs, sm.add_constant(h.values), family=sm.families.Poisson(), offset=np.log(dd.attendu)).fit(scale="X2")
             bb, se = m.params.iloc[1], m.bse.iloc[1]
             res.append(dict(p=nom, rr=r(100 * (np.exp(bb) - 1), 2), lo=r(100 * (np.exp(bb - 1.96 * se) - 1), 2),
                             hi=r(100 * (np.exp(bb + 1.96 * se) - 1), 2)))
-        out["temp"] = dict(seuil=r(seuil, 1), jours=dict(an=jours.index.tolist(), v=jours.astype(int).tolist()),
+        out["temp"] = dict(seuil=r(seuil, 1), seuil_effet=seuil_effet, jours=dict(an=jours.index.tolist(), v=jours.astype(int).tolist()),
                            tete=dict(an=summer_mean.index.tolist(), v=L(summer_mean.values, 2)), periodes=res,
                            tendance=r(10 * np.polyfit(summer_mean.index, summer_mean.values, 1)[0], 2),
                            j_avant=r(jours.loc[1968:2002].mean(), 1), j_apres=r(jours.loc[2004:2025].mean(), 1))
@@ -600,12 +621,12 @@ def axe_H():
                avant=dict(n=len(av), moy=r(av.exces.mean(), 0), pic=r(av.pic_pct.mean())),
                apres=dict(n=len(ap), moy=r(ap.exces.mean(), 0), pic=r(ap.pic_pct.mean())))
     if TEMP is not None:
-        # interaction chaleur × après 2004 dans un modèle quotidien (été, 1985-2025 hors 2003)
-        dd = DD.loc["1975-01-01":]
+        # interaction chaleur × après 2004 dans un modèle quotidien (été, 1968-2025 hors 2003), même seuil d'effet
+        # et mêmes retards que les trois périodes de la page Été (axe F)
+        dd = DD.loc["1968-01-01":]
         dd = dd[(dd.index.month >= 6) & (dd.index.month <= 9) & (dd.index.year != 2003)]
         dd = dd.loc[:TEMP.dropna().index.max()]   # la température s'arrête avec les données officielles
-        t = TEMP.loc[dd.index]
-        seuil = float(np.percentile(TEMP["1968":"1997"][TEMP["1968":"1997"].index.month.isin([6, 7, 8])], 95))
+        seuil = RES["F"]["temp"]["seuil_effet"]
         h = (TEMP - seuil).clip(lower=0).rolling(4, min_periods=1).mean().loc[dd.index].values
         p_ = (dd.index.year >= 2004).astype(float)
         m = sm.GLM(dd.obs, sm.add_constant(np.column_stack([h, h * p_])), family=sm.families.Poisson(), offset=np.log(dd.attendu)).fit(scale="X2")
@@ -911,6 +932,28 @@ def axe_I():
                  hist=dict(x=L((edges[:-1] + edges[1:]) / 2, 1), y=(hist / hist.sum()).round(5).tolist())),
         c03=dict(ex=round(C03.exces), pct=r(C03.exces_pct), duree=int(C03.duree), pt=r(C03.pt, 4)),
     )
+    out["gpd"]["niv_ic"] = 90   # intervalle bootstrap : quantiles 5 % et 95 %
+    out["gpd"]["p_sii_ic"] = r(100 * float(np.mean(boot >= 1000 * SII)), 0)   # part des VaR bootstrap au-dessus du choc SII
+    # Sensibilité au seuil de la loi de Pareto généralisée (quantile des sévérités retenues)
+    sens = []
+    for q_ in (0.4, 0.5, 0.6, 0.7):
+        su = sev[sev >= np.quantile(sev, q_)]
+        c_ = CollectiveRisk().fit(su, n_years=(Y_OFF_FIN - Y.index[0]).days / 365.25)
+        sens.append(dict(q=int(100 * q_), n=int(len(su)), xi=r(c_.xi, 2), var995=r(float(np.quantile(c_.simulate_annual(100_000), 0.995)), 0)))
+    out["gpd"]["sens"] = sens
+    # Grippe espagnole de 1918 (hors de la période quotidienne) : excès annuel relatif, rejoué sur la mortalité de 2025.
+    # Référence : moyenne de 1911-1913 et 1920-1921 (hors guerre et hors vagues de la pandémie). Les décès de 1918
+    # incluent une part de décès de guerre : c'est un majorant.
+    ref18 = float(LONG.loc[[1911, 1912, 1913, 1920, 1921]].mean())
+    ex18 = float(LONG.loc[1918]) - ref18
+    rel18 = ex18 / ref18
+    d25 = float(LONG.loc[AN_COMPLET])
+    out["g1918"] = dict(deces=int(LONG.loc[1918]), ref=round(ref18), ex=round(ex18), rel=r(100 * rel18, 1),
+                        rejoue=round(rel18 * d25), pt=r(100 * rel18 * d25 / POP[AN_COMPLET], 3), an_ref=AN_COMPLET)
+    # Covid-19 face au choc de mortalité (+15 % permanent des taux, art. 137) : équivalent annuel en points de taux
+    choc15 = REF["choc_mortalite"] / 100
+    out["mort15"] = dict(pct=REF["choc_mortalite"],
+                         pt={a: r(100 * choc15 * float(LONG.loc[a]) / POP[a], 3) for a in (2020, 2021, 2022)})
     # ORSA « 2003 en 2026 »
     p85 = POPD[POPD.age5 >= 85].groupby("an")["pop"].sum()
     att_y = DD.attendu.groupby(DD.index.year).sum()
@@ -929,7 +972,7 @@ def axe_I():
     cn = _catnat()
     if cn is not None:
         g = cn.groupby("an").agg(n=("dep", "size"), seche=("secheresse", "sum"), inond=("inond", "sum"))
-        g = g.loc[1985:2024]
+        g = g.loc[1982:AN_CATNAT_FIN]
         both = pd.concat([g, ann.ete], axis=1).dropna()
         rho, pr = stats.spearmanr(both.seche, both.ete)
         rho_i, pr_i = stats.spearmanr(both.inond, both.ete)
@@ -1121,13 +1164,13 @@ def axe_N():
                top_an={f: int(par_an[f].idxmax()) for f in par_an.columns}, part_sec=r(100 * sec.sum() / len(cn), 0))
     sm_ = DD[(DD.index.month >= 6) & (DD.index.month <= 9)]
     ete = sm_.exces.groupby(sm_.index.year).sum()
-    both = pd.DataFrame({"sec": sec, "ete": ete}).dropna()
+    both = pd.DataFrame({"sec": sec, "ete": ete}).dropna().loc[:AN_CATNAT_FIN]
     rho_m, p_m = stats.spearmanr(both.sec, both.ete)
-    out["mort"] = dict(rho=r(rho_m, 2), p=r(p_m, 3), n=int(len(both)))
+    out["mort"] = dict(rho=r(rho_m, 2), p=r(p_m, 3), n=int(len(both)), debut=int(both.index.min()), fin=int(both.index.max()))
     if TEMP is not None:
         t = TEMP[TEMP.index.month.isin([6, 7, 8])]
         tete = t.groupby(t.index.year).mean()
-        bt = pd.DataFrame({"sec": sec, "t": tete, "ete": ete}).dropna()
+        bt = pd.DataFrame({"sec": sec, "t": tete, "ete": ete}).dropna().loc[:AN_CATNAT_FIN]
         rho_t, p_t = stats.spearmanr(bt.sec, bt.t)
         rho_tm, p_tm = stats.spearmanr(bt.t, bt.ete)
         out["temp"] = dict(an=bt.index.astype(int).tolist(), sec=bt.sec.astype(int).tolist(), t=L(bt.t, 2), ete=bt.ete.round().astype(int).tolist(),
@@ -1213,13 +1256,57 @@ def _ete_en_cours(an):
     deps = sorted(G.get("ind", {}).get(ev, {}).items(), key=lambda kv: -kv[1])[:5] if ev else []
     ag = Dm.get("ages", {}).get("ev", {}).get(q.libelle, {})
     chocs = EP.sort_values("exces", ascending=False).reset_index(drop=True)
+    ete_v = float(dict((a, v) for v, a in etes).get(an, 0))
     return dict(lab=q.libelle, debut=str(q.debut.date()), fin=str(q.fin.date()), duree=int(q.duree), exces=round(q.exces), t100k=r(q.t100k, 1),
                 pic=r(q.pic_pct), picd=str(q.pic.date()), rang_choc=int(chocs.index[chocs.libelle == q.libelle][0]) + 1, n_chocs=len(chocs),
                 rang_pic=int((EP.pic_pct > q.pic_pct).sum()) + 1,
                 ete=dict(an=an, v=round(dict((a, v) for v, a in etes).get(an, 0)), rang=rang,
                          devant=[dict(an=a, v=round(v)) for v, a in etes[:3]]),
                 deps=[dict(dep=k, nom=NOMS.get(k, k), v=r(v, 0)) for k, v in deps], ages=ag,
-                spf=REF.get("spf_canicule_2026"))
+                spf=REF.get("spf_canicule_2026"), majeur=bool(q.t100k >= SEUIL_MAJEUR_100K), seuil_majeur=SEUIL_MAJEUR_100K,
+                # reste de l'été (juin-septembre hors épisode) : négatif, une partie des décès n'a été qu'avancée
+                reste=round(ete_v - q.exces), ete_complet=bool(DD.index.max() >= pd.Timestamp(f"{an}-09-30")),
+                compens=r(100 * (q.exces - ete_v) / q.exces, 0) if ete_v < q.exces else 0)
+
+
+# =================================================================== Q. Validation : la référence prévoit-elle une année qu'elle n'a pas vue ?
+@axe("Q")
+def axe_Q():
+    """Surveillance rejouée : pour chaque année A, la référence est ajustée sur 1968..A-1 puis prolongée sur A exactement
+    comme pour l'année en cours (même jour 52 semaines plus tôt × croissance de la tendance). On compare à l'observé."""
+    rows, cov_in, cov_n = [], 0, 0
+    hors_choc = pd.Series(True, index=Y.loc[:Y_OFF_FIN].index)
+    for q_ in EP.itertuples():
+        hors_choc.loc[q_.debut:q_.fin] = False
+    for A in (2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2024, 2025):
+        b = Baseline(df_trend=10, n_harm=3, df_mod=5)
+        d = b.fit(Y.loc[:f"{A - 1}-12-31"])
+        g = float(d.tendance.iloc[-1] / d.tendance.iloc[-365])
+        idx = Y.loc[f"{A}-01-01":f"{A}-12-31"].index
+        mu = pd.Series([d.attendu.get(x - pd.Timedelta(days=364), np.nan) for x in idx], index=idx) * g
+        mu = mu.fillna(mu.mean())
+        obs = Y.loc[idx]
+        hc = hors_choc.reindex(idx).fillna(True)
+        rows.append(dict(an=A, obs=int(obs.sum()), att=round(float(mu.sum())), err=r(100 * (obs.sum() / mu.sum() - 1), 1),
+                         err_hc=r(100 * (obs[hc].sum() / mu[hc].sum() - 1), 1)))
+        w_o, w_m, w_h = obs.resample("W").sum(), mu.resample("W").sum(), hc.resample("W").min()
+        z = (w_o - w_m) / np.sqrt(b.phi * w_m)
+        cov_in += int(((z.abs() <= 1.96) & w_h).sum()); cov_n += int(w_h.sum())
+    err = np.array([x["err"] for x in rows]); err_hc = np.array([x["err_hc"] for x in rows])
+    out = dict(ans=rows, mae=r(float(np.mean(np.abs(err))), 1), mae_hc=r(float(np.mean(np.abs(err_hc))), 1),
+               biais_hc=r(float(np.mean(err_hc)), 1), couverture=r(100 * cov_in / max(cov_n, 1), 0), n_sem=cov_n)
+    # Sensibilité de la règle de détection : z (écarts-types), excès minimal, durée minimale
+    # même définition que la page Chocs : épisodes classés par _lab (hiver hors Covid), année en cours comprise
+    sens = []
+    for z_, rm, ml in ((3.0, .06, 5), (2.5, .06, 5), (3.5, .06, 5), (3.0, .04, 5), (3.0, .08, 5), (3.0, .06, 3), (3.0, .06, 7)):
+        e_ = detect_episodes(DD, z_min=z_, ratio_min=rm, min_len=ml)
+        t_ = 1e5 * e_.exces / e_.debut.dt.year.map(POP)
+        hiv = e_.apply(lambda q: _lab(q)[1], axis=1) == "hiver"
+        sens.append(dict(z=z_, pct=int(100 * rm), jours=ml, n=int(len(e_)), majeurs=int((t_ >= SEUIL_MAJEUR_100K).sum()),
+                         part_hiver=r(100 * float(t_[hiv].sum() / t_.sum()), 0)))
+    out["detection"] = sens
+    out["seuil_majeur"] = SEUIL_MAJEUR_100K
+    return out
 
 
 # =================================================================== M. Gestion des risques : paramètres du simulateur
@@ -1286,7 +1373,12 @@ def axe_T():
                baisse_risque=r(100 * (s25.taux_standardise_ref2025_pour_mille / s04.taux_standardise_ref2025_pour_mille - 1), 1),
                baisse_risque_ref2004=r(100 * (s25.taux_standardise_ref2004_pour_mille / s04.taux_standardise_ref2004_pour_mille - 1), 1),
                std04=r(s04.taux_standardise_ref2025_pour_mille, 2), std25=r(s25.taux_standardise_ref2025_pour_mille, 2),
-               brut04=r(s04.taux_brut_pour_mille, 2), brut25=r(s25.taux_brut_pour_mille, 2)),
+               brut04=r(s04.taux_brut_pour_mille, 2), brut25=r(s25.taux_brut_pour_mille, 2),
+               # risque de longévité : rythme annuel de baisse du taux à âge égal, et nombre d'années de cette baisse
+               # qu'il faut pour atteindre le choc de longévité de Solvabilité II (baisse permanente des taux, art. 138)
+               amelio_an=r(100 * (1 - (s25.taux_standardise_ref2025_pour_mille / s04.taux_standardise_ref2025_pour_mille) ** (1 / 21)), 2),
+               choc_long=REF["choc_longevite"],
+               ans_choc_long=r(np.log(1 - REF["choc_longevite"] / 100) / np.log((s25.taux_standardise_ref2025_pour_mille / s04.taux_standardise_ref2025_pour_mille) ** (1 / 21)), 0)),
         e0={sx: dict(an=g.annee.astype(int).tolist(), v=L(g.e0, 2)) for sx, g in e0.groupby("sexe")},
         long=dict(an=an.annee.astype(int).tolist(), n=an.nb_deces.astype(int).tolist()),
         provisoire=[2025])
@@ -1301,7 +1393,7 @@ def synthese():
     if B.get("dispo"):
         at = B.get("attrib", {}).get("total", {})
         tot = sum(at.values()) or 1
-        k["B"] = dict(v=B["hmm"]["part"][2], min=0, max=30, fmt="{v} %", lab="Semaines en régime « crise » (Markov)")
+        k["B"] = dict(v=B["hmm"]["part"][2], min=0, max=30, fmt="{v} %", lab=f"Semaines en régime « crise », {Y.index.min().year}-{DD.index.max().year} (Markov)")
         k["B_pie"] = {kk: v for kk, v in at.items()}
     if RES.get("C", {}).get("dispo"):
         k["C"] = dict(v=RES["C"]["purete"], min=0, max=100, fmt="{v} %", lab="Cohérence signatures / types")
@@ -1337,7 +1429,7 @@ def synthese():
 
 
 # =================================================================== Exécution
-for f in (axe_T, axe_A, axe_B, axe_C, axe_D, axe_E, axe_F, axe_H, axe_G, axe_R, axe_I, axe_N, axe_J, axe_S, axe_M, axe_V):
+for f in (axe_T, axe_A, axe_B, axe_C, axe_D, axe_E, axe_F, axe_H, axe_G, axe_R, axe_I, axe_N, axe_J, axe_S, axe_M, axe_V, axe_Q):
     f()
 synthese()
 RES["refs"] = REFS

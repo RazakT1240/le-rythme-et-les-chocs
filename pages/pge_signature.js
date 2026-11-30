@@ -5,14 +5,14 @@ RENDER.signature = () => {
   app("signature", head("signature", "La forme d'un choc trahit sa cause", "Typologie automatique des épisodes par mélange gaussien, sans lui donner la cause."));
   if (!ok("C")){ app("signature", `<div id="c-x"></div>`); miss("c-x"); return; }
   const big = [...Cc.prof].sort((a, b) => b.total - a.total)[0];
-  app("signature", kpis([[Cc.k, "groupes retenus par le critère BIC", 1], [nf(Cc.purete, 0) + " %", "d'accord avec les causes connues"], [nf(M.n_ep), "épisodes classés"], [big.n, `épisodes dans le groupe le plus lourd`]], KN.signature) +
+  app("signature", kpis([[Cc.k, "familles de chocs trouvées par le modèle (critère BIC)", 1], [nf(Cc.purete, 0) + " %", "d'accord avec les causes connues"], [nf(M.n_ep), "épisodes classés"], [big.n, `épisodes dans le groupe le plus lourd`]], KN.signature) +
     `<div class="g g21">${card("c-sc", "Carte des signatures", "Chaque bulle est un épisode ; couleur = groupe trouvé par le modèle ; taille = décès en excès", "ch lg", `<div id="c-leg"></div>`)}
     <div class="card rv"><h3>Profil des groupes</h3><p class="s">Valeurs médianes ; chaque axe est rapporté au groupe le plus élevé. Survolez une forme pour les valeurs</p><div id="c-tab"></div><div id="c-bic" class="ch sm" style="height:180px"></div></div></div>
-    <div class="g g2 mt">${card("c-kp", "Densité des pics, par type de choc", "Estimation par noyau : intensité du pic (% au-dessus de l'attendu)", "ch", `<div class="cleg"></div>`)}
-    ${card("c-kd", "Densité des durées, par type de choc", "Estimation par noyau : durée de l'épisode (jours, échelle log)", "ch", `<div class="cleg"></div>`)}</div><div class="mt">` +
-    ins([`Le critère BIC retient <b>${Cc.k} groupes</b>. Ils recoupent à <b>${nf(Cc.purete, 0)} %</b> les causes connues (hiver, chaleur, Covid) alors que le modèle ne les connaît pas : la durée, le pic et la saison suffisent à reconnaître un choc.`,
+    <div class="mt">${card("c-kp", "Intensité du pic, par type de choc", "Répartition lissée : % de décès au-dessus de l'attendu au plus fort de l'épisode", "ch", `<div class="cleg"></div>`)}</div><div class="mt">` +
+    ins([`Le modèle trouve de lui-même <b>${Cc.k} familles</b> de chocs (critère BIC). Ils recoupent à <b>${nf(Cc.purete, 0)} %</b> les causes connues (hiver, chaleur, Covid) alors que le modèle ne les connaît pas : la durée, le pic et la saison suffisent à reconnaître un choc.`,
       `Les chocs d'été sont <b>brefs et pointus</b> ; ceux d'hiver <b>longs et étalés</b>. La réponse n'est pas la même : alerte et rafraîchissement d'un côté, capacité hospitalière de l'autre.`,
-      `Pour l'assureur : un choc reconnu dès ses premiers jours permet d'en anticiper la durée, donc la charge finale à provisionner.`]) + `</div>`);
+      `Pour l'assureur : un choc reconnu dès ses premiers jours permet d'en anticiper la durée, donc la charge finale à provisionner.`]) + `</div>` +
+    annexe(card("c-kd", "Durée des épisodes, par type de choc", "Répartition lissée (estimation par noyau) ; jours, échelle logarithmique", "ch", `<div class="cleg"></div>`)));
   const mx = Math.max(...Cc.pts.map(p => p.ex));
   $("#c-leg").innerHTML = legend(Cc.prof.map(p => [PAL[p.c], p.nom]));
   plot("c-sc", Cc.prof.map(p => { const pts = Cc.pts.filter(q => q.c === p.c);

@@ -12,6 +12,12 @@ choc_mortalite:
   unite: "% des taux de mortalité"
   source: Règlement délégué (UE) 2015/35, article 137
   type: reglementaire
+choc_longevite:
+  libelle: Choc de longévité permanent (sous-module longévité)
+  valeur: 20
+  unite: "% de baisse des taux de mortalité"
+  source: Règlement délégué (UE) 2015/35, article 138
+  type: reglementaire
 corr_mortalite_cat:
   libelle: Corrélation entre les sous-modules mortalité et catastrophe vie
   valeur: 0.25

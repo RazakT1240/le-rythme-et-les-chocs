@@ -597,3 +597,7 @@ function spin(nd){
   })(t0);
 }
 
+
+// annexe de page : détails statistiques utiles au spécialiste, hors du fil de lecture
+const annexe = (html, sous = "Pour aller plus loin : ces graphiques détaillent les résultats ci-dessus, sans être nécessaires à la lecture") =>
+  `<section class="annexe mt"><div class="annexe-h"><span class="annexe-k">Annexe</span><h3>Détails statistiques</h3><p class="s">${sous}</p></div>${html}</section>`;

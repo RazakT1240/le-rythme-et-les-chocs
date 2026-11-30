@@ -5,8 +5,8 @@ RENDER.sante = () => {
   if (!ok("S")){ app("sante", `<div id="s-x"></div>`); miss("s-x", "Nécessite les comptes de la santé Eurostat."); return; }
   const k = S.k, lt = S.ltc;
   app("sante", kpis([[nf(k.tot, 0) + " Md€", `dépense courante de santé en ${S.last} (${nf(k.pib, 1)} % du PIB)`], [nf(k.exc_cov, 0) + " Md€", "surcoût 2020-2022 par rapport à la tendance 2006-2019", 1],
-    [nf(k.par_deces, 0) + " k€", "de dépense supplémentaire par décès en excès du Covid"], [lt ? nf(lt.part, 0) + " %" : "–", "de la dépense consacrée aux soins de longue durée"]], KN.sante) +
-    `<div class="g g21">${card("h-tot", "Dépense courante de santé et tendance d'avant-crise", "Md€ courants ; l'aire colorée est l'écart à la tendance log-linéaire 2006-2019", "ch lg", legend([[C.ink,"Dépense observée"],["#9a958d","Tendance 2006-2019"],[C.accent,"Surcoût"]]))}
+    [k.prev21 ? nf(k.prev21, 1) + " Md€" : "–", k.prev21 ? `de prévention en 2021 (vaccination, dépistage), contre ${nf(k.prev19, 1)} Md€ en 2019` : "de prévention"], [lt ? nf(lt.part, 0) + " %" : "–", "de la dépense consacrée aux soins de longue durée"]], KN.sante) +
+    `<div class="g g21">${card("h-tot", "Dépense courante de santé et tendance d'avant-crise", "Md€ courants ; l'aire colorée est l'écart à la tendance 2006-2019 (croissance constante)", "ch lg", legend([[C.ink,"Dépense observée"],["#9a958d","Tendance 2006-2019"],[C.accent,"Surcoût"]]))}
     ${card("h-pib", "Poids dans l'économie", "Dépense courante de santé en % du PIB", "ch lg")}</div>${croixAnnote()}
     <div class="g g3 mt">${card("h-prev", "La signature budgétaire d'une épidémie", "Prévention : vaccination, dépistage, surveillance (Md€)", "ch")}
     ${card("h-ltc", "Grand âge et soins de longue durée", "Indices base 100 en " + (lt ? lt.an[0] : ""), "ch", legend([[C.accent,"Soins de longue durée"],[C.ink,"Personnes de 85 ans et plus"],["#9a958d","Dépense totale"]]))}
@@ -14,9 +14,9 @@ RENDER.sante = () => {
     <div class="g g2 mt">${card("h-vvs", "Coût sociétal des chocs", "Valeur statistique de la vie (3 M€, Quinet 2013) et dépense de santé annuelle, en Md€", "ch")}<div id="h-ins" class="rv"></div></div>`);
   $("#h-ins").innerHTML = ins([
     `[[hausse]]Hors crise, la dépense croît de ${nf(k.cagr, 1)} % par an (tendance 2006-2019) ; elle atteint ${nf(k.tot, 0)} Md€ en ${S.last}, soit ${nf(k.hab, 0)} € par habitant en ${k.hab_an}.`,
-    `Avec le Covid-19, la dépense dépasse sa tendance de ${nf(k.exc_cov, 0)} Md€ sur 2020-2022 (dont ${nf(k.exc21, 0)} Md€ en 2021) et passe de ${nf(k.pib19, 1)} % à ${nf(k.pib21, 1)} % du PIB. Rapporté aux ${nf(k.deaths_cov)} décès en excès, cela fait ≈ ${nf(k.par_deces, 0)} k€ par décès en excès.`,
+    `Avec le Covid-19, la dépense dépasse sa tendance de ${nf(k.exc_cov, 0)} Md€ sur 2020-2022 (dont ${nf(k.exc21, 0)} Md€ en 2021) et passe de ${nf(k.pib19, 1)} % à ${nf(k.pib21, 1)} % du PIB.`,
     k.prev21 && `La prévention passe de ${nf(k.prev19, 1)} Md€ en 2019 à ${nf(k.prev21, 1)} Md€ en 2021 (dépistage et vaccination) : la trace comptable d'un choc épidémique.`,
-    lt && `La dépense de longue durée suit le nombre de personnes de 85 ans et plus avec une élasticité de ${nf(lt.elast, 2)} (≈ ${nf(lt.per85/1000, 0)} k€ par personne de 85 ans et plus et par an). ${lt.elast > 1 ? "Elle croît plus vite que le grand âge lui-même." : ""}`,
+    lt && `La dépense de longue durée suit le nombre de personnes de 85 ans et plus : quand leur nombre augmente de 1 %, elle augmente de ${nf(lt.elast, 2)} % (élasticité ; ≈ ${nf(lt.per85/1000, 0)} k€ par personne de 85 ans et plus et par an). ${lt.elast > 1 ? "Elle croît plus vite que le grand âge lui-même." : ""}`,
     `En valeur statistique de la vie, la canicule de 2003 représente ≈ ${nf(k.c03, 0)} Md€ (${nf(k.pct03, 0)} % de la dépense de santé ${S.last}) et le Covid 2020-2022 ≈ ${nf(k.ccov, 0)} Md€ : la perte de vies dépasse de loin le surcoût sanitaire.`,
     `<b>Pour l'assureur santé et prévoyance :</b> un choc de mortalité s'accompagne d'un choc de frais de soins ; les deux doivent être scénarisés ensemble dans l'ORSA.`]);
   const an = S.an, up = S.tot.map((v, i) => Math.max(v, S.trend[i]));

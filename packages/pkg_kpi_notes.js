@@ -126,8 +126,8 @@ const KN = {
      assur:"Le socle des contrats santé et prévoyance."},
     {sp:D.S.exc, lire:"Écart cumulé à la tendance d'avant-crise pendant le Covid-19.",
      assur:"Un choc de mortalité s'accompagne d'un choc de frais de soins : à scénariser ensemble."},
-    {lire:"Ce surcoût rapporté au nombre de décès en excès de la même période.",
-     assur:"Un ordre de grandeur pour coupler choc de mortalité et choc santé dans l'ORSA."},
+    {lire:"Dépense de prévention (vaccination, dépistage, surveillance) l'année la plus chargée du Covid-19, comparée à l'année d'avant.",
+     assur:"Une épidémie se lit aussi dans les comptes : les frais de prévention montent avec le choc de mortalité."},
     {lire:"Part de la dépense consacrée aux soins de longue durée.",
      assur:"Elle croît avec le grand âge : un enjeu de dépendance autant que de santé."}],
 };

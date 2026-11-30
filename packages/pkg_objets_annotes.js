@@ -175,8 +175,7 @@ function croixAnnote(){
     jeux:[{nom:"Dépense", media:oaImg("obj_lit", "Un lit d'hôpital", 64, true) || croix3d(col), ecg:{lab:`Écart à la tendance, ${S.first}-${S.last} (Md€)`, val:`${nf(k.exc_cov, 0)} Md€ de surcoût`, ys:S.exc, col:C.accent},
         tags:[oaT(.35, .3, "g", .06, `${nf(k.tot, 0)} Md€`, `dépense courante de santé en ${S.last}`, col),
           oaT(.15, .62, "g", .36, `${nf(k.pib, 1)} %`, "du PIB", C.ink2),
-          oaT(.82, .32, "d", .08, `${nf(k.exc_cov, 0)} Md€`, "de surcoût 2020-2022 par rapport à la tendance", C.covid),
-          oaT(.7, .8, "d", .5, `${nf(k.par_deces, 0)} k€`, "de dépense en plus par décès en excès du Covid-19", C.accent)]},
+          oaT(.82, .32, "d", .08, `${nf(k.exc_cov, 0)} Md€`, "de surcoût 2020-2022 par rapport à la tendance", C.covid)]},
       {nom:"Coût sociétal", media:oaImg("obj_euros", "Des billets en euros", 90) || croix3d(col), ecg:{lab:`Écart à la tendance, ${S.first}-${S.last} (Md€)`, val:`${nf(k.exc_cov, 0)} Md€ de surcoût`, ys:S.exc, col:C.accent},
         tags:[oaT(.4, .1, "g", .06, `${nf(k.c03, 1)} Md€`, `canicule de 2003 en valeur statistique de la vie (${nf(k.pct03, 1)} % de la dépense)`, C.chaleur),
           oaT(.2, .5, "g", .36, `${nf(k.ccov, 0)} Md€`, `Covid-19 en valeur statistique de la vie (${nf(k.pctcov, 0)} %)`, C.covid),
@@ -210,7 +209,7 @@ function marteauAnnote(){
   return objetAnnote({id:"oa-marteau", titre:"Les chiffres derrière les recommandations", sous:"Les faits sur lesquels reposent les recommandations",
     jeux:[{nom:"Régulateur", media:img, tags:[
         oaT(.62, .2, "g", .06, `${nf(I.seuil, 2)} pt`, "choc catastrophe annuel de la formule standard", C.ink2),
-        oaT(.25, .55, "g", .4, `${nf(I.cum.pt, 3)} pt`, `Covid-19 cumulé sur trois ans : ${I.cum.pt > I.seuil ? "au-dessus" : "en dessous"} du choc annuel`, C.covid),
+        oaT(.25, .55, "g", .4, `${nf(I.cum.pt, 3)} pt`, `Covid-19 cumulé sur trois ans : ${I.cum.pt > I.seuil ? "au-dessus" : "en dessous"} du choc catastrophe, mais sous le choc de mortalité (+${nf(I.mort15 ? I.mort15.pct : 0, 0)} % des taux)`, C.covid),
         oaT(.62, .42, "d", .08, `ρ = ${nf(I.catnat ? I.catnat.rho_mort ?? I.catnat.rho ?? 0 : 0, 2)}`, "sécheresse et surmortalité d'été, année par année", C.hiver),
         E ? oaT(.62, .78, "d", .5, nf(E.exces), `décès en excès : ${E.lab} (provisoire)`, C.chaleur) : null].filter(Boolean)},
       {nom:"Assureurs", media:oaImg("obj_parapluie", "Un parapluie", 66, true) || img, tags:[

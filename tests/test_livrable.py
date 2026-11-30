@@ -46,7 +46,7 @@ def test_format_des_nombres():
 
 # G1 : aucun chiffre écrit à la main. Seuls ces paramètres et définitions sont permis dans le code de l'interface.
 PERMIS = {"0,15 pt", "99,5 %", "20 %", "58 ans", "85 ans", "5 °C", "6 %", "75 ans", "90 jours", "80 %", "15 %",
-          "8 000 décès", "5 jours", "35 %", "25 %", "0 %", "1 %", "5 %", "10 %", "3 ans", "15%", "24%", "19%"}
+          "8 000 décès", "5 jours", "35 %", "25 %", "0 %", "1 %", "5 %", "10 %", "3 ans", "15%", "24%", "19%", "95 %"}  # 95 % : niveau des intervalles de confiance (définition)
 MOTIF = re.compile(r"(?<![\w$.{#-])(\d{1,3}(?:[   ]\d{3})+|\d+,\d+|\d+)\s?(%|‰|°C|décès|Md€|M€|pt\b|ans\b|jours\b)")
 
 

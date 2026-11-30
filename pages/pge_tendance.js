@@ -40,6 +40,7 @@ RENDER.tendance = () => {
     ins([`Les décès augmentent de <b>+${nf(k.hausse_deces, 0)} %</b> depuis 2004, mais à structure par âge égale le taux de mortalité <b>baisse de ${nf(-k.baisse_risque, 0)} %</b> (${nf(k.std04, 1)} → ${nf(k.std25, 1)} ‰).`,
       `[[hausse]]L'arrivée des générations nombreuses aux grands âges ajoute <b>${nf(d.structure)}</b> décès ; la croissance de la population en ajoute <b>${nf(d.taille)}</b> ; la baisse du risque en retire <b>${nf(-d.risque)}</b>.`,
       `[[info]]Changer le découpage des âges fait varier l'effet de structure (${d.sens.map(x => nf(x.structure)).join(" à ")}), jamais le sens du résultat ; avec la structure de 2004 comme référence, la baisse du risque est de ${nf(-k.baisse_risque_ref2004, 0)} %.`,
+      k.amelio_an && `[[regle]]<b>Le revers : le risque de longévité.</b> À âge égal, le risque de décès baisse d'environ ${nf(k.amelio_an, 1)} % par an. Pour un assureur qui verse des rentes à vie, chaque année gagnée se paie. Solvabilité II teste ce risque par une baisse permanente de ${nf(k.choc_long, 0)} % des taux de mortalité (art. 138) : c'est à peu près ${nf(k.ans_choc_long, 0)} ans de la baisse observée depuis 2004.`,
       `Pour l'assureur : un nombre de sinistres en hausse ne signifie pas un risque en hausse. On tarife et on provisionne en <b>taux par âge</b>, jamais en nombre de décès.`]) + `</div>`);
   const base = [0, d.d04, d.d04 + d.taille, d.d04 + d.taille + d.structure, 0];
   const val = [d.d04, d.taille, d.structure, d.risque, d.d25];

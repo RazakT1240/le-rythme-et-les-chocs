@@ -17,13 +17,14 @@ RENDER.moisson = () => {
       titreA:`${nf(p85, 0)} % des décès habituels ont 85 ans ou plus`,
       titreF:`Les 85 ans et plus portent ${nf(f85, 0)} % de l'excès des grands chocs`}; })();
   app("moisson", kpis([[sgn(Dd.med.chaleur, 0) + " %", "compensation médiane à 90 jours, chaleur", 1], [sgn(Dd.med.hiver, 0) + " %", "épidémies d'hiver"],
-    [Dd.med.covid != null ? sgn(Dd.med.covid, 0) + " %" : "–", "Covid-19"], [a22 ? nf(a22["85+"], 0) + " %" : "–", "des décès en excès de l'été 2022 chez les 85 ans et plus"]], KN.moisson) +
+    [Dd.med.covid != null ? sgn(Dd.med.covid, 0) + " %" : "–", "Covid-19"], [a22 ? nf(a22["85+"], 0) + " %" : "–", "des décès en excès des canicules de 2022 chez les 85 ans et plus"]], KN.moisson) +
     `<div class="g g2">${card("d-cum", "Décès en excès cumulés, de l'épisode à J+90", "Le point marque la fin de l'épisode", "ch lg", `<div id="d-leg"></div>`)}
     ${card("d-box", "Compensation à 90 jours, par type de choc", "Part de l'excès « rendue » ensuite (négatif : la surmortalité continue)", "ch lg")}</div>${sablierAnnote()}
     <div class="g g12 mt">${card("d-ann", AGEF.titreA, "Décès habituels par âge (fichier des décès, 2015-2025) : la référence des chocs", "gx-box")}
     ${card("d-flux", AGEF.titreF, "Décès en excès des cinq grands chocs étudiés : du type de choc à l'âge des personnes décédées", "gx-box")}</div>
     <div class="g g2 mt">${card("d-age", "Qui meurt pendant les chocs ?", "Répartition par âge des décès en excès (fichier des décès, 2015-2025)", "ch")}<div class="rv" id="d-ins"></div></div>`);
   $("#d-ins").innerHTML = ins([`La compensation médiane à 90 jours est de ${nf(Dd.med.chaleur, 0)} % pour la chaleur, ${nf(Dd.med.hiver, 0)} % pour l'hiver. ${Dd.med.chaleur < 0 ? "Après une canicule, la surmortalité <b>se poursuit</b> au lieu de se résorber." : ""}`,
+    D.V && D.V.ete && D.V.ete.ete_complet && D.V.ete.reste < 0 && `[[info]]Exception récente : après la ${D.V.ete.lab.toLowerCase()}, le reste de l'été est passé sous l'attendu (${sgn(D.V.ete.reste)} décès), soit environ ${nf(D.V.ete.compens, 0)} % de l'excès compensé. La règle générale tient (la plupart des décès de chaleur ne sont pas rattrapés), mais une part peut n'être qu'avancée.`,
     a22 && `Pendant les canicules de 2022, ${nf(a22["85+"], 0)} % des décès en excès concernent les 85 ans et plus, contre ${nf(Dd.ages.ref["85+"], 0)} % des décès habituels.`,
     `<b>Pour l'assureur :</b> ces décès sont une perte définitive de capitaux sous risque, pas un simple décalage de trésorerie ; les rentes viagères en sont allégées d'autant.`]);
   const ks = Object.keys(Dd.curves), cc = {"Canicule d'août 2003":C.chaleur, "Canicules 2022":"#f0a37f", "Canicules 2019":"#f6c9b3", "Covid-19, 1re vague":C.covid, "Grippe 2016-17":C.hiver, "Grippe de Hong Kong 1969-70":"#9cc0ea"};

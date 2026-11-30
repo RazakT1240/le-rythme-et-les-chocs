@@ -11,15 +11,15 @@ RENDER.territoires = () => {
   app("territoires", `<div class="miss" style="border-style:solid"><b>À lire avant les SMR</b>Les décès sont comptés dans le département où ils surviennent, pas dans celui du domicile : une partie des écarts de SMR reflète l'implantation des hôpitaux. On lit donc ces cartes comme des contrastes indicatifs, et les excès pendant les chocs (écart à la mortalité habituelle du même département) comme le signal le plus fiable.</div>`);
   if (!ok("G")){ app("territoires", `<div id="g-x"></div>`); miss("g-x"); return; }
   const cor = G.cor || {};
-  app("territoires", kpis([[G.smr ? nf(G.k.smr_max, 0) : "–", "SMR le plus élevé : " + G.k.dep_max, 1], [G.smr ? nf(G.k.smr_min, 0) : "–", "SMR le plus bas : " + G.k.dep_min],
-    [nf(G.moran.I, 2), `I de Moran (p = ${nf(G.moran.p, 3)})`], [cor.pauv ? "ρ = " + nf(cor.pauv.rho, 2) : "–", "corrélation SMR - taux de pauvreté"]], KN.territoires) +
+  app("territoires", kpis([[G.smr ? nf(G.k.smr_max, 0) : "–", "mortalité à âge égal la plus haute (100 = France ; SMR) : " + G.k.dep_max, 1], [G.smr ? nf(G.k.smr_min, 0) : "–", "la plus basse : " + G.k.dep_min],
+    [nf(G.moran.I, 2), `les départements voisins se ressemblent (indice de Moran, de 0 à 1 ; p = ${nf(G.moran.p, 3)})`], [cor.pauv ? "ρ = " + nf(cor.pauv.rho, 2) : "–", "lien entre pauvreté et mortalité à âge égal (corrélation, de −1 à 1)"]], KN.territoires) +
     balanceAnnote() + `<div class="card rv"><h3>Carte interactive des départements</h3><p class="s">Choisissez un thème puis un indicateur ; survolez un département pour le détail</p><div id="g-map"></div></div>
-    <div class="g g3 mt">${card("g-cor", "Qu'est-ce qui accompagne la surmortalité ?", "Corrélations de rang (Spearman) avec le SMR, 96 départements", "ch")}
+    <div class="g g3 mt">${card("g-cor", "Qu'est-ce qui accompagne la surmortalité ?", "Lien de chaque facteur avec la mortalité à âge égal (corrélation de rang, de −1 à 1), 96 départements", "ch")}
     ${card("g-sc", "Pauvreté et surmortalité", "Chaque point est un département ; couleur : température estivale", "ch")}
     ${card("g-reg", "Régression multiple", "Coefficients standardisés (points de SMR pour +1 écart-type, IC à 95 %)", "ch")}</div>
-    ${card("g-pipe", "Les 96 départements en tuyaux d'orgue", "SMR 2015-2019 classé du plus élevé au plus bas ; couleur : quintile de niveau de vie médian", "ch lg", legend(QCOL.map((c, i) => [c, QLAB[i]])))}
+    <div class="mt" id="g-ins"></div>` + annexe(`${card("g-pipe", "Les 96 départements classés", "SMR 2015-2019 du plus élevé au plus bas ; couleur : quintile de niveau de vie médian", "ch lg", legend(QCOL.map((c, i) => [c, QLAB[i]])))}
     <div class="g g12 mt"><div class="card rv"><h3>Nuage des départements</h3><p class="s">Taille = écart à la moyenne nationale ; rouge : surmortalité, bleu : sous-mortalité</p><div id="g-wc"></div></div>
-    <div class="card rv"><h3>Statistiques descriptives des indicateurs départementaux</h3><p class="s">96 départements (n = 96 pour chaque indicateur) ; dernière colonne : distribution (points), boîte interquartile et médiane</p><div id="g-desc" style="overflow-x:auto"></div></div></div><div class="mt" id="g-ins"></div>`);
+    <div class="card rv"><h3>Statistiques descriptives des indicateurs départementaux</h3><p class="s">96 départements (n = 96 pour chaque indicateur) ; dernière colonne : distribution (points), boîte interquartile et médiane</p><div id="g-desc" style="overflow-x:auto"></div></div></div>`));
   mapWidget($("#g-map"), G.smr ? "smr" : "p75");
   const lab = {niv:"Niveau de vie médian", pauv:"Taux de pauvreté", dens:"Densité (log)", p75:"Part des 75 ans et plus", tete:"Température estivale", route:"Mortalité routière"};
   const ck = Object.keys(cor).sort((a, b) => cor[a].rho - cor[b].rho);
@@ -55,10 +55,10 @@ RENDER.territoires = () => {
   $("#g-ins").innerHTML = ins([
     NS.rho != null && `Plus on va vers le nord, plus la mortalité à âge égal augmente (corrélation de rang ρ = ${nf(NS.rho, 2)}, p = ${nf(NS.p, 3)}) : SMR moyen de ${nf(NS.smr_nord, 1)} dans la moitié nord des départements, ${nf(NS.smr_sud, 1)} dans la moitié sud.`,
     G.smr && `À âge et sexe égaux, le SMR va de ${nf(G.k.smr_min, 0)} (${G.k.dep_min}) à ${nf(G.k.smr_max, 0)} (${G.k.dep_max}). Les valeurs isolées peuvent refléter un grand hôpital, les décès étant comptés au lieu de décès.`,
-    `L'indice de Moran vaut ${nf(G.moran.I, 2)} (p = ${nf(G.moran.p, 3)}). ${G.moran.p < .05 ? "La surmortalité forme des grappes régionales (Nord et Hauts-de-France au-dessus, Ouest francilien et Alpes en dessous) : voir la carte LISA." : ""}`,
-    cor.pauv && `Le SMR croît avec le taux de pauvreté (ρ = ${nf(cor.pauv.rho, 2)}, p = ${nf(cor.pauv.p, 3)})${q ? ` ; SMR moyen de ${nf(q["0"], 0)} dans le quart des départements les plus modestes contre ${nf(q["3"], 0)} dans le quart le plus aisé` : ""}.`,
+    `Les départements voisins se ressemblent (indice de Moran : ${nf(G.moran.I, 2)}, p = ${nf(G.moran.p, 3)}). ${G.moran.p < .05 ? "La surmortalité forme des grappes régionales (Nord et Hauts-de-France au-dessus, Ouest francilien et Alpes en dessous) : voir la carte des grappes (LISA)." : ""}`,
+    cor.pauv && `Le SMR croît avec le taux de pauvreté (ρ = ${nf(cor.pauv.rho, 2)}, p = ${nf(cor.pauv.p, 3)})${D.R && D.R.quint ? ` ; SMR moyen de ${nf(D.R.quint.smr.m[0], 0)} dans les 20 % de départements les plus modestes contre ${nf(D.R.quint.smr.m[4], 0)} dans les 20 % les plus aisés (page « Niveau de vie »)` : ""}.`,
     cor.tete && `[[info]]Les départements plus chauds en été ont une mortalité structurelle plus <b>basse</b> (ρ = ${nf(cor.tete.rho, 2)}) : le gradient nord-sud domine, la chaleur tue lors des chocs mais pas « en moyenne ».`,
-    G.reg && `La régression multiple atteint un R² de ${nf(G.reg.r2, 2)}. Les facteurs sont corrélés entre eux (niveau de vie et pauvreté) : la lecture bivariée est plus robuste que les coefficients isolés.`,
+    G.reg && `Ensemble, ces facteurs n'expliquent que ${nf(100 * G.reg.r2, 0)} % des écarts entre départements (R² de la régression multiple). Les facteurs sont corrélés entre eux (niveau de vie et pauvreté) : la lecture bivariée est plus robuste que les coefficients isolés.`,
     `<b>Pour l'assureur :</b> la concentration d'un portefeuille sur les départements modestes du Nord cumule surmortalité structurelle et exposition aux épidémies d'hiver.`]);
 };
 
