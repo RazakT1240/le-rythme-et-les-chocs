@@ -1,5 +1,5 @@
 // ================================================================ CARTES : zoom, déplacement (inspiration « Risque routier »)
-// Livrable 100 % hors ligne (règlement du concours) : aucun fond de carte en ligne.
+// Livrable entièrement hors ligne (règlement du concours) : aucun fond de carte en ligne.
 const carteCtrl = () => `<div class="mctrl noprint"><button data-z="in" title="Zoomer" aria-label="Zoomer">+</button><button data-z="out" title="Dézoomer" aria-label="Dézoomer">−</button>
   <button data-z="reset" title="Recentrer" aria-label="Recentrer">${icon("repeat")}</button></div>
 `;
