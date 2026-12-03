@@ -3,27 +3,37 @@
 </div></div>
 <div class="mth">
 <nav class="toc">
-  <a href="#m-rythme">1. Référence et saisonnalité</a>
-  <a href="#m-chocs">2. Chocs et attribution</a>
-  <a href="#m-hmm">3. Markov caché</a>
-  <a href="#m-signature">4. Signature des chocs</a>
-  <a href="#m-moisson">5. Effet moisson</a>
-  <a href="#m-recurrence">6. Rythme des chocs</a>
-  <a href="#m-ete">7. Chaleur par période</a>
-  <a href="#m-plan">8. Plan canicule</a>
-  <a href="#m-territoires">9. Territoires</a>
-  <a href="#m-niveau">9 bis. Niveau de vie</a>
-  <a href="#m-solva">10. Solvabilité II et ORSA</a>
-  <a href="#m-catnat">10 bis. CatNat et non-vie</a>
-  <a href="#m-sante">11. Santé</a>
-  <a href="#m-route">12. Route</a>
-  <a href="#m-risque">13. Simulateur de risque</a>
-  <a href="#m-tables">14. Tables réglementaires</a>
+  <a href="#m-tendance">1. Tendance</a>
+  <a href="#m-rythme">2. Référence et saisonnalité</a>
+  <a href="#m-chocs">3. Chocs et attribution</a>
+  <a href="#m-hmm">4. Markov caché</a>
+  <a href="#m-signature">5. Signature des chocs</a>
+  <a href="#m-moisson">6. Effet moisson</a>
+  <a href="#m-recurrence">7. Rythme des chocs</a>
+  <a href="#m-territoires">8. Territoires</a>
+  <a href="#m-niveau">9. Niveau de vie</a>
+  <a href="#m-ete">10. Chaleur par période</a>
+  <a href="#m-plan">11. Plan canicule</a>
+  <a href="#m-solva">12. Solvabilité II et ORSA</a>
+  <a href="#m-tables">13. Tables réglementaires</a>
+  <a href="#m-risque">14. Simulateur de risque</a>
   <a href="#m-valid">15. Validation</a>
 </nav>
 <div>
 
-<section class="msec" id="m-rythme"><h3><small>Axe rythme</small>1. Mortalité de référence et saisonnalité</h3>
+<h4 class="mpart">1. Bien mesurer</h4>
+
+<section class="msec" id="m-tendance"><h3><small>Axe tendance</small>1. Taux à âge égal et décomposition de la hausse des décès</h3>
+<p>Le taux standardisé de l'année \(a\) applique les taux de mortalité par âge \(x\) et sexe \(s\), \(m_{x,s,a} = D_{x,s,a}/E_{x,s,a}\), à une population de référence fixe (structure de 2025) : il ne garde que l'évolution du risque.</p>
+<div class="eq">$$\text{TS}_a = \sum_{x,s} w_{x,s}\, m_{x,s,a}, \qquad w_{x,s} = \frac{P_{x,s,2025}}{\sum_{x,s} P_{x,s,2025}}$$</div>
+<p>La variation des décès entre deux années se décompose exactement (méthode de Das Gupta) en trois effets, sans résidu :</p>
+<div class="eq">$$D_a = N_a \sum_{x,s} c_{x,s,a}\, m_{x,s,a}, \qquad D_{a_1} - D_{a_0} = \Delta_{\text{taille}} + \Delta_{\text{structure}} + \Delta_{\text{risque}}$$</div>
+<div class="nt"><span>\(N_a\)</span><span>population totale ; \(c_{x,s,a}\) : part de chaque âge et sexe ; \(E_{x,s,a}\) : exposition au risque (population moyenne)</span>
+<span>\(D_{x,s,a}\)</span><span>décès du fichier des personnes décédées, calés sur le total annuel de l'Insee (T1DEC)</span></div>
+<p><b>Période.</b> De 1990, première année où l'on connaît à la fois les décès et la population par âge, à 2025 (1997 exclu : fichier incomplet). Tests de sensibilité : départ en 2004 (point bas des décès), arrêt en 2019 (avant le Covid-19), âges par année, par cinq ou par dix ans. Rythme annuel de baisse du risque entre \(a\) et \(b\) : \(1 - (\text{TS}_b/\text{TS}_a)^{1/(b-a)}\).</p>
+</section>
+
+<section class="msec" id="m-rythme"><h3><small>Axe rythme</small>2. Mortalité de référence et saisonnalité</h3>
 <p>Les décès quotidiens \(D_t\) suivent une loi de Poisson surdispersée (quasi-Poisson) dont l'espérance \(\mu_t\) combine une tendance lente, une saisonnalité dont l'amplitude et la phase évoluent dans le temps, et des effets calendaires :</p>
 <div class="eq">$$\log \mu_t = f(t) + \sum_{k=1}^{3} \sum_{m=1}^{5} s_m(t)\left[a_{km}\sin\left(\frac{2\pi k\, j_t}{365{,}25}\right) + b_{km}\cos\left(\frac{2\pi k\, j_t}{365{,}25}\right)\right] + \gamma_{w(t)} + \delta\,\mathbb{1}_{\text{férié}}(t)$$
 $$\mathbb{E}[D_t]=\mu_t, \qquad \operatorname{Var}(D_t)=\varphi\,\mu_t$$</div>
@@ -35,7 +45,9 @@ $$\mathbb{E}[D_t]=\mu_t, \qquad \operatorname{Var}(D_t)=\varphi\,\mu_t$$</div>
 <p>Ajustement robuste à la manière d'EuroMOMO : on estime le modèle, on exclut les jours dont l'écart standardisé \(z_t=(D_t-\hat\mu_t)/\sqrt{\hat\varphi\hat\mu_t}\) dépasse 2, et l'on itère jusqu'à stabilité. L'amplitude saisonnière d'une année \(a\) est le rapport \(\max_j S_a(j)/\min_j S_a(j)\) du facteur saisonnier \(S_a\).</p>
 </section>
 
-<section class="msec" id="m-chocs"><h3><small>Axe chocs</small>2. Détection des chocs et attribution des causes</h3>
+<h4 class="mpart">2. Les chocs</h4>
+
+<section class="msec" id="m-chocs"><h3><small>Axe chocs</small>3. Détection des chocs et attribution des causes</h3>
 <p>Un choc est une suite d'au moins cinq jours où la surmortalité lissée sur 7 jours est à la fois significative et matérielle :</p>
 <div class="eq">$$Z^{(7)}_t = \frac{\sum_{u=t-3}^{t+3} \left(D_u - \hat\mu_u\right)}{\sqrt{\hat\varphi \sum_{u=t-3}^{t+3} \hat\mu_u}} > 3 \quad\text{et}\quad \frac{\sum_u D_u}{\sum_u \hat\mu_u} > 1{,}06, \qquad E = \sum_{t \in \text{épisode}} \left(D_t - \hat\mu_t\right)$$</div>
 <p>L'attribution utilise un modèle à retards distribués, avec la référence en décalage (<i>offset</i>). La référence contient déjà la saison normale : la température entre donc par son <b>écart à la normale</b> \(A_t = T_t - \bar T(j_t, a_t)\), séparément en été (mai-septembre) et en hiver (octobre-avril) :</p>
@@ -47,48 +59,34 @@ $$\text{AN}_{\text{cause}} = \sum_t \hat m_t \left(1 - e^{-(\hat\eta^{\text{caus
 <span>\(\bar\eta^{\text{cause}}_{j}\)</span><span>contribution normale du facteur ce jour de l'année (températures) ; nulle pour la grippe et le Covid, la référence étant estimée hors épidémies</span></div>
 </section>
 
-<section class="msec" id="m-hmm"><h3><small>Axe chocs</small>3. Chaîne de Markov cachée à trois régimes</h3>
+<section class="msec" id="m-hmm"><h3><small>Axe chocs</small>4. Chaîne de Markov cachée à trois régimes</h3>
 <p>Le log-ratio hebdomadaire \(y_w=\log(O_w/\hat\mu_w)\) est piloté par un état caché \(S_w \in \{\text{calme}, \text{tension}, \text{crise}\}\) :</p>
 <div class="eq">$$y_w \mid S_w = j \sim \mathcal{N}\left(m_j, \sigma_j^2\right), \qquad \Pr(S_w = j \mid S_{w-1} = i) = p_{ij}, \qquad \mathbb{E}[\text{durée}_j] = \frac{1}{1 - p_{jj}}$$</div>
 <p>Les paramètres sont estimés par maximum de vraisemblance (filtre de Hamilton), et les probabilités lissées \(\Pr(S_w=j\mid y_{1:n})\) donnent la part de chaque année passée en crise.</p>
 </section>
 
-<section class="msec" id="m-signature"><h3><small>Axe signature</small>4. Typologie des chocs par mélange gaussien</h3>
+<section class="msec" id="m-signature"><h3><small>Axe signature</small>5. Typologie des chocs par mélange gaussien</h3>
 <p>Chaque épisode \(e\) est décrit par un vecteur standardisé \(x_e\) : log-durée, log-pic, log-excès relatif, \(\cos\) et \(\sin\) de la date du pic, vitesse de montée. On ajuste :</p>
 <div class="eq">$$f(x) = \sum_{g=1}^{K} \pi_g\, \mathcal{N}\left(x; \boldsymbol{m}_g, \boldsymbol{\Sigma}_g\right), \qquad \text{BIC}(K) = -2 \log \hat L_K + p_K \log n$$</div>
 <p>Le nombre de groupes \(K \in \{2,\dots,5\}\) minimise le BIC ; chaque épisode est affecté au groupe de plus forte probabilité a posteriori. La cause n'est pas une variable du modèle : la concordance avec les causes connues mesure donc le pouvoir discriminant de la forme.</p>
 </section>
 
-<section class="msec" id="m-moisson"><h3><small>Axe moisson</small>5. Effet moisson</h3>
+<section class="msec" id="m-moisson"><h3><small>Axe moisson</small>6. Effet moisson</h3>
 <p>Avec \(E_{\text{cum}}(h)\) l'excès cumulé depuis le premier jour de l'épisode, le taux de compensation à \(h\) jours après la fin \(t_f\) vaut :</p>
 <div class="eq">$$c_h = 1 - \frac{E_{\text{cum}}(t_f + h)}{E_{\text{cum}}(t_f)}, \qquad h \in \{30, 60, 90\}$$</div>
 <p>\(c_h &gt; 0\) : une partie des décès n'a été qu'avancée ; \(c_h &lt; 0\) : la surmortalité se prolonge. La répartition par âge des décès en excès compare, groupe d'âge par groupe d'âge, les décès de l'épisode à la médiane des mêmes dates des autres années (2015-2025).</p>
 </section>
 
-<section class="msec" id="m-recurrence"><h3><small>Axe rythme des chocs</small>6. Loi des durées entre chocs</h3>
+<section class="msec" id="m-recurrence"><h3><small>Axe rythme des chocs</small>7. Loi des durées entre chocs</h3>
 <p>Soit \(X_1,\dots,X_n\) les durées (en années) entre chocs majeurs. On compare l'exponentielle (processus de Poisson, absence de mémoire) à la loi de Weibull :</p>
 <div class="eq">$$S(x) = \exp\left[-\left(\frac{x}{\lambda}\right)^{k}\right], \qquad h(x) = \frac{k}{\lambda}\left(\frac{x}{\lambda}\right)^{k-1}, \qquad \Lambda = 2\left(\ell_{\text{Weibull}} - \ell_{\text{exp}}\right) \sim \chi^2_1$$
 $$\Pr\left(\text{choc dans les 12 mois} \mid s \text{ années écoulées}\right) = 1 - \frac{S(s+1)}{S(s)}$$</div>
 <p>\(k=1\) redonne l'exponentielle ; \(k&gt;1\) : le risque croît avec le temps écoulé depuis le dernier choc.</p>
 </section>
 
-<section class="msec" id="m-ete"><h3><small>Axe été</small>7. Exposition et vulnérabilité à la chaleur</h3>
-<p>Un jour est « extrême » si \(T_t\) dépasse le 99<sup>e</sup> centile des étés 1968-1997. La vulnérabilité est estimée par période \(P\) :</p>
-<div class="eq">$$\log \mathbb{E}[D_t] = \log \hat\mu_t + \beta_P \left(\bar T_{t}^{(0\text{-}3)} - s\right)_+, \qquad \Delta_P = 100\left(e^{\beta_P} - 1\right)$$</div>
-<div class="nt"><span>\(\bar T_{t}^{(0\text{-}3)}\)</span><span>moyenne de la température sur les jours \(t-3\) à \(t\)</span>
-<span>\((u)_+\)</span><span>partie positive \(\max(u, 0)\) ; \(s\) : seuil d'effet, quatre degrés sous le seuil de chaleur extrême ; jours de juin à septembre ; même spécification que le Plan canicule (section 8)</span>
-<span>\(\Delta_P\)</span><span>% de décès supplémentaires par degré au-dessus du seuil</span></div>
-</section>
+<h4 class="mpart">3. Qui, et où</h4>
 
-<section class="msec" id="m-plan"><h3><small>Axe plan canicule</small>8. Évaluation du Plan canicule</h3>
-<p>Séries chronologiques interrompues sur l'excès estival annuel \(E_a\) (2003 exclu) :</p>
-<div class="eq">$$E_a = \beta_0 + \beta_1 (a - 2004) + \beta_2\, \mathbb{1}_{a \ge 2004} + \beta_3 (a - 2004)\, \mathbb{1}_{a \ge 2004} + \varepsilon_a$$</div>
-<p>puis interaction chaleur × période dans le modèle quotidien estival, et contrefactuel « sans plan » :</p>
-<div class="eq">$$\log \mathbb{E}[D_t] = \log \hat\mu_t + \beta\, H_t + \beta^{\star} H_t\, \mathbb{1}_{t \ge 2004}, \qquad \text{évités} = \sum_{t \ge 2004} \hat m_t \left(e^{-\hat\beta^{\star} H_t} - 1\right)$$</div>
-<p>\(H_t = (\bar T_t^{(0\text{-}3)} - s)_+\). La réduction relative de l'effet vaut \(1 - (e^{\beta + \beta^\star} - 1)/(e^{\beta} - 1)\).</p>
-</section>
-
-<section class="msec" id="m-territoires"><h3><small>Axe territoires</small>9. Surmortalité standardisée et dépendance spatiale</h3>
+<section class="msec" id="m-territoires"><h3><small>Axe territoires</small>8. Surmortalité standardisée et dépendance spatiale</h3>
 <div class="eq">$$\text{SMR}_d = 100 \times \frac{O_d}{\sum_{s,a} P_{d,s,a}\, m_{s,a}}, \qquad m_{s,a} = \frac{\sum_d O_{d,s,a}}{\sum_d P_{d,s,a}}$$
 $$I = \frac{n}{S_0} \frac{\sum_i \sum_j w_{ij}\, z_i z_j}{\sum_i z_i^2}, \qquad I_i = z_i \sum_j w_{ij} z_j$$</div>
 <div class="nt"><span>\(O_d\), \(P_{d,s,a}\)</span><span>décès observés et population du département \(d\) par sexe \(s\) et âge quinquennal \(a\)</span>
@@ -97,7 +95,7 @@ $$I = \frac{n}{S_0} \frac{\sum_i \sum_j w_{ij}\, z_i z_j}{\sum_i z_i^2}, \qquad 
 <p>Corrélations de rang de Spearman, puis régression \(\text{SMR}_d = \alpha + \sum_k \gamma_k\, \tilde x_{dk} + \varepsilon_d\) sur variables standardisées \(\tilde x\) (niveau de vie, pauvreté, densité, âge, température), écarts-types robustes HC1.</p>
 </section>
 
-<section class="msec" id="m-niveau"><h3><small>Axe niveau de vie</small>9 bis. Niveau de vie, pauvreté et mortalité</h3>
+<section class="msec" id="m-niveau"><h3><small>Axe niveau de vie</small>9. Niveau de vie, pauvreté et mortalité</h3>
 <p>Les départements sont répartis en quintiles \(Q_1,\dots,Q_5\) de niveau de vie médian \(N_d\) (Insee Filosofi). Pour chaque indicateur \(Y\) (SMR, excès d'un choc) :</p>
 <div class="eq">$$\bar Y_q = \frac{1}{|Q_q|}\sum_{d \in Q_q} Y_d, \qquad \rho_S = \operatorname{corr}\left(\operatorname{rang}(\pi_d), \operatorname{rang}(Y_d)\right)$$
 $$Y_d = \alpha + \gamma\, \tilde\pi_d + \delta_1 \log \tilde\rho_d + \delta_2\, \tilde a_d + \delta_3\, \tilde T_d + \varepsilon_d$$</div>
@@ -106,7 +104,27 @@ $$Y_d = \alpha + \gamma\, \tilde\pi_d + \delta_1 \log \tilde\rho_d + \delta_2\, 
 <span>\(\gamma\)</span><span>effet de la pauvreté « toutes choses égales par ailleurs », écarts-types robustes HC1</span></div>
 </section>
 
-<section class="msec" id="m-solva"><h3><small>Axe Solvabilité II</small>10. Modèle collectif des chocs, Solvabilité II et ORSA</h3>
+<h4 class="mpart">4. Le risque qui monte</h4>
+
+<section class="msec" id="m-ete"><h3><small>Axe été</small>10. Exposition et vulnérabilité à la chaleur</h3>
+<p>Un jour est « extrême » si \(T_t\) dépasse le 99<sup>e</sup> centile des étés 1968-1997. La vulnérabilité est estimée par période \(P\) :</p>
+<div class="eq">$$\log \mathbb{E}[D_t] = \log \hat\mu_t + \beta_P \left(\bar T_{t}^{(0\text{-}3)} - s\right)_+, \qquad \Delta_P = 100\left(e^{\beta_P} - 1\right)$$</div>
+<div class="nt"><span>\(\bar T_{t}^{(0\text{-}3)}\)</span><span>moyenne de la température sur les jours \(t-3\) à \(t\)</span>
+<span>\((u)_+\)</span><span>partie positive \(\max(u, 0)\) ; \(s\) : seuil d'effet, quatre degrés sous le seuil de chaleur extrême ; jours de juin à septembre ; même spécification que le Plan canicule (section 8)</span>
+<span>\(\Delta_P\)</span><span>% de décès supplémentaires par degré au-dessus du seuil</span></div>
+</section>
+
+<section class="msec" id="m-plan"><h3><small>Axe plan canicule</small>11. Évaluation du Plan canicule</h3>
+<p>Séries chronologiques interrompues sur l'excès estival annuel \(E_a\) (2003 exclu) :</p>
+<div class="eq">$$E_a = \beta_0 + \beta_1 (a - 2004) + \beta_2\, \mathbb{1}_{a \ge 2004} + \beta_3 (a - 2004)\, \mathbb{1}_{a \ge 2004} + \varepsilon_a$$</div>
+<p>puis interaction chaleur × période dans le modèle quotidien estival, et contrefactuel « sans plan » :</p>
+<div class="eq">$$\log \mathbb{E}[D_t] = \log \hat\mu_t + \beta\, H_t + \beta^{\star} H_t\, \mathbb{1}_{t \ge 2004}, \qquad \text{évités} = \sum_{t \ge 2004} \hat m_t \left(e^{-\hat\beta^{\star} H_t} - 1\right)$$</div>
+<p>\(H_t = (\bar T_t^{(0\text{-}3)} - s)_+\). La réduction relative de l'effet vaut \(1 - (e^{\beta + \beta^\star} - 1)/(e^{\beta} - 1)\).</p>
+</section>
+
+<h4 class="mpart">5. Pour l'assureur</h4>
+
+<section class="msec" id="m-solva"><h3><small>Axe Solvabilité II</small>12. Modèle collectif des chocs, Solvabilité II et ORSA</h3>
 <p>Le choc catastrophe vie (règlement délégué 2015/35, art. 143) est une hausse instantanée de 0,15 point du taux de mortalité, soit \(\Delta q = 0{,}0015\). La charge annuelle des chocs, en décès pour 100 000 habitants :</p>
 <div class="eq">$$S = \sum_{i=1}^{N} X_i, \qquad N \sim \mathcal{P}(\lambda), \qquad \Pr(X - u \le y \mid X &gt; u) = 1 - \left(1 + \frac{\xi\, y}{\sigma}\right)^{-1/\xi}$$
 $$\operatorname{VaR}_{99{,}5\%}(S) = \inf\{s : \Pr(S \le s) \ge 0{,}995\}, \qquad R(x) = \frac{1}{\lambda\, \Pr(X &gt; x)}$$</div>
@@ -115,27 +133,16 @@ $$\operatorname{VaR}_{99{,}5\%}(S) = \inf\{s : \Pr(S \le s) \ge 0{,}995\}, \qqua
 <p>Lien vie / non-vie : corrélation de Spearman entre le nombre annuel de reconnaissances communales de sécheresse (CatNat), de 1982 à l'avant-dernière année (reconnaissances tardives) et l'excès estival.</p>
 </section>
 
-<section class="msec" id="m-catnat"><h3><small>Axe CatNat</small>10 bis. Catastrophes naturelles et dépendance vie / non-vie</h3>
-<p>Soit \(K_a\) le nombre de reconnaissances communales de sécheresse pour des événements de l'année \(a\) (base GASPAR), \(\bar T_a\) la température moyenne de l'été et \(E_a\) l'excès de décès de juin à septembre :</p>
-<div class="eq">$$\rho_S(K, \bar T), \qquad \rho_S(K, E), \qquad \mathcal{A} = \operatorname{Top}_6(K) \cap \operatorname{Top}_6(E)$$</div>
-<p>Les deux premières corrélations mesurent la dépendance moyenne ; l'ensemble \(\mathcal{A}\) des années extrêmes communes approche la dépendance de queue, qui est celle qui compte pour une VaR à 99,5 %. Dans la formule standard de Solvabilité II, la corrélation entre les modules vie et non-vie vaut 0.</p>
+<section class="msec" id="m-tables"><h3><small>Tables réglementaires</small>13. La population face aux tables des assureurs (rapport A/E)</h3>
+<p>Pour l'année \(a\), le sexe \(s\) et une plage d'âges \(\mathcal{A}\), on rapporte les décès observés aux décès que prévoit la table \(\mathcal{T}\) pour la même population :</p>
+<div class="eq">$$\text{A/E}_{a,s}(\mathcal{T}) = 100 \times \frac{\sum_{x \in \mathcal{A}} O_{a,s,x}}{\sum_{x \in \mathcal{A}} E_{a,s,x}\; m^{\mathcal{T}}_{s,x}}, \qquad m^{\mathcal{T}}_{s,x} = \frac{1}{5}\sum_{y=x}^{x+4} -\ln\left(1 - q^{\mathcal{T}}_{s,y}\right)$$</div>
+<div class="nt"><span>\(O, E\)</span><span>décès (fichier des personnes décédées) et exposition (population moyenne de l'année, Insee), par classe d'âge quinquennale \(x\)</span>
+<span>TH/TF 00-02</span><span>tables du moment : \(q_y = 1 - l_{y+1}/l_y\) ; contrats en cas de décès</span>
+<span>TGH05/TGF05</span><span>tables par génération : pour l'année \(a\), \(q_y\) est lu dans la génération \(a - y\) ; rentes viagères</span>
+<span>Choc catastrophe</span><span>\((q_y + \Delta q)/q_y\) avec \(\Delta q\) le choc de la formule standard : son poids relatif selon l'âge</span></div>
 </section>
 
-<section class="msec" id="m-sante"><h3><small>Axe santé</small>11. Dépense de santé et coût sociétal</h3>
-<p>Même logique « référence + excès » que pour les décès, appliquée à la dépense courante de santé \(C_a\) :</p>
-<div class="eq">$$\log C_a = \alpha + g\, a + \varepsilon_a \;\; (2006 \le a \le 2019), \qquad \text{Surcoût} = \sum_{a=2020}^{2022}\left(C_a - e^{\hat\alpha + \hat g a}\right)$$
-$$\log L_a = \kappa + \epsilon \log P^{85+}_a, \qquad \text{Coût sociétal} = \text{VVS} \times E$$</div>
-<div class="nt"><span>\(g\)</span><span>taux de croissance tendanciel ; \(e^{g}-1\) : croissance annuelle hors crise</span>
-<span>\(L_a\)</span><span>dépense de soins de longue durée (santé et social) ; \(\epsilon\) : élasticité au nombre de personnes de 85 ans et plus</span>
-<span>VVS</span><span>valeur statistique de la vie, 3 M€ (Quinet, 2013) ; \(E\) : décès en excès du choc</span></div>
-</section>
-
-<section class="msec" id="m-route"><h3><small>Axe route</small>12. Mortalité routière</h3>
-<div class="eq">$$\log \mathbb{E}[N_m] = \log(\text{jours}_m) + \alpha + \tau\, t_m + \sum_{k=2}^{12} \omega_k\, \mathbb{1}_{\text{mois}(m)=k} + \theta_1\, \mathbb{1}_{\text{confinement 1}} + \theta_2\, \mathbb{1}_{\text{confinement 2}}$$</div>
-<p>\(N_m\) : tués du mois \(m\) (BAAC). \(100(e^{\tau}-1)\) : tendance annuelle ; \(100(e^{\theta_1}-1)\) : effet du premier confinement ; \(e^{\omega_k - \bar\omega}\) : indice saisonnier comparé à celui de la mortalité générale.</p>
-</section>
-
-<section class="msec" id="m-risque"><h3><small>Gestion des risques</small>13. Simulateur de risque de mortalité d'un portefeuille</h3>
+<section class="msec" id="m-risque"><h3><small>Gestion des risques</small>14. Simulateur de risque de mortalité d'un portefeuille</h3>
 <p>Pour un portefeuille de \(n\) assurés répartis par âge quinquennal \(a\) (poids \(w_a\)), de capital moyen \(K\), chaque année simulée \(s\) combine la mortalité de base et les chocs :</p>
 <div class="eq">$$X^{(s)} = \sum_{i=1}^{N^{(s)}} \left(u + Y_i\right), \quad N^{(s)} \sim \mathcal{P}(c\,\lambda), \quad Y_i \sim \text{GPD}(\xi, \sigma), \qquad r^{(s)} = (1 - \pi)\frac{X^{(s)}}{m}$$
 $$D^{(s)} \sim \mathcal{P}\left(\sum_a n\, w_a\, q_a\, \theta \left(1 + r^{(s)} v_a\right)\right), \qquad L^{(s)} = K\, D^{(s)}$$
@@ -146,15 +153,7 @@ $$\text{SCR}_{\text{interne}} = \operatorname{VaR}_{99{,}5\%}(L) - \mathbb{E}[L]
 <span>Réassurance</span><span>quote-part \(\alpha L\) ou stop-loss \(\min\left((L - P)_+, \ell\right)\) ; prime = 1,35 × espérance cédée ; rentable si \(6\% \times \Delta \text{SCR}\) dépasse la marge</span></div>
 </section>
 
-
-<section class="msec" id="m-tables"><h3><small>Tables réglementaires</small>14. La population face aux tables des assureurs (rapport A/E)</h3>
-<p>Pour l'année \(a\), le sexe \(s\) et une plage d'âges \(\mathcal{A}\), on rapporte les décès observés aux décès que prévoit la table \(\mathcal{T}\) pour la même population :</p>
-<div class="eq">$$\text{A/E}_{a,s}(\mathcal{T}) = 100 \times \frac{\sum_{x \in \mathcal{A}} O_{a,s,x}}{\sum_{x \in \mathcal{A}} E_{a,s,x}\; m^{\mathcal{T}}_{s,x}}, \qquad m^{\mathcal{T}}_{s,x} = \frac{1}{5}\sum_{y=x}^{x+4} -\ln\left(1 - q^{\mathcal{T}}_{s,y}\right)$$</div>
-<div class="nt"><span>\(O, E\)</span><span>décès (fichier des personnes décédées) et exposition (population moyenne de l'année, Insee), par classe d'âge quinquennale \(x\)</span>
-<span>TH/TF 00-02</span><span>tables du moment : \(q_y = 1 - l_{y+1}/l_y\) ; contrats en cas de décès</span>
-<span>TGH05/TGF05</span><span>tables par génération : pour l'année \(a\), \(q_y\) est lu dans la génération \(a - y\) ; rentes viagères</span>
-<span>Choc catastrophe</span><span>\((q_y + \Delta q)/q_y\) avec \(\Delta q\) le choc de la formule standard : son poids relatif selon l'âge</span></div>
-</section>
+<h4 class="mpart">Validation</h4>
 
 <section class="msec" id="m-valid"><h3><small>Validation</small>15. Prévision hors échantillon et sensibilité de la détection</h3>
 <p>Pour chaque année \(A\) (hors années Covid), la référence est ajustée sur les années antérieures à \(A\), puis prolongée sur \(A\) comme pour l'année en cours (même jour 52 semaines plus tôt, multiplié par la croissance de la tendance). On compare les décès prévus aux décès observés, sur l'année et hors des chocs, et l'on mesure la part des semaines sans choc qui tombent dans l'intervalle à 95 % de la loi quasi-Poisson. La règle de détection est ensuite rejouée en faisant varier le seuil en écarts-types, l'excès minimal et la durée minimale.</p>

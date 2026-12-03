@@ -1,4 +1,4 @@
-# Note de reprise — état au 30/11/2026
+# Note de reprise — état au 03/12/2026
 
 Lire aussi : `CLAUDE.md` (règles, et « Reprendre le projet sur une autre machine »), `README.md` (démarrage, travail
 à plusieurs) et `docs/DECISIONS.md` (choix faits). Dépôt GitHub privé : `RazakT1240/le-rythme-et-les-chocs`.
@@ -7,9 +7,11 @@ Dépôt du concours : **4 décembre 2026, 12 h** (HTML + code) ; vidéo de 3 à 
 ## Où en est le livrable
 
 - Équipe **DSR** (Deselie, Razak, Serges, Nils) ; titre **« Le rythme et les chocs »** ; fichier `dist/DSR_le_rythme_et_les_chocs.html`.
-- Parcours de 13 scènes : introduction, synthèse, tendance, rythme, chocs, territoires, été, Solvabilité II,
-  **tables réglementaires** (rapport A/E face à TH/TF 00-02 et TGH/TGF05), simulateur, recommandations, méthodologie, équipe ;
-  8 approfondissements (signature, moisson, rythme des chocs, plan canicule, niveau de vie, route, CatNat, santé).
+- **Refonte du 3/12** : récit en 5 parties, sans doublon. 1 Bien mesurer (tendance depuis 1990, rythme) ;
+  2 Les chocs (+ signature, moisson, rythme des chocs) ; 3 Qui, et où (territoires, niveau de vie intégré) ;
+  4 Le risque qui monte (la chaleur, Plan canicule intégré) ; 5 Pour l'assureur (Solvabilité II, tables réglementaires,
+  simulateur) ; puis recommandations, méthodologie (rangée par partie), équipe. Pages Route, Santé et CatNat retirées
+  (le lien CatNat / chaleur reste sur Solvabilité II).
 - Validations faites : prévision hors échantillon, sensibilité de la détection, grippe de 1918, incertitude de la VaR,
   Weibull testé contre le hasard saisonnier (méthodologie, sections 14 et 15).
 - Couverture adaptative (aucun chevauchement de 390 à 2560 px) ; identité DSR (monogramme) ; typographie française.

@@ -71,7 +71,7 @@ def test_couleurs_en_dur_ne_progressent_pas():
 
 # --- Données ----------------------------------------------------------------------------------
 def test_contrat_data(D):
-    for k in ("T", "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "N", "R", "S", "meta", "synth"):
+    for k in ("T", "A", "B", "C", "D", "E", "F", "G", "H", "I", "R", "TR", "meta", "synth"):
         assert k in D, k
     d = D["T"]["decomp"]
     assert abs(d["d0"] + d["taille"] + d["structure"] + d["risque"] - d["d25"]) <= 2, "décomposition non additive"
@@ -89,20 +89,16 @@ def test_titres_messages(D):
     assert a["hiver"] > 0 and a["amp20"] > a["ampmin"], "Rythme : « on meurt plus l'hiver, le battement se ré-accentue »"
     t = D["F"]["temp"]
     assert t["j_apres"] > t["j_avant"] and t["periodes"][-1]["rr"] < t["periodes"][0]["rr"], "Été : « plus de jours chauds, chaque degré tue moins »"
-    assert D["H"]["temp"]["rr_ap"] < D["H"]["temp"]["rr_av"], "Plan canicule : « a réduit l'effet de la chaleur »"
+    assert D["H"]["temp"]["rr_ap"] < D["H"]["temp"]["rr_av"], "La chaleur : « depuis le Plan canicule, chaque degré tue moins »"
     assert D["D"]["med"]["chaleur"] < 0, "Moisson : « les décès ne sont pas rattrapés »"
     assert D["E"]["majeurs"]["p_lr"] < 0.05 and D["E"]["majeurs"]["k"] > 1, "Récurrence : « pas au hasard »"
-    j, jt = D["J"]["saison"], D["J"]["saison_tot"]
-    assert j.index(max(j)) in (5, 6, 7) and jt.index(max(jt)) in (11, 0, 1), "Route : « la route tue l'été, la maladie l'hiver »"
     i = D["I"]
     assert i["top"][0]["pt"] < i["seuil"] and i["cum"]["pt_max_an"] < i["seuil"], "Solvabilité II : « aucun choc n'atteint le choc annuel »"
-    assert D["N"]["temp"]["rho"] > 0 and abs(D["N"]["mort"]["rho"]) < D["N"]["temp"]["rho"], "CatNat : « pas au même moment que la mortalité »"
-    assert D["S"]["k"]["exc_cov"] > 0, "Santé : « un choc de mortalité est un choc de dépense »"
     ns, pv = D["G"]["nord_sud"], D["G"]["cor"]["pauv"]
     assert ns["p"] < 0.05 and ns["rho"] > 0 and ns["smr_nord"] > ns["smr_sud"], "Territoires : « gradient nord-sud »"
     assert pv["p"] < 0.05 and pv["rho"] > 0, "Territoires : gradient « social »"
     q = D["R"]["quint"]["smr"]["m"]
-    assert q[0] > q[-1], "Niveau de vie : « pèse sur la mortalité structurelle »"
+    assert q[0] > q[-1], "Territoires : « les départements modestes meurent plus, à âge égal »"
 
 
 # --- Livrable ---------------------------------------------------------------------------------

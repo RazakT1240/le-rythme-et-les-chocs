@@ -567,7 +567,7 @@ def axe_E():
     return out
 
 
-# =================================================================== F. Déplacement vers l'été
+# =================================================================== F. La chaleur : exposition et vulnérabilité
 @axe("F")
 def axe_F():
     sm_ = DD[(DD.index.month >= 6) & (DD.index.month <= 9)]
@@ -790,18 +790,6 @@ def axe_G():
         if chom is not None:
             ind["chom"] = chom
     ind["dens"] = ind["pop"] / pd.Series(_surfaces())  # habitants / km² (surface des contours)
-    # route & CatNat par département
-    rg = D / "route_baac" / "route_graves_annee_departement.csv"
-    if rg.exists():
-        Rg = pd.read_csv(rg, sep=";", dtype={"dep": str})
-        tu = Rg[(Rg.gravite == "tue") & (Rg.annee >= Rg.annee.max() - 4)].groupby("dep").n.sum() / 5
-        ind["route"] = 1e5 * tu / ind["pop"]
-    cn = _catnat()
-    if cn is not None:
-        c = cn[cn.an >= 2015]
-        ind["catnat"] = c.groupby("dep").size()
-        ind["seche"] = c[c.secheresse].groupby("dep").size()
-        ind[["catnat", "seche"]] = ind[["catnat", "seche"]].fillna(0)
     tdp = D / "temperature_departements.csv"
     if tdp.exists():
         T = pd.read_csv(tdp, sep=";", dtype={"dep": str}, parse_dates=["date"])
@@ -841,7 +829,7 @@ def axe_G():
     )
     if has_dec:
         cor = {}
-        for c in ("niv", "pauv", "dens", "p75", "tete", "route"):
+        for c in ("niv", "pauv", "dens", "p75", "tete"):
             if c in ind and ind[c].notna().sum() > 60:
                 x = np.log(ind[c]) if c == "dens" else ind[c]
                 ok_ = x.notna() & ind.smr.notna()
@@ -997,101 +985,6 @@ def axe_I():
     return out
 
 
-# =================================================================== J. Route et assurance automobile
-@axe("J")
-def axe_J():
-    p = need(D / "route_baac" / "route_tues_jour_departement.csv", "base accidents BAAC agrégée")
-    R = pd.read_csv(p, sep=";", dtype={"dep": str}, parse_dates=["date"])
-    nat = R.groupby("date").tues.sum().asfreq("D", fill_value=0)
-    an = nat.groupby(nat.index.year).sum()
-    mth = nat.resample("MS").sum()
-    dfm = pd.DataFrame({"y": mth.values, "t": (mth.index.year - 2005) + mth.index.month / 12, "m": mth.index.month.astype(str),
-                        "conf": ((mth.index >= "2020-03-01") & (mth.index <= "2020-05-01")).astype(float),
-                        "conf2": ((mth.index >= "2020-11-01") & (mth.index <= "2020-12-01")).astype(float)}, index=mth.index)
-    dfm["jours"] = mth.index.days_in_month
-    g = sm.GLM.from_formula("y ~ t + C(m) + conf + conf2", dfm, family=sm.families.Poisson(), offset=np.log(dfm.jours)).fit(scale="X2")
-    mo = np.r_[0, [g.params.get(f"C(m)[T.{k}]", 0) for k in range(2, 13)]]
-    road_season = np.exp(mo - mo.mean())
-    t80 = T80[(T80.MOIS2 != "AN")].copy()
-    t80["an"], t80["m"], t80["v"] = t80.ANNEE_1946_2025.astype(int), t80.MOIS2.astype(int), t80.DECMJOUR.astype(float)
-    tm = t80[t80.an >= 2005].groupby("m").v.mean()
-    out = dict(an=an.index.tolist(), v=an.astype(int).tolist(), saison=L(road_season, 3), saison_tot=L(tm / tm.mean(), 3),
-               baisse=r(100 * (an.iloc[-1] / an.iloc[0] - 1), 0), tend=r(100 * (np.exp(g.params["t"]) - 1), 2),
-               conf=r(100 * (np.exp(g.params["conf"]) - 1), 0), conf_p=r(g.pvalues["conf"], 4),
-               dow=L(nat.groupby(nat.index.dayofweek).mean() / nat.mean(), 3), last=int(an.index[-1]), n_last=int(an.iloc[-1]))
-    pa = D / "route_baac" / "route_tues_annee_age_categorie.csv"
-    if pa.exists():
-        A = pd.read_csv(pa, sep=";")
-        A = A[A.annee >= A.annee.max() - 4]
-        out["age"] = A.groupby("age").tues.sum().reindex(["0-17", "18-24", "25-44", "45-64", "65-74", "75+"]).fillna(0).astype(int).to_dict()
-        out["cat"] = A.groupby("categorie").tues.sum().astype(int).to_dict()
-    # chaleur et route
-    if TEMP is not None:
-        t = TEMP.reindex(nat.index)
-        ete = nat.index.month.isin([6, 7, 8])
-        out["chaud"] = r(100 * (nat[ete & (t > t[ete].quantile(0.9))].mean() / nat[ete].mean() - 1), 1)
-    out["comparaison"] = dict(route_an=int(an.iloc[-5:].mean()), c03=round(C03.exces), grippe_moy=round(EP[EP.typ == "hiver"].groupby(EP.debut.dt.year).exces.sum().mean()))
-    return out
-
-
-# =================================================================== S. Santé : dépense et coût sociétal des chocs
-@axe("S")
-def axe_S():
-    S = json.loads(need(D / "sante_depenses_eurostat.json", "dépenses de santé Eurostat").read_text(encoding="utf-8"))
-    tot = pd.Series({int(k): v for k, v in S["MIO_EUR"].items()}).sort_index() / 1000  # Md€
-    hab = pd.Series({int(k): v for k, v in S.get("EUR_HAB", {}).items()}).sort_index()
-    pib = pd.Series({int(k): v for k, v in S.get("PC_GDP", {}).items()}).sort_index()
-    F = {c: pd.Series({int(a): v for a, v in d["v"].items()}).sort_index() / 1000 for c, d in S.get("fonctions", {}).items()}
-    lab = {c: d["label"] for c, d in S.get("fonctions", {}).items()}
-    last = int(tot.index.max())
-    # 1) surcoût du choc Covid : écart à la tendance log-linéaire 2006-2019 (même logique « référence + excès » que pour les décès)
-    ref = tot.loc[:2019]
-    cf = np.polyfit(ref.index, np.log(ref.values), 1)
-    trend = pd.Series(np.exp(np.polyval(cf, tot.index)), index=tot.index)
-    exc = tot - trend
-    exc_cov = float(exc.loc[2020:2022].sum())
-    cagr = 100 * (np.exp(cf[0]) - 1)
-    deaths_cov = float(DD.exces.loc["2020-01-01":"2022-12-31"].sum())
-    # 2) structure par fonction (dernière année)
-    main = ["HC1", "HC2", "HC3", "HCR1", "HC4", "HC5", "HC6", "HC7"]
-    struct = {lab[c]: r(F[c].get(last), 1) for c in main if c in F and F[c].get(last)}
-    # 3) prévention : la signature budgétaire d'une épidémie (vaccination, surveillance, dépistage)
-    prev = {}
-    for c in ("HC62", "HC63", "HC64", "HC65", "HC61", "HC66"):
-        if c in F:
-            prev[lab[c]] = dict(an=F[c].index.tolist(), v=L(F[c].values, 2))
-    # 4) longue durée et grand âge
-    ltc = None
-    if "HC3" in F:
-        l = F["HC3"] + F.get("HCR1", 0)
-        p85 = POPD[POPD.age5 >= 85].groupby("an")["pop"].sum()
-        yrs = [a for a in l.index if a in p85.index]
-        per85 = l.loc[yrs] * 1e9 / p85.loc[yrs]
-        el = np.polyfit(np.log(p85.loc[yrs].values), np.log(l.loc[yrs].values), 1)[0]
-        ltc = dict(an=yrs, md=L(l.loc[yrs].values, 1), p85=L(p85.loc[yrs].values / 1e6, 3),
-                   idx_ltc=L(100 * l.loc[yrs] / l.loc[yrs[0]], 1), idx_85=L(100 * p85.loc[yrs] / p85.loc[yrs[0]], 1),
-                   idx_tot=L(100 * tot.loc[yrs] / tot.loc[yrs[0]], 1), per85=r(per85.iloc[-1], 0), elast=r(el, 2),
-                   part=r(100 * l.loc[last] / tot.loc[last], 1) if last in l.index else None)
-    # 5) contribution de chaque fonction à la hausse 2006 -> dernière année
-    first = int(tot.index.min())
-    contrib = {lab[c]: r(F[c].get(last, 0) - F[c].get(first, 0), 1) for c in main if c in F}
-    # 6) coût sociétal en valeur statistique de la vie, rapporté à la dépense annuelle
-    VVS, VAV = REF["valeur_vie"], REF["valeur_annee_vie"]
-    c03 = C03.exces * VVS / 1e9
-    ccov = deaths_cov * VVS / 1e9
-    return dict(
-        an=tot.index.tolist(), tot=L(tot.values, 1), trend=L(trend.values, 1), exc=L(exc.values, 1),
-        hab=dict(an=hab.index.tolist(), v=L(hab.values, 0)), pib=dict(an=pib.index.tolist(), v=L(pib.values, 2)),
-        struct=struct, prev=prev, ltc=ltc, contrib=contrib, last=last, first=first,
-        k=dict(tot=r(tot.loc[last], 0), hab=r(hab.iloc[-1], 0), hab_an=int(hab.index[-1]), pib=r(pib.loc[last], 1),
-               pib19=r(pib.get(2019), 2), pib21=r(pib.get(2021), 2), cagr=r(cagr, 1), exc_cov=r(exc_cov, 1),
-               exc21=r(exc.get(2021), 1), deaths_cov=round(deaths_cov), par_deces=r(exc_cov * 1e9 / deaths_cov / 1e3, 0),
-               c03=r(c03, 1), ccov=r(ccov, 0), pct03=r(100 * c03 / tot.loc[last], 1),
-               pctcov=r(100 * ccov / tot.loc[2020:2022].sum(), 0), vvs=VVS, vav=VAV,
-               prev19=r(F["HC6"].get(2019), 1) if "HC6" in F else None, prev21=r(F["HC6"].get(2021), 1) if "HC6" in F else None),
-    )
-
-
 # =================================================================== R. Niveau de vie, pauvreté et mortalité
 @axe("R")
 def axe_R():
@@ -1135,63 +1028,6 @@ def axe_R():
                          cov1=L(ind.get("cov1", pd.Series(index=ind.index, dtype=float)), 1), noms=[G["noms"].get(d, d) for d in ind.index]),
                 ecart=r(quint["smr"]["m"][0] - quint["smr"]["m"][4], 1) if "smr" in quint else None,
                 ecart_cov=r(quint["smr_cov"]["m"][0] - quint["smr_cov"]["m"][4], 1) if "smr_cov" in quint else None)
-
-
-# =================================================================== N. CatNat : la non-vie face aux mêmes chocs climatiques
-@axe("N")
-def axe_N():
-    cn = _catnat()
-    if cn is None:
-        raise FileNotFoundError("arrêtés CatNat (GASPAR) absents")
-    cn = cn[(cn.an >= 1982) & (cn.an <= int(Y.index.max().year))]
-    def fam(row):
-        if row.secheresse:
-            return "Sécheresse"
-        if row.inond:
-            return "Inondation"
-        lab = str(row.get("num_risque_jo", "")) + " " + str(row.iloc[0])
-        return "Autre"
-    rk = next(x for x in cn.columns if "lib_risque" in x or ("risque" in x and "lib" in x))
-    cn["fam"] = np.where(cn.secheresse, "Sécheresse", np.where(cn.inond, "Inondation",
-                 np.where(cn[rk].str.contains("Mouvement|Glissement|Effondrement|Eboulement|Éboulement", case=False, regex=True), "Mouvement de terrain",
-                 np.where(cn[rk].str.contains("Tempête|Vent|Cyclon|Grêle|Neige", case=False, regex=True), "Tempête, grêle, neige", "Autre"))))
-    par_an = cn.groupby(["an", "fam"]).size().unstack(fill_value=0)
-    fams = ["Sécheresse", "Inondation", "Mouvement de terrain", "Tempête, grêle, neige", "Autre"]
-    par_an = par_an.reindex(columns=[f for f in fams if f in par_an.columns])
-    # sécheresse et chaleur (température estivale nationale)
-    sec = par_an.get("Sécheresse", pd.Series(dtype=float))
-    out = dict(an=par_an.index.tolist(), fam={f: par_an[f].astype(int).tolist() for f in par_an.columns}, n=int(len(cn)),
-               top_an={f: int(par_an[f].idxmax()) for f in par_an.columns}, part_sec=r(100 * sec.sum() / len(cn), 0))
-    sm_ = DD[(DD.index.month >= 6) & (DD.index.month <= 9)]
-    ete = sm_.exces.groupby(sm_.index.year).sum()
-    both = pd.DataFrame({"sec": sec, "ete": ete}).dropna().loc[:AN_CATNAT_FIN]
-    rho_m, p_m = stats.spearmanr(both.sec, both.ete)
-    out["mort"] = dict(rho=r(rho_m, 2), p=r(p_m, 3), n=int(len(both)), debut=int(both.index.min()), fin=int(both.index.max()))
-    if TEMP is not None:
-        t = TEMP[TEMP.index.month.isin([6, 7, 8])]
-        tete = t.groupby(t.index.year).mean()
-        bt = pd.DataFrame({"sec": sec, "t": tete, "ete": ete}).dropna().loc[:AN_CATNAT_FIN]
-        rho_t, p_t = stats.spearmanr(bt.sec, bt.t)
-        rho_tm, p_tm = stats.spearmanr(bt.t, bt.ete)
-        out["temp"] = dict(an=bt.index.astype(int).tolist(), sec=bt.sec.astype(int).tolist(), t=L(bt.t, 2), ete=bt.ete.round().astype(int).tolist(),
-                           rho=r(rho_t, 2), p=r(p_t, 4), rho_tm=r(rho_tm, 2), p_tm=r(p_tm, 3))
-    # par département : sécheresse 2015-2025 et surmortalité des canicules
-    G = RES.get("G", {})
-    if G.get("dispo"):
-        ind = pd.DataFrame({k: pd.Series(v) for k, v in G["ind"].items()})
-        sd = cn[(cn.an >= 2015) & cn.secheresse].groupby("dep").size()
-        sd22 = cn[(cn.an == 2022) & cn.secheresse].groupby("dep").size()
-        dep = {}
-        for k in ("c19", "c22", "c23"):
-            if k in ind:
-                x = (sd22 if k == "c22" else sd).reindex(ind.index).fillna(0)
-                rho, pv = stats.spearmanr(x, ind[k], nan_policy="omit")
-                dep[k] = dict(lab=G["evs"].get(k, k), rho=r(rho, 2), p=r(pv, 3))
-        out["dep"] = dep
-        if "c22" in ind:
-            x = sd22.reindex(ind.index).fillna(0)
-            out["pts22"] = dict(x=x.astype(int).tolist(), y=L(ind.c22, 1), noms=[G["noms"].get(d, d) for d in ind.index])
-    return out
 
 
 # =================================================================== V. Veille : l'année en cours, jusqu'à la dernière date publiée
@@ -1540,14 +1376,8 @@ def synthese():
         I = RES["I"]
         k["I"] = dict(v=r(100 * I["top"][0]["pt"] / I["seuil"], 0), min=0, max=150, fmt="{v} %", lab="Pire choc annuel / choc CAT Solvabilité II", seuil=100)
         k["I2"] = dict(v=r(100 * I["cum"]["pt"] / I["seuil"], 0), min=0, max=150, fmt="{v} %", lab="Covid cumulé 2020-22 / choc SII", seuil=100)
-    if RES.get("S", {}).get("dispo"):
-        k["S"] = dict(v=RES["S"]["k"]["exc_cov"], min=0, max=60, fmt="{v} Md€", dec=0, lab="Surcoût de santé du Covid (2020-22, vs tendance)")
     if RES.get("R", {}).get("dispo") and RES["R"].get("ecart") is not None:
         k["R"] = dict(v=RES["R"]["ecart"], min=-10, max=15, fmt="{v} pts", dec=1, lab="Écart de SMR : 20 % les plus modestes − 20 % les plus aisés")
-    if RES.get("N", {}).get("dispo") and "temp" in RES["N"]:
-        k["N"] = dict(v=RES["N"]["temp"]["rho"], min=-1, max=1, fmt="ρ = {v}", dec=2, lab="Lien sécheresse CatNat - chaleur estivale")
-    if RES.get("J", {}).get("dispo"):
-        k["J"] = dict(v=RES["J"]["baisse"], min=-60, max=0, fmt="{v} %", lab=f"Tués sur la route {RES['J']['an'][0]}-{RES['J']['last']}")
     if RES.get("TR", {}).get("dispo"):
         tk = RES["TR"]["k"]
         k["TR"] = dict(v=tk["ae_th"], min=0, max=150, fmt="{v} %", lab=f"Décès observés / prévus par la table TH 00-02 (hommes {tk['ages_mom']} ans, {tk['an']})")
@@ -1555,7 +1385,7 @@ def synthese():
 
 
 # =================================================================== Exécution
-for f in (axe_T, axe_A, axe_B, axe_C, axe_D, axe_E, axe_F, axe_H, axe_G, axe_R, axe_I, axe_N, axe_J, axe_S, axe_M, axe_V, axe_Q, axe_TR):
+for f in (axe_T, axe_A, axe_B, axe_C, axe_D, axe_E, axe_F, axe_H, axe_G, axe_R, axe_I, axe_M, axe_V, axe_Q, axe_TR):
     f()
 synthese()
 RES["refs"] = REFS
@@ -1567,7 +1397,7 @@ RES["meta"] = dict(an_complet=AN_COMPLET, fin_officielle=str(Y_OFF_FIN.date()), 
                    sources={k: (D / v).exists() for k, v in {
                        "insee": "insee_9053719", "pop": "insee_population", "grippe": "sentinelles_grippe_hebdo.csv",
                        "temp": "temperature_france_quotidienne.csv", "temp_dep": "temperature_departements.csv",
-                       "catnat": "catnat_gaspar", "sante": "sante_depenses_eurostat.json", "revenus": "insee_revenus_departement.csv",
-                       "deces": "deces_detail", "route": "route_baac", "comparateur": "insee_comparateur_departement.csv"}.items()})
+                       "catnat": "catnat_gaspar", "revenus": "insee_revenus_departement.csv",
+                       "deces": "deces_detail", "comparateur": "insee_comparateur_departement.csv"}.items()})
 OUT.write_text(json.dumps(RES, ensure_ascii=False, separators=(",", ":"), default=lambda o: None), encoding="utf-8")
 print(f"{OUT.name} : {OUT.stat().st_size // 1024} Ko")

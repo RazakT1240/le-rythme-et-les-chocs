@@ -9,7 +9,7 @@ const PONTS = {
   rythme: "Ce rythme se prévoit. Ce qui coûte, ce sont les moments où il casse.",
   chocs: "On sait quand les chocs surviennent et d'où ils viennent. Reste à savoir qui ils frappent, et où.",
   territoires: "Parmi les causes, l'une progresse : la chaleur.",
-  ete: "Ces chocs ont un prix. Combien, et pour qui ?",
+  ete: "Que pèsent ces chocs pour un assureur, et le cadre prudentiel les couvre-t-il ?",
   solva: "Ces chocs se mesurent en population générale. Que disent-ils face aux tables des assureurs ?",
   tables: "Ce qui vaut pour la population vaut-il pour un portefeuille ? À vous d'en régler les hypothèses.",
   risque: "Ce que l'actuaire en retient : trois recommandations.",

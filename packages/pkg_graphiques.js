@@ -8,33 +8,6 @@ function kde(v, n=120, lo, hi){
   return {x, y:x.map(t => v.reduce((a, u) => a + Math.exp(-.5*((t - u)/bw)**2), 0) / (v.length * bw * 2.5066))};
 }
 const quant = (v, p) => { const s = [...v].sort((a, b) => a - b), i = p*(s.length-1), f = Math.floor(i); return s[f] + (s[Math.min(f+1, s.length-1)] - s[f])*(i - f); };
-// Nuage de mots : spirale d'Archimède, mots triés par poids, aucun chevauchement
-function wordCloud(el, words){
-  el = typeof el === "string" ? document.getElementById(el) : el; if (!el) return;
-  el.classList.add("wc"); const cnv = document.createElement("canvas").getContext("2d");
-  const draw = () => {
-    const W = el.clientWidth, H = el.clientHeight; if (!W) return; if (el._w === W) return; el._w = W;
-    const ws = [...words].sort((a, b) => b.w - a.w), mx = ws[0].w, mn = ws[ws.length-1].w, ar = W / H;
-    let fmax = Math.min(44, W/8), out = [];
-    for (let pass = 0; pass < 9; pass++){
-      const fmin = Math.max(9, fmax * .26), boxes = []; out = [];
-      ws.forEach((d, i) => {
-        const fs = fmin + (fmax - fmin) * Math.sqrt((d.w - mn) / ((mx - mn) || 1)); cnv.font = `${d.b ? 700 : 600} ${fs}px Segoe UI, system-ui, sans-serif`;
-        const w = cnv.measureText(d.t).width + 5, h = fs * 1.02;
-        for (let k = 0; k < 9000; k++){
-          const a = k * .08, r = .9 * a, x = W/2 + r*Math.cos(a) * Math.sqrt(ar) - w/2, y = H/2 + r*Math.sin(a) / Math.sqrt(ar) - h/2;
-          if (r > W) break;
-          if (x < 2 || y < 2 || x + w > W - 2 || y + h > H - 2) continue;
-          if (boxes.some(b => x < b[0] + b[2] && x + w > b[0] && y < b[1] + b[3] && y + h > b[1])) continue;
-          boxes.push([x, y, w, h]); out.push(`<span title="${d.tip || d.t}" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;font-size:${fs.toFixed(1)}px;font-weight:${d.b ? 700 : 600};color:${d.c};animation-delay:${(i*25)}ms">${d.t}</span>`); break;
-        }
-      });
-      if (out.length >= .95 * ws.length) break; fmax *= .88;
-    }
-    el.innerHTML = out.join("");
-  };
-  draw(); new ResizeObserver(() => { el._w = 0; draw(); }).observe(el);
-}
 // Cellule à barre de données (tableaux façon « style pandas »)
 const dbar = (v, mx, col, txt) => `<td class="db"><i style="width:${Math.max(2, 100*Math.abs(v)/mx).toFixed(1)}%;background:${rgba(col, .28)};border-right:3px solid ${col}"></i><span>${txt}</span></td>`;
 // Mini boîte à moustaches en SVG (min, Q1, médiane, Q3, max sur une échelle commune 0-1)
@@ -82,24 +55,6 @@ function radar(el, axes, groupes){
     <title>${esc(g.nom)} : ${axes.map((ax, i) => `${ax.t} ${ax.f(g.v[i])}`).join(" · ")}</title></polygon>`).join("");
   el.innerHTML = svgNS(W, W - 10, s, "radar") + `<div class="gx-leg">${groupes.map(g => `<span><i style="background:${g.c}"></i>${esc(g.nom)}${g.n != null ? ` <em>${g.n} épisodes</em>` : ""}</span>`).join("")}</div>`;
   el._rows = groupes.flatMap(g => axes.map((ax, i) => [g.nom, ax.t, g.v[i]])); menuGraphique(el);
-}
-// treemap : rectangles proportionnels (découpage « en tranches » alterné), étiquettes dans les cases assez grandes
-function treemap(el, items, opt = {}){
-  el = typeof el === "string" ? document.getElementById(el) : el; if (!el) return;
-  // dessiné à la taille réelle de la carte : le texte garde sa taille
-  const W = Math.max(260, Math.round(el.clientWidth || 520)), H = Math.round(Math.min(300, Math.max(200, W * .62))), tot = items.reduce((s, x) => s + x.v, 0), it = [...items].sort((a, b) => b.v - a.v), out = [];
-  (function cut(list, x, y, w, h, vertical){
-    if (!list.length) return; if (list.length === 1){ out.push({...list[0], x, y, w, h}); return; }
-    const s = list.reduce((a, b) => a + b.v, 0); let acc = 0, k = 0; while (k < list.length - 1 && (acc + list[k].v) <= s / 2) acc += list[k++].v; if (k === 0){ acc = list[0].v; k = 1; }
-    const f = acc / s;
-    if (vertical){ cut(list.slice(0, k), x, y, w * f, h, !vertical); cut(list.slice(k), x + w * f, y, w * (1 - f), h, !vertical); }
-    else { cut(list.slice(0, k), x, y, w, h * f, !vertical); cut(list.slice(k), x, y + h * f, w, h * (1 - f), !vertical); }
-  })(it, 0, 0, W, H, true);
-  const s = out.map((r, i) => { const pct = 100 * r.v / tot, big = r.h > 38 && r.w - 16 > 6.6 * Math.max(r.l.length, 12);
-    return `<g><rect x="${(r.x + 1).toFixed(1)}" y="${(r.y + 1).toFixed(1)}" width="${Math.max(0, r.w - 2).toFixed(1)}" height="${Math.max(0, r.h - 2).toFixed(1)}" rx="6" fill="${r.c || (i === 0 ? C.accent : C.muted)}" fill-opacity="${i === 0 ? .9 : .32 + .4 * (1 - i / out.length)}"><title>${esc(r.l)} : ${opt.fmt ? opt.fmt(r.v) : nf(r.v)} (${nf(pct, 0)} %)</title></rect>
-      ${big ? `<text x="${(r.x + 10).toFixed(1)}" y="${(r.y + 22).toFixed(1)}" font-size="12.5" font-weight="600" fill="${i === 0 ? "#fff" : C.ink}">${esc(r.l)}</text><text x="${(r.x + 10).toFixed(1)}" y="${(r.y + 38).toFixed(1)}" font-size="11.5" fill="${i === 0 ? "rgba(255,255,255,.85)" : C.ink2}">${opt.fmt ? opt.fmt(r.v) : nf(r.v)} · ${nf(pct, 0)} %</text>` : ""}</g>`; }).join("");
-  el.innerHTML = svgNS(W, H, s, "treemap");
-  el._rows = it.map(x => [opt.nom || "valeur", x.l, x.v]); menuGraphique(el);
 }
 
 // deux roses des mois côte à côte, même échelle, dans un seul SVG (comparaison de deux saisonnalités)

@@ -39,8 +39,8 @@ Chaque étape répond à une question, et sa réponse oblige à poser la suivant
 1 & \textbf{Faut-il s'inquiéter de la hausse des décès ?} {\color{muted}(Tendance)} & +20\,\% de décès entre 1990 et 2025, mais $-$41\,\% de risque à âge égal. La hausse vient du vieillissement, quelle que soit la période retenue. La baisse du risque ralentit : 0,9\,\% par an depuis 2019. & On raisonne toujours \textbf{en taux par âge}, jamais en nombre de décès. \\
 2 & \textbf{Ce risque est-il régulier ?} {\color{muted}(Rythme)} & Oui : +18\,\% en plein hiver, $-$12\,\% en fin d'été, chaque année. & Ce qui est régulier \textbf{se prévoit, donc se tarife}. C'est le rythme « normal ». \\
 3 & \textbf{Quand ce rythme casse-t-il, et pourquoi ?} {\color{muted}(Chocs)} & 154 chocs depuis 1968, dont 68\,\% d'épidémies d'hiver. Le modèle les rattache à la grippe, au froid, à la chaleur ou au Covid. & Un choc a une cause : \textbf{il se scénarise et se provisionne}. \\
-4 & \textbf{Qui est touché, et où ?} {\color{muted}(Territoires)} & À âge égal, la mortalité va de 77 à 141 selon le département (100 = France), plus haut au nord. & Un portefeuille régional ne ressemble pas à la France : c'est le \textbf{risque de base}. \\
-5 & \textbf{Quel risque monte ?} {\color{muted}(Été)} & Les jours de chaleur extrême passent de 0,9 à 4,2 par an. Chaque degré tue moins qu'avant, mais il y a plus de degrés. Juin 2026 : 9\,259 décès en excès. & \textbf{La chaleur doit entrer dans les modèles.} \\
+4 & \textbf{Qui est touché, et où ?} {\color{muted}(Territoires et niveau de vie)} & À âge égal, la mortalité va de 77 à 141 selon le département (100 = France), plus haut au nord et dans les départements modestes. Face aux chocs, le niveau de vie compte peu : l'âge et la densité priment. & Un portefeuille régional ne ressemble pas à la France : c'est le \textbf{risque de base}. \\
+5 & \textbf{Quel risque monte ?} {\color{muted}(La chaleur)} & Les jours de chaleur extrême passent de 0,9 à 4,2 par an. Chaque degré tue moins qu'avant, surtout depuis le Plan canicule de 2004, mais il y a plus de degrés. Juin 2026 : 9\,259 décès en excès. & \textbf{La chaleur doit entrer dans les modèles.} \\
 6 & \textbf{Les règles prudentielles couvrent-elles ces chocs ?} {\color{muted}(Solvabilité II)} & Le pire choc depuis 1968 atteint 45\,\% du choc catastrophe. Le Covid reste sous ce choc chaque année, et sous la moitié du choc de +15\,\% sur trois ans. Une pandémie comme celle de 1918 le dépasserait (0,18~pt contre 0,15~pt). & \textbf{Le cadre tient}, sauf pour une pandémie extrême, à tester dans l'ORSA. \\
 7 & \textbf{Ce qui vaut pour la population vaut-il pour un assureur ?} {\color{muted}(Tables réglementaires)} & La population meurt 36\,\% de moins que la table des contrats décès (TH~00-02), mais plus que la table des rentes (TGH05), et l'écart avec celle-ci se resserre. & La table décès est de plus en plus prudente ; le \textbf{risque de longévité} des rentes est réel. \\
 8 & \textbf{Combien de capital pour un portefeuille donné ?} {\color{muted}(Simulateur)} & On règle un portefeuille : mortalité de base, capital, chocs rejoués, réassurance. & On passe du constat à \textbf{la décision chiffrée}. \\
@@ -49,19 +49,20 @@ Chaque étape répond à une question, et sa réponse oblige à poser la suivant
 \end{tabularx}}
 
 \section{La logique d'ensemble}
-Le raisonnement avance en quatre temps :
+Le tableau de bord est rangé en cinq parties, dans l'ordre du raisonnement :
 \begin{enumerate}[leftmargin=*,itemsep=2pt,topsep=2pt,label={\sffamily\bfseries\color{acc}\arabic*.}]
 \item \textbf{Bien mesurer} (étapes 1-2) : les taux à âge égal, le rythme normal.
-\item \textbf{Comprendre les ruptures} (étapes 3-5) : quand, pourquoi, qui, et ce qui s'aggrave.
-\item \textbf{Confronter au cadre de l'assurance} (étapes 6-7) : les règles de Solvabilité~II, puis les tables réglementaires.
-\item \textbf{Décider} (étapes 8-9) : le capital du portefeuille, puis les recommandations.
+\item \textbf{Les chocs} (étape 3) : quand le rythme casse, et pourquoi.
+\item \textbf{Qui, et où} (étape 4) : les territoires et leur niveau de vie.
+\item \textbf{Le risque qui monte} (étape 5) : la chaleur, et ce qu'a changé le Plan canicule.
+\item \textbf{Pour l'assureur} (étapes 6-8) : Solvabilité~II, les tables réglementaires, le capital d'un portefeuille ; puis les recommandations (étape 9).
 \end{enumerate}
 
 \section{Où se placent les tables réglementaires}
 Les tables sont le \textbf{pont entre la population et l'assureur}. Sans elles, toute l'étude parle de « la France ». Avec elles, on dit ce que ces résultats changent pour un contrat décès (la table surestime la mortalité, donc elle est prudente) et pour une rente (la mortalité baisse plus vite que la table ne l'avait prévu). C'est pourquoi elles viennent juste après Solvabilité~II et avant le simulateur, qui peut d'ailleurs partir de ces tables.
 
 \section{Le fil principal et les approfondissements}
-Le parcours principal compte 13 scènes : introduction, synthèse, les neuf étapes ci-dessus, la méthodologie et l'équipe. Les pages Signature des chocs, Effet moisson, Rythme des chocs, Plan canicule, Niveau de vie, Route, CatNat et Santé sont des \textbf{approfondissements} : elles étayent une étape du fil, mais la démonstration tient sans elles.
+Le parcours compte 16 pages : introduction, synthèse, les neuf étapes ci-dessus, trois approfondissements, la méthodologie et l'équipe. Les pages Signature des chocs, Effet moisson et Rythme des chocs sont des \textbf{approfondissements} de l'étape 3 : elles l'étayent, mais la démonstration tient sans elles. Chaque analyse n'apparaît qu'une fois : le Plan canicule est dans « La chaleur », le niveau de vie dans « Territoires », le lien CatNat dans « Solvabilité~II ».
 
 \vfill
 {\sffamily\footnotesize\color{muted}Tous les chiffres viennent du tableau de bord (données arrêtées au 9 octobre 2026 ; 2026 provisoire). Population générale, pas un portefeuille d'assurés.}

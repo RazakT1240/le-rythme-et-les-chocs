@@ -6,8 +6,8 @@ RENDER.intro = () => {
     <div class="fil">Fil rouge : <b>le rythme se tarife, les chocs se provisionnent, la chaleur doit entrer dans nos modèles.</b></div></div>
   <div class="g g3 mt">
     <div class="bm rv"><div class="bh"><i>${icon("flag")}</i><b>Ce que nous mesurons</b></div>
-      <p><b>Le rythme normal</b> : combien de décès attendre chaque jour de l'année.</p><p><b>Les chocs</b> : quand les décès dépassent nettement ce rythme, et pourquoi (froid, grippe, chaleur, Covid-19).</p>
-      <p><b>Qui et où</b> : les âges et les territoires les plus touchés, à âge égal.</p><p><b>Le coût</b> : pour l'assureur, le régulateur et le système de santé.</p></div>
+      <p><b>Bien mesurer</b> : plus de décès, mais un risque individuel qui baisse ; le rythme normal de l'année.</p><p><b>Les chocs</b> : quand les décès dépassent nettement ce rythme, et pourquoi (froid, grippe, chaleur, Covid-19).</p>
+      <p><b>Qui et où</b> : les territoires et les niveaux de vie les plus touchés, à âge égal.</p><p><b>Le risque qui monte</b> : la chaleur.</p><p><b>Pour l'assureur</b> : Solvabilité II, tables réglementaires, capital d'un portefeuille.</p></div>
     <div class="bm rv"><div class="bh"><i>${icon("landmark")}</i><b>Pourquoi c'est utile</b></div>
       <p><b>Assureur :</b> fixer ses primes selon la saison, mettre de côté ce qu'il faut pour les chocs, préparer ses scénarios de crise (ORSA).</p>
       <p><b>Régulateur :</b> le choc de 0,15 point prévu par Solvabilité II pour une catastrophe est-il assez fort ? Vie et dommages sont-ils vraiment indépendants ?</p>
@@ -17,7 +17,7 @@ RENDER.intro = () => {
       <p>Une limite assumée : c'est la <b>population générale</b>, pas un portefeuille d'assurés (voir « Des Français aux assurés »).</p></div>
   </div>
   <div class="card rv mt"><h3>De la donnée à la décision</h3><p class="s">Chaque étape alimente la suivante ; tout est recalculé automatiquement à partir des sources publiques. Le détail technique est en Méthodologie.</p>
-    <div class="steps">${[["Données","Insee et neuf sources publiques"],["Rythme attendu","Décès prévus chaque jour, saison comprise"],["Chocs","Écarts nets et durables au rythme"],["Causes","Part du froid, de la chaleur, de la grippe, du Covid-19"],
-      ["Nature","Forme, rattrapage, retour des chocs"],["Territoires","Mortalité à âge égal, niveau de vie"],["Risque","Solvabilité II, scénarios, santé"]].map(([a, b]) => `<div class="step"><b>${a}</b><span>${b}</span></div>`).join("")}</div></div>
+    <div class="steps">${[["Données","Insee et sources publiques"],["Tendance","Des taux à âge égal, pas des nombres de décès"],["Rythme attendu","Décès prévus chaque jour, saison comprise"],["Chocs et causes","Écarts nets au rythme : froid, grippe, chaleur, Covid-19"],
+      ["Territoires","Mortalité à âge égal, niveau de vie"],["Chaleur","Plus de jours chauds, moins de décès par degré"],["Assureur","Solvabilité II, tables, capital"]].map(([a, b]) => `<div class="step"><b>${a}</b><span>${b}</span></div>`).join("")}</div></div>
   <div class="card rv mt lg-card"><h3>Le cadre</h3><p class="s">Challenge Data Visualisation en Actuariat 2026, organisé par l'Institut des actuaires ; équipe ${MARQUE.nom}, étudiants de l'EURIA (Université de Bretagne Occidentale).</p>${bandeauLogos("carte")}</div>`);
 };

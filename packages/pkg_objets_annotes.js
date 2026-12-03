@@ -136,21 +136,6 @@ function bouclierAnnote(){
           oaT(.3, .8, "d", .5, nf(cu.annees.length), `années de choc d'affilée (${an})`, C.ink2)]}]});
 }
 // la voiture : la route, tendance et saison
-function voitureAnnote(){
-  if (!ok("J")) return "";
-  const J = D.J, col = C.accent, mr = oaMax(J.saison), mt = oaMax(J.saison_tot), jr = oaMax(J.dow), ag = J.age || {}, ka = Object.keys(ag), am = ka[oaMax(ka.map(k => ag[k]))];
-  return objetAnnote({id:"oa-voiture", titre:"Tués sur la route : tendance et saison", sous:"Tués sur la route (BAAC, ONISR) : tendance, saison et profil",
-    jeux:[{nom:"Tendance", media:oaImg("obj_voiture", "Une voiture", 56, true) || voiture3d(col), ecg:{lab:`Tués par an, ${J.an[0]}-${J.last}`, val:`${nf(J.n_last)} en ${J.last}`, ys:J.v, col},
-        tags:[oaT(.5, .2, "g", .06, nf(J.n_last), `tués sur la route en ${J.last}`, col),
-          oaT(.17, .74, "g", .36, `${sgn(J.baisse, 0)} %`, `depuis ${J.an[0]}`, C.ok),
-          oaT(.9, .52, "d", .08, `${sgn(J.tend, 1)} %`, "par an, tendance du modèle de Poisson", C.ink2),
-          oaT(.73, .8, "d", .5, `${sgn(J.conf, 0)} %`, "de tués pendant le premier confinement", C.covid)]},
-      {nom:"Saison", media:oaImg("obj_vacances", "Une voiture chargée pour les vacances", 58, true) || voiture3d(col), ecg:{lab:"Indice mensuel des tués, janvier à décembre", val:`× ${nf(J.saison[mr], 2)} en ${MOIS_OA[mr]}`, ys:J.saison, col:C.chaleur},
-        tags:[oaT(.45, .1, "g", .06, `× ${nf(J.saison[mr], 2)}`, `pic de la route en ${MOIS_OA[mr]}`, C.chaleur),
-          oaT(.22, .72, "g", .36, `× ${nf(J.saison_tot[mt], 2)}`, `pic de la mortalité générale en ${MOIS_OA[mt]} : les deux risques se compensent`, C.hiver),
-          oaT(.86, .55, "d", .08, `× ${nf(J.dow[jr], 2)}`, `le ${JOURS_OA[jr]}, jour le plus meurtrier`, col),
-          oaT(.72, .74, "d", .5, am ? nf(ag[am]) : "—", am ? `tués de ${am} ans sur cinq ans, le groupe le plus touché` : "Donnée indisponible", C.ink2)]}]});
-}
 // tranche d'âge lue dans la clé des données (« 75-84 », « 85+ »)
 const trancheOA = k => /\+$/.test(k) ? `à ${k.slice(0, -1)} ans et plus` : `de ${k.split("-")[0]} à ${k.split("-")[1]} ans`;
 const POS_AGE = [[.5, .3, "g", .06], [.5, .5, "g", .36], [.9, .3, "d", .08], [.5, .82, "d", .5]];
@@ -169,20 +154,6 @@ function sablierAnnote(){
       {nom:"Âges", media:oaImg("obj_canne", "Une canne", 94) || sablier3d(col), ecg, tags:ages.map((a, n) => oaT(...POS_CANNE[n], `${nf(ref[a] || 0, 0)} %`, `des décès habituels ${trancheOA(a)}`, n ? C.ink2 : C.accent))}]});
 }
 // la croix : santé, dépense et coût sociétal
-function croixAnnote(){
-  if (!ok("S")) return "";
-  const S = D.S, k = S.k, col = C.ok;
-  return objetAnnote({id:"oa-croix", titre:"Le coût des chocs pour la santé", sous:"Comptes de la santé (Eurostat) et valeur statistique de la vie",
-    jeux:[{nom:"Dépense", media:oaImg("obj_lit", "Un lit d'hôpital", 64, true) || croix3d(col), ecg:{lab:`Écart à la tendance, ${S.first}-${S.last} (Md€)`, val:`${nf(k.exc_cov, 0)} Md€ de surcoût`, ys:S.exc, col:C.accent},
-        tags:[oaT(.35, .3, "g", .06, `${nf(k.tot, 0)} Md€`, `dépense courante de santé en ${S.last}`, col),
-          oaT(.15, .62, "g", .36, `${nf(k.pib, 1)} %`, "du PIB", C.ink2),
-          oaT(.82, .32, "d", .08, `${nf(k.exc_cov, 0)} Md€`, "de surcoût 2020-2022 par rapport à la tendance", C.covid)]},
-      {nom:"Coût sociétal", media:oaImg("obj_euros", "Des billets en euros", 90) || croix3d(col), ecg:{lab:`Écart à la tendance, ${S.first}-${S.last} (Md€)`, val:`${nf(k.exc_cov, 0)} Md€ de surcoût`, ys:S.exc, col:C.accent},
-        tags:[oaT(.4, .1, "g", .06, `${nf(k.c03, 1)} Md€`, `canicule de 2003 en valeur statistique de la vie (${nf(k.pct03, 1)} % de la dépense)`, C.chaleur),
-          oaT(.2, .5, "g", .36, `${nf(k.ccov, 0)} Md€`, `Covid-19 en valeur statistique de la vie (${nf(k.pctcov, 0)} %)`, C.covid),
-          oaT(.8, .3, "d", .08, `${nf(k.vvs / 1e6, 0)} M€`, "valeur statistique d'une vie (Quinet)", C.ink2),
-          oaT(.6, .88, "d", .5, `${nf(k.prev19, 1)} → ${nf(k.prev21, 1)} Md€`, "dépense de prévention, 2019 → 2021", col)]}]});
-}
 
 // la balance : les inégalités (territoires et niveau de vie)
 function balanceAnnote(){
