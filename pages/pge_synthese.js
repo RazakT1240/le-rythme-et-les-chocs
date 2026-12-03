@@ -1,6 +1,6 @@
 // ================================================================ SYNTHÈSE
 const ONE = {
-  T: () => ok("T") && `Décès +${nf(D.T.k.hausse_deces, 0)} % depuis 2004, mais risque à âge égal ${sgn(D.T.k.baisse_risque, 0).replace("-", "−")} % : c'est le vieillissement.`,
+  T: () => ok("T") && `Décès +${nf(D.T.k.hausse_deces, 0)} % depuis ${D.T.an0}, mais risque à âge égal ${sgn(D.T.k.baisse_risque, 0).replace("-", "−")} % : c'est le vieillissement.`,
   A: () => ok("A") && `Hiver +${nf(D.A.k.hiver, 0)} %, fin d'été −${nf(D.A.k.ete, 0)} % par rapport à la moyenne.`,
   B: () => ok("B") && `${nf(D.B.k.n)} chocs ; les épidémies d'hiver pèsent ${nf(D.B.k.part_hiver, 0)} % de l'excès.`,
   C: () => ok("C") && `${D.C.k} signatures distinctes, retrouvées sans connaître la cause.`,
@@ -78,7 +78,7 @@ function tile(k, pid, nom){
 }
 RENDER.synthese = () => {
   const S = D.synth = D.synth || {};
-  if (ok("T") && !S.T) S.T = {v:D.T.k.baisse_risque, fmt:"{v} %", dec:0, lab:"Risque de décès à âge égal, 2004 → 2025 (taux standardisé)"};
+  if (ok("T") && !S.T) S.T = {v:D.T.k.baisse_risque, fmt:"{v} %", dec:0, lab:`Risque de décès à âge égal, ${D.T.an0} → ${D.T.an1} (taux standardisé)`};
   const PARTIES = [["1. Plus de décès, moins de risque", [["T","tendance","Tendance"]]],
     ["2. Le rythme", [["A","rythme","Rythme saisonnier"]]],
     ["3. Les chocs", [["B","chocs","Chocs et causes"],["C","signature","Signature des chocs"],["D","moisson","Effet moisson"],["E","recurrence","Rythme des chocs"]]],

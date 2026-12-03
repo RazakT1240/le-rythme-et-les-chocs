@@ -1453,33 +1453,55 @@ def axe_M():
 @axe("T")
 def axe_T():
     """Résultats du projet mortality-challenge (relus par le démographe et le vérificateur) : décomposition
-    de Das Gupta 2004 -> 2025, taux brut et standardisé (structure 2025), espérance de vie."""
+    de Das Gupta, taux brut et standardisé (structure 2025), espérance de vie.
+    Période : de la première année où les taux par âge existent (1990 : population par âge et décès
+    individuels) à la dernière année complète. 2004 (point bas des décès) n'est plus qu'un test de sensibilité."""
     R = D / "resultats_projet"
-    dec = pd.read_csv(need(R / "tendance_decomposition.csv", "résultats du projet (tendance)"))
-    dec = dec[(dec.annee_1 == 2004) & (dec.annee_2 == 2025)]
+    std = pd.read_csv(need(R / "tendance_taux_standardise.csv", "résultats du projet (tendance)"))
+    an0, an1 = int(std.annee.min()), int(std.annee.max())
+    dec_all = pd.read_csv(R / "tendance_decomposition.csv")
+    dec = dec_all[(dec_all.annee_1 == an0) & (dec_all.annee_2 == an1)]
     ref = dec[dec.decoupage.str.contains("quinquennal")].iloc[0]
-    std = pd.read_csv(R / "tendance_taux_standardise.csv")
     e0 = pd.read_csv(R / "tendance_esperance_vie.csv")
     an = pd.read_csv(R / "tendance_deces_annuels.csv")
-    s04 = std.set_index("annee").loc[2004]
-    s25 = std.set_index("annee").loc[2025]
+    S = std.set_index("annee")
+    col, col0 = "taux_standardise_ref2025_pour_mille", f"taux_standardise_ref{an0}_pour_mille"
+    s0, s1 = S.loc[an0], S.loc[an1]
+    nb = an.set_index("annee").nb_deces
+
+    def amelio(a, b):  # baisse annuelle moyenne du taux standardisé entre a et b, en %
+        return r(100 * (1 - (S.loc[b, col] / S.loc[a, col]) ** (1 / (b - a))), 2)
+
+    # sensibilité à l'année de départ et à l'exclusion du Covid : (départ, fin) -> hausse des décès, baisse du risque
+    sens_per = []
+    for a_, b_ in sorted({(an0, an1), (an0, 2019), (2004, an1), (2004, 2019)}):
+        if a_ in S.index and b_ in S.index:
+            sens_per.append(dict(debut=a_, fin=b_, deces=r(100 * (nb[b_] / nb[a_] - 1), 1),
+                                 risque=r(100 * (S.loc[b_, col] / S.loc[a_, col] - 1), 1)))
+    # rythme de baisse du risque par décennie (dernière tranche : depuis 2019, Covid compris)
+    bornes = [b_ for b_ in (an0, 2000, 2010, 2019, an1) if b_ in S.index]
+    rythme = [dict(de=a_, a=b_, v=amelio(a_, b_)) for a_, b_ in zip(bornes[:-1], bornes[1:])]
+    am = amelio(an0, an1)
     return dict(
-        decomp=dict(d04=int(ref.deces_1), d25=int(ref.deces_2), var=int(ref.variation), taille=int(round(ref.effet_taille)),
+        an0=an0, an1=an1,
+        decomp=dict(d0=int(ref.deces_1), d25=int(ref.deces_2), var=int(ref.variation), taille=int(round(ref.effet_taille)),
                     structure=int(round(ref.effet_structure_age)), risque=int(round(ref.effet_risque)),
                     sens=[dict(dec=row.decoupage.replace("sexe x ", ""), structure=int(round(row.effet_structure_age)),
                                risque=int(round(row.effet_risque)), taille=int(round(row.effet_taille))) for row in dec.itertuples()]),
-        taux=dict(an=std.annee.astype(int).tolist(), std=L(std.taux_standardise_ref2025_pour_mille, 2),
+        taux=dict(an=std.annee.astype(int).tolist(), std=L(std[col], 2),
                   brut=L(std.taux_brut_pour_mille, 2), deces=std.nb_deces.astype(int).tolist()),
-        k=dict(hausse_deces=r(100 * (s25.nb_deces / s04.nb_deces - 1), 1),
-               baisse_risque=r(100 * (s25.taux_standardise_ref2025_pour_mille / s04.taux_standardise_ref2025_pour_mille - 1), 1),
-               baisse_risque_ref2004=r(100 * (s25.taux_standardise_ref2004_pour_mille / s04.taux_standardise_ref2004_pour_mille - 1), 1),
-               std04=r(s04.taux_standardise_ref2025_pour_mille, 2), std25=r(s25.taux_standardise_ref2025_pour_mille, 2),
-               brut04=r(s04.taux_brut_pour_mille, 2), brut25=r(s25.taux_brut_pour_mille, 2),
+        sens_per=sens_per, rythme=rythme,
+        k=dict(hausse_deces=r(100 * (s1.nb_deces / s0.nb_deces - 1), 1),
+               baisse_risque=r(100 * (s1[col] / s0[col] - 1), 1),
+               baisse_risque_ref0=r(100 * (s1[col0] / s0[col0] - 1), 1) if col0 in S.columns else None,
+               std0=r(s0[col], 2), std25=r(s1[col], 2),
+               brut0=r(s0.taux_brut_pour_mille, 2), brut25=r(s1.taux_brut_pour_mille, 2),
                # risque de longévité : rythme annuel de baisse du taux à âge égal, et nombre d'années de cette baisse
                # qu'il faut pour atteindre le choc de longévité de Solvabilité II (baisse permanente des taux, art. 138)
-               amelio_an=r(100 * (1 - (s25.taux_standardise_ref2025_pour_mille / s04.taux_standardise_ref2025_pour_mille) ** (1 / 21)), 2),
+               amelio_an=am, amelio_recent=rythme[-1]["v"], recent_de=rythme[-1]["de"],
                choc_long=REF["choc_longevite"],
-               ans_choc_long=r(np.log(1 - REF["choc_longevite"] / 100) / np.log((s25.taux_standardise_ref2025_pour_mille / s04.taux_standardise_ref2025_pour_mille) ** (1 / 21)), 0)),
+               ans_choc_long=r(np.log(1 - REF["choc_longevite"] / 100) / np.log(1 - am / 100), 0),
+               ans_choc_long_recent=r(np.log(1 - REF["choc_longevite"] / 100) / np.log(1 - rythme[-1]["v"] / 100), 0)),
         e0={sx: dict(an=g.annee.astype(int).tolist(), v=L(g.e0, 2)) for sx, g in e0.groupby("sexe")},
         long=dict(an=an.annee.astype(int).tolist(), n=an.nb_deces.astype(int).tolist()),
         provisoire=[2025])

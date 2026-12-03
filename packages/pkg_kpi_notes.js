@@ -3,13 +3,13 @@
 // Règle : aucun chiffre au verso (les chiffres sont au recto, calculés depuis les données) ; sp = série de la mini-courbe.
 const KN = {
   tendance: () => [
-    {sp:D.T.long.n.slice(D.T.long.an.indexOf(2004)), lire:"Décès de 2025 rapportés à ceux de 2004, année du point bas de la série.",
+    {sp:D.T.long.n.slice(Math.max(0, D.T.long.an.indexOf(D.T.an0))), lire:"Décès de la dernière année complète rapportés à ceux de la première année où l'on connaît les décès et la population par âge.",
      assur:"Un portefeuille qui vieillit voit ses sinistres monter mécaniquement : ce n'est pas, à lui seul, un signal de dérive du risque."},
     {sp:D.T.taux.std, lire:"Taux de mortalité recalculé comme si la population avait gardé la structure par âge et par sexe de 2025 : il ne reste que l'évolution du risque.",
      assur:"C'est l'indicateur à suivre pour juger d'une dérive de mortalité, pas le nombre de décès."},
     {lire:"Part de la hausse due au seul glissement de la pyramide des âges, d'après la décomposition exacte de Das Gupta.",
      assur:"L'effet va durer : les générations nombreuses de l'après-guerre arrivent aux grands âges."},
-    {lire:"Décès qui auraient eu lieu en 2025 si les taux par âge étaient restés ceux de 2004.",
+    {lire:"Décès qui auraient eu lieu la dernière année si les taux par âge étaient restés ceux du début de la période.",
      assur:"Ce gain de longévité est favorable à l'assureur décès et coûteux pour l'assureur de rentes viagères."}],
   rythme: () => [
     {sp:D.A.prof["2025"], lire:"Facteur saisonnier de la mortalité attendue au plus fort de l'hiver, comparé à la moyenne de l'année.",
