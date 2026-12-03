@@ -1,0 +1,23 @@
+{
+ "D'où vient la hausse des décès : taille de la population, vieillissement, ou risque ?": "Where does the rise in deaths come from: population size, ageing, or risk?",
+ "Les décès augmentent : est-ce que le risque individuel de mourir augmente ?": "Deaths are rising: is the individual risk of dying rising?",
+ "Période.": "Period.",
+ "De §, première année où l'on connaît à la fois les décès et la population par âge, à §. Tests : départ en §(point bas des décès) et arrêt en §(avant le Covid§) ; la conclusion ne change pas.": "From §, the first year in which both deaths and population by age are known, to §. Tests: starting in § (low point of deaths) and stopping in § (before Covid§); the conclusion does not change.",
+ "La cascade part des décès de la première année et ajoute chaque effet : la hausse vient de la taille et surtout du vieillissement de la population ; le risque individuel, lui, baisse.": "The waterfall starts from deaths in the first year and adds each effect: the rise comes from population size and above all ageing; individual risk is falling.",
+ "Décès de la dernière année complète rapportés à ceux de la première année où l'on connaît les décès et la population par âge.": "Deaths in the last complete year compared with the first year in which deaths and population by age are known.",
+ "Décès qui auraient eu lieu la dernière année si les taux par âge étaient restés ceux du début de la période.": "Deaths that would have occurred in the last year had age-specific rates stayed at their level at the start of the period.",
+ "Décomposition exacte de Das Gupta, §→ §, France métropolitaine (classes d'âge de cinq ans, par sexe)": "Exact Das Gupta decomposition, § → §, metropolitan France (five-year age groups, by sex)",
+ "Décès §": "Deaths §",
+ "Taille de la population": "Population size",
+ "Vieillissement": "Ageing",
+ "Baisse du risque": "Fall in risk",
+ "La baisse du risque ralentit": "The fall in risk is slowing",
+ "La baisse du risque se poursuit": "The fall in risk continues",
+ "Baisse moyenne par an du taux standardisé, par période (%)": "Average yearly fall in the standardised rate, by period (%)",
+ "% par an": "% per year",
+ "(§ → § ‰). §est la première année où l'on connaît les décès et la population par âge.": "(§ → § ‰). § is the first year in which deaths and population by age are known.",
+ "La conclusion ne dépend pas de la période choisie.": "The conclusion does not depend on the period chosen.",
+ "En partant du point bas des décès, en s'arrêtant avant le Covid§, ou les deux : depuis §, §% de décès et §% de risque à âge égal ; de §à §, §% de décès et §% de risque à âge égal ; de §à §, §% de décès et §% de risque à âge égal. Plus de décès, moins de risque : le résultat tient dans tous les cas.": "Starting from the low point of deaths, stopping before Covid§, or both: since §, § % deaths and § % age-adjusted risk; from § to §, § % deaths and § % age-adjusted risk; from § to §, § % deaths and § % age-adjusted risk. More deaths, less risk: the result holds in every case.",
+ "À âge égal, le risque de décès baisse d'environ § % par an depuis §, mais de § % seulement depuis §. Pour un assureur qui verse des rentes à vie, chaque année gagnée se paie. Solvabilité II teste ce risque par une baisse permanente de §% des taux de mortalité (art. §) : c'est à peu près §ans de la baisse moyenne observée, §ans au rythme récent. La période retenue pour projeter la tendance change donc nettement le risque de longévité : c'est un choix à justifier dans l'ORSA.": "At equal age, the risk of death has fallen by about § % a year since §, but by only § % since §. For an insurer paying life annuities, every year gained has a cost. Solvency II tests this risk with a permanent § % fall in mortality rates (art. §): that is roughly § years of the average observed fall, § years at the recent pace. The period used to project the trend therefore changes longevity risk markedly: it is a choice to justify in the ORSA.",
+ "À âge égal, le risque de décès baisse d'environ § % par an depuis §. Pour un assureur qui verse des rentes à vie, chaque année gagnée se paie. Solvabilité II teste ce risque par une baisse permanente de §% des taux de mortalité (art. §) : c'est à peu près §ans de la baisse moyenne observée.": "At equal age, the risk of death has fallen by about § % a year since §. For an insurer paying life annuities, every year gained has a cost. Solvency II tests this risk with a permanent § % fall in mortality rates (art. §): that is roughly § years of the average observed fall."
+}

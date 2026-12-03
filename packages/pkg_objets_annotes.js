@@ -74,7 +74,7 @@ function coeurAnnote(){
   const debE = V ? +fin - 1 : +fin - 2, finE = V ? dateFR_(V.conso) : fin;
   const jeux = [
     {nom:"Le rythme", media:img, ecg:ecg && {lab:`Décès par semaine, ${debE} → ${finE}`, val:nf(M.total / M.jours, 0) + " / jour", ys:ecg},
-     tags:[{ax:.42, ay:.06, cote:"g", ty:.06, val:`${sgn(D.T.k.baisse_risque, 0)} %`, lab:"risque de décès à âge égal, 2004-2025", col:C.accent},
+     tags:[{ax:.42, ay:.06, cote:"g", ty:.06, val:`${sgn(D.T.k.baisse_risque, 0)} %`, lab:`risque de décès à âge égal, ${D.T.an0}-${D.T.an1}`, col:C.accent},
        {ax:.3, ay:.48, cote:"g", ty:.40, val:`+${nf(A.hiver, 1)} %`, lab:"pic d'hiver, au-dessus de la moyenne", col:C.hiver},
        {ax:.7, ay:.62, cote:"d", ty:.30, val:`× ${nf(A.amp, 2)}`, lab:"écart entre le mois le plus chargé et le plus calme", col:C.accent},
        {ax:.52, ay:.8, cote:"d", ty:.66, val:`−${nf(A.ete, 1)} %`, lab:"creux de fin d'été, sous la moyenne", col:C.chaleur}]},

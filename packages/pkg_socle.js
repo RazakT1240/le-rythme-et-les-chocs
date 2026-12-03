@@ -408,10 +408,11 @@ function stagger(id){ $$(".rv", P(id)).forEach((e, i) => e.style.setProperty("--
 
 // ================================================================ NOTES EXPLICATIVES (à l'ouverture de chaque onglet)
 const NOTES = {
-  tendance:["Plus de décès, moins de risque", [["Question","Les décès augmentent depuis 2004 : est-ce que le risque individuel de mourir augmente ?"],
+  tendance:["Plus de décès, moins de risque", [["Question","Les décès augmentent : est-ce que le risque individuel de mourir augmente ?"],
     ["Données","Décès annuels Insee (T1DEC) ; fichier des personnes décédées nettoyé (âge, sexe, 1990-2025, hors 1997, calé sur T1DEC) ; population Insee par âge détaillé."],
     ["Modèles","Taux standardisé : taux par âge et sexe appliqués à une population de référence fixe (structure 2025). Décomposition exacte de Das Gupta : variation des décès = effet taille + effet structure par âge + effet risque."],
-    ["Lecture","La cascade part des décès de 2004 et ajoute chaque effet : la hausse vient de la taille et surtout du vieillissement de la population ; le risque individuel, lui, baisse."]]],
+    ["Période","De 1990, première année où l'on connaît à la fois les décès et la population par âge, à 2025. Tests : départ en 2004 (point bas des décès) et arrêt en 2019 (avant le Covid-19) ; la conclusion ne change pas."],
+    ["Lecture","La cascade part des décès de la première année et ajoute chaque effet : la hausse vient de la taille et surtout du vieillissement de la population ; le risque individuel, lui, baisse."]]],
   rythme:["Rythme saisonnier", [["Question","Quelle est la mortalité « normale » d'un jour donné, et comment ce rythme a-t-il évolué depuis 1946 ?"],
     ["Données","Décès quotidiens Insee 1968-2025 (T79JDEC), décès moyens par jour selon le mois 1946-2025 (T80DEC), décès annuels depuis 1901 (T1DEC)."],
     ["Modèle","Régression quasi-Poisson : tendance lente, saisonnalité dont l'amplitude évolue dans le temps (harmoniques × splines), jour de la semaine, jours fériés. Les jours exceptionnels sont exclus de l'ajustement."],

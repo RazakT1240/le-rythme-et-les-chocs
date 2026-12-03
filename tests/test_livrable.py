@@ -74,7 +74,7 @@ def test_contrat_data(D):
     for k in ("T", "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "N", "R", "S", "meta", "synth"):
         assert k in D, k
     d = D["T"]["decomp"]
-    assert abs(d["d04"] + d["taille"] + d["structure"] + d["risque"] - d["d25"]) <= 2, "décomposition non additive"
+    assert abs(d["d0"] + d["taille"] + d["structure"] + d["risque"] - d["d25"]) <= 2, "décomposition non additive"
     assert all(e["exces"] > 0 and e["typ"] in {"hiver", "chaleur", "covid", "autre"} for e in D["B"]["episodes"])
     assert D["meta"]["n_ep"] == len(D["B"]["episodes"])
     assert all(isinstance(v.get("v"), (int, float)) for k, v in D["synth"].items() if isinstance(v, dict) and "v" in v)
@@ -84,6 +84,7 @@ def test_contrat_data(D):
 def test_titres_messages(D):
     k = D["T"]["k"]
     assert k["hausse_deces"] > 0 and k["baisse_risque"] < 0, "Tendance : « plus de décès, risque en baisse »"
+    assert all(x["deces"] > 0 and x["risque"] < 0 for x in D["T"]["sens_per"]), "Tendance : « la conclusion ne dépend pas de la période »"
     a = D["A"]["k"]
     assert a["hiver"] > 0 and a["amp20"] > a["ampmin"], "Rythme : « on meurt plus l'hiver, le battement se ré-accentue »"
     t = D["F"]["temp"]
