@@ -39,7 +39,23 @@ def lancer(args: list[str], nom: str) -> None:
     print(f"   {nom} : terminé en {time.time() - t0:.0f} s", flush=True)
 
 
+def console_utf8() -> None:
+    """Accents lisibles dans la console Windows, quel que soit son réglage."""
+    if os.name == "nt":
+        try:
+            import ctypes
+            ctypes.windll.kernel32.SetConsoleOutputCP(65001)
+        except Exception:
+            pass
+    for flux in (sys.stdout, sys.stderr):
+        try:
+            flux.reconfigure(encoding="utf-8", errors="replace")
+        except Exception:
+            pass
+
+
 def main() -> None:
+    console_utf8()
     opts = set(sys.argv[1:])
     titre("Le rythme et les chocs (équipe DSR)")
     if sys.version_info < (3, 10):
