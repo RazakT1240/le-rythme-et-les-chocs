@@ -7,7 +7,7 @@
 ## 1. Mission et contraintes
 
 Tableau de bord du Challenge Data Visualisation en Actuariat 2026 (Institut des actuaires) : 58 ans de décès
-quotidiens en France, lus par un assureur. Récit en 5 parties (Bien mesurer ; Les chocs ; Qui, et où ; Le risque qui monte ; Pour l'assureur), 16 pages dont
+quotidiens en France, lus par un assureur. Récit en 5 parties (Le rythme ; Les chocs ; Les écarts ; La chaleur ; Le capital), 16 pages dont
 3 approfondissements des chocs (signature, moisson, rythme des chocs).
 
 **Règlement (éliminatoire)** : on dépose **un seul HTML autonome** (hors ligne, sans serveur) et le code. Jamais les

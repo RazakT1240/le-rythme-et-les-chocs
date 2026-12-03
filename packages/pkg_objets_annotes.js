@@ -191,14 +191,6 @@ function marteauAnnote(){
         oaT(.78, .38, "d", .08, `${nf(I.gpd.var995, 0)}`, `décès pour 100 000 la pire année sur 200, incertaine (${nf(I.gpd.var_lo, 0)} à ${nf(I.gpd.var_hi, 0)})`, C.ink2),
         E ? oaT(.6, .82, "d", .5, `+${nf(E.pic, 0)} %`, `pic de décès de l'été ${E.ete.an} : la chaleur dans les scénarios`, C.chaleur) : null].filter(Boolean)}]});
 }
-// les quatre saisons : médaillons et part des décès de l'année
-function saisonsCarte(sp, sn){
-  const K = ["saison_hiver", "saison_printemps", "saison_ete", "saison_automne"]; if (!K.every(k => PHOTOS[k])) return "";
-  const mx = sp.indexOf(Math.max(...sp));
-  return `<div class="card rv mt saisons"><h3>Part des décès par saison</h3><p class="s">Part des décès de l'année par saison, 2015-2025 (25 % = part égale)</p>
-    <div class="sz-row">${K.map((k, i) => `<figure class="sz${i === mx ? " fort" : ""}"><img src="${PHOTOS[k].src}" alt="${PHOTOS[k].sujet}"><figcaption><b>${nf(sp[i], 1)} %</b><span>${sn[i]}</span>
-      <em>${sgn(sp[i] - 25, 1)} pt</em></figcaption></figure>`).join("")}</div></div>`;
-}
 
 // carte de France en relief : un département = une pièce colorée selon son SMR, posée sur une tranche sombre
 function franceRelief(vals){

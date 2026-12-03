@@ -11,7 +11,7 @@ RENDER.chocs = () => {
   app("chocs", kpis([[nf(B.k.n), `chocs détectés, ${PERIODE}${PROV}`, 1], [nf(B.k.part_hiver, 0) + " %", "de l'excès dû aux épidémies d'hiver"],
     [T.grippe ? nf(100*T.grippe/tot, 0) + " %" : "–", "des décès attribuables liés à la grippe (1985-2025)"], [B.dlnm ? "×" + nf(B.dlnm.rr_h5, 2) : "–", "risque de décès un jour d'été 5 °C au-dessus de la normale"]], KN.chocs) +
     bandeCauses() + virusAnnote() + `<div class="card rv mt"><h3>Décès hebdomadaires observés et attendus, ${PERIODE}</h3><p class="s">Vue 2001-2025 par défaut : faites glisser la barre du bas pour remonter jusqu'en 1968. Bandes : chocs majeurs.</p>
-      ${legend([[C.ink,"Observé"],["#c9c4bc","Attendu (référence)"],[C.hiver,"Hiver"],[C.chaleur,"Chaleur"],[C.covid,"Covid-19"]])}<div id="b-week" class="ch lg"></div></div>
+      ${legend([[C.ink,"Observé"],["#c9c4bc","Attendu (référence)"],[C.hiver,"Hiver"],[C.chaleur,"Chaleur"],[C.covid,"Covid-19"]])}<div id="b-week" class="ch lg"></div></div>${veilleCarte()}
     <div class="g g2 mt">${card("b-attr", "Attribution annuelle de la surmortalité", "Décès attribuables par cause et par an", "ch lg", `<div id="b-leg"></div>`)}
     ${card("b-rr", "Chaleur et froid : écart à la normale et mortalité", "Par combien le risque de décès est multiplié selon l'écart à la température normale, effet des jours suivants compris (été : 0-5 jours ; hiver : 0-21 jours) ; intervalle à 95 %", "ch lg", legend([[C.chaleur,"Été (mai-septembre)"],[C.hiver,"Hiver (octobre-avril)"]]))}</div>
     <div class="g g2 mt">${card("b-hmm", "Calme, tension, crise : la part de chaque année dans chaque régime", "Modèle à régimes cachés (chaîne de Markov) ; moyenne annuelle des probabilités", "ch", legend([["#e4e1db","Calme"],["#f0a37f","Tension"],[C.accent,"Crise"]]))}
@@ -32,6 +32,7 @@ RENDER.chocs = () => {
     {hovermode:"x unified", margin:{l:52,r:12,t:20,b:20}, shapes:big.map(e => ({type:"rect", yref:"paper", x0:e.debut, x1:e.fin, y0:0, y1:1, fillcolor:C[e.typ], opacity:.15, line:{width:0}})),
      annotations:AN.map(([l, y, xa]) => { const e = EPS.find(x => x.lab === l); return e && {x:e.picd, y, yref:"paper", xanchor:xa, text:l, showarrow:false, font:{size:10.5, color:C.ink}, bgcolor:rgba(C.surface, .85), borderpad:2}; }).filter(Boolean),
      xaxis:{type:"date", range:["2001-06-01", W.t[W.t.length-1]], rangeslider:{thickness:.08, bgcolor:C.bg, range:[W.t[0], W.t[W.t.length-1]]}}, yaxis:{tickformat:",.0f", title:T_("décès / semaine")}}, {static:true});
+  veilleDessin();
   const top = [...EPS].sort((a, b) => b.t100k - a.t100k).slice(0, 10);
   const mxE = top[0].t100k, mxP = Math.max(...top.map(e => e.pct)), mxD = Math.max(...top.map(e => e.duree));
   $("#b-top").innerHTML = `<table class="t"><thead><tr><th>Épisode</th><th style="width:15%">Jours</th><th style="width:24%">Excès pour 100 000</th><th style="width:19%">vs attendu</th></tr></thead><tbody>${top.map(e =>

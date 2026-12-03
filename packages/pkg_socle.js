@@ -79,23 +79,23 @@ const icon = (k, cls="ic") => `<svg class="${cls}" viewBox="0 0 24 24"><path d="
 const NAV = [
   {id:"intro", t:"Introduction", ic:"book"},
   {id:"synthese", t:"Synthèse", ic:"gauge"},
-  {g:"1. Bien mesurer", gc:"#1f4e79", ic:"up", items:[{id:"tendance", t:"Plus de décès, moins de risque", ic:"up", ax:"T"}, {id:"rythme", t:"Rythme saisonnier", ic:"calendar", ax:"A"}]},
+  {g:"1. Le rythme", gc:"#1f4e79", ic:"up", items:[{id:"tendance", t:"Plus de décès, moins de risque", ic:"up", ax:"T"}, {id:"rythme", t:"Rythme saisonnier", ic:"calendar", ax:"A"}]},
   {g:"2. Les chocs", gc:"#6b55b5", ic:"zap", items:[{id:"chocs", t:"Chocs et causes", ic:"zap", ax:"B"}, {id:"signature", t:"Signature des chocs", ic:"shapes", ax:"C", ap:true},
      {id:"moisson", t:"Effet moisson", ic:"hourglass", ax:"D", ap:true}, {id:"recurrence", t:"Rythme des chocs", ic:"repeat", ax:"E", ap:true}]},
-  {g:"3. Qui, et où", gc:"#357a57", ic:"map", items:[{id:"territoires", t:"Territoires et niveau de vie", ic:"pin", ax:"G"}]},
-  {g:"4. Le risque qui monte", gc:"#3566a8", ic:"thermo", items:[{id:"ete", t:"La chaleur", ic:"thermo", ax:"F"}]},
-  {g:"5. Pour l'assureur", gc:"#8f3a34", ic:"landmark", items:[{id:"solva", t:"Solvabilité II et ORSA", ic:"scale", ax:"I"}, {id:"tables", t:"Tables réglementaires", ic:"sigma", ax:"TR"}, {id:"risque", t:"Simulateur de risque", ic:"shield"}]},
+  {g:"3. Les écarts", gc:"#357a57", ic:"map", items:[{id:"territoires", t:"Territoires et niveau de vie", ic:"pin", ax:"G"}]},
+  {g:"4. La chaleur", gc:"#3566a8", ic:"thermo", items:[{id:"ete", t:"Chaleur et Plan canicule", ic:"thermo", ax:"F"}]},
+  {g:"5. Le capital", gc:"#8f3a34", ic:"landmark", items:[{id:"solva", t:"Solvabilité II et ORSA", ic:"scale", ax:"I"}, {id:"tables", t:"Tables réglementaires", ic:"sigma", ax:"TR"}, {id:"risque", t:"Simulateur de risque", ic:"shield"}]},
   {sep:true},
   {id:"conclusion", t:"Recommandations", ic:"flag"},
   {id:"methodo", t:"Méthodologie", ic:"sigma"},
   {id:"equipe", t:"L'équipe", ic:"users"}];
 const PAGES = NAV.flatMap(n => n.items ? n.items.map(i => Object.assign({grp:n.g, gc:n.gc}, i)) : (n.id ? [n] : []));
-const PARTS = [["Introduction",["intro"]],["Synthèse",["synthese"]],["Bien mesurer",["tendance","rythme"]],
-  ["Les chocs",["chocs","signature","moisson","recurrence"]],["Qui, et où",["territoires"]],["Le risque qui monte",["ete"]],
-  ["Pour l'assureur",["solva","tables","risque"]],["Recommandations",["conclusion"]],["Annexe : méthodologie",["methodo"]],["L'équipe",["equipe"]]];
+const PARTS = [["Introduction",["intro"]],["Synthèse",["synthese"]],["Le rythme",["tendance","rythme"]],
+  ["Les chocs",["chocs","signature","moisson","recurrence"]],["Les écarts",["territoires"]],["La chaleur",["ete"]],
+  ["Le capital",["solva","tables","risque"]],["Recommandations",["conclusion"]],["Annexe : méthodologie",["methodo"]],["L'équipe",["equipe"]]];
 const PART_OF = {}; PARTS.forEach(([t, ids], i) => ids.forEach((id, j) => PART_OF[id] = {n:i + 1, t, first:j === 0}));
 const PG = id => PAGES.find(p => p.id === id);
-const AXDESC = {tendance:"Décès en hausse, risque individuel en baisse", risque:"Portefeuille, capital, réassurance", rythme:"Saisonnalité, amplitude, calendrier", chocs:"Détection et attribution des causes", signature:"Typologie automatique des épisodes",
+const AXDESC = {tendance:"Décès en hausse, risque individuel en baisse", risque:"Portefeuille, capital, réassurance", rythme:"Saisonnalité et calendrier", chocs:"Détection et attribution des causes", signature:"Typologie automatique des épisodes",
   moisson:"Décès avancés ou années perdues ?", recurrence:"Les chocs arrivent-ils au hasard ?", ete:"Plus de jours chauds, moins de décès par degré",
   territoires:"Où meurt-on plus, et selon quel niveau de vie", solva:"Choc CAT, modèle collectif, ORSA"};
 

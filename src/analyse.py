@@ -1326,6 +1326,9 @@ def axe_T():
                                risque=int(round(row.effet_risque)), taille=int(round(row.effet_taille))) for row in dec.itertuples()]),
         taux=dict(an=std.annee.astype(int).tolist(), std=L(std[col], 2),
                   brut=L(std.taux_brut_pour_mille, 2), deces=std.nb_deces.astype(int).tolist()),
+        # base 100 la première année : nombre de décès et risque à âge égal sur un même axe (graphique « les courbes s'écartent »)
+        indice=dict(an=std.annee.astype(int).tolist(), deces=L(100 * std.nb_deces / s0.nb_deces, 1),
+                    risque=L(100 * std[col] / s0[col], 1)),
         sens_per=sens_per, rythme=rythme,
         k=dict(hausse_deces=r(100 * (s1.nb_deces / s0.nb_deces - 1), 1),
                baisse_risque=r(100 * (s1[col] / s0[col] - 1), 1),

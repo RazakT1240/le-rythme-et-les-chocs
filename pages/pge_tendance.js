@@ -34,41 +34,31 @@ RENDER.tendance = () => {
   const autres = (T.sens_per || []).filter(x => !(x.debut === T.an0 && x.fin === T.an1)).sort((a, b) => (b.fin - a.fin) || (a.debut - b.debut));
   app("tendance", kpis([["+" + nf(k.hausse_deces, 0) + " %", `de décès entre ${T.an0} et ${T.an1} (${nf(d.d0)} → ${nf(d.d25)})`, 1], [nf(k.baisse_risque, 0) + " %", "de risque individuel (taux standardisé, structure 2025)"],
     ["+" + nf(d.structure), "décès dus au seul vieillissement"], [nf(d.risque), "décès « évités » par la baisse du risque"]], KN.tendance) +
-    veilleCarte() + `<div class="g g21 mt">${card("t-casc", "D'où viennent les " + nf(d.var) + " décès supplémentaires ?", `Décomposition exacte de Das Gupta, ${T.an0} → ${T.an1}, France métropolitaine` + " (classes d'âge de cinq ans, par sexe)")}
-    ${card("t-e0", "Espérance de vie à la naissance", "Table du moment, France métropolitaine ; 2025 provisoire", "ch", legend([[C.hiver,"Femmes"],[C.accent,"Hommes"]]))}</div>
-    <div class="g g3 mt">${card("t-dec", "Le nombre de décès monte…", "Décès annuels, France métropolitaine (Insee, T1DEC)")}
-    ${card("t-std", "… mais le risque baisse", "Taux standardisé pour 1 000 (structure par âge et sexe de 2025) et taux brut ; 1997 exclu (fichier incomplet)", "ch")}
+    `<div class="mt">${card("t-idx", "Les décès montent, le risque baisse", `Base 100 en ${T.an0} : nombre de décès et taux à âge égal (structure par âge et sexe de 2025) ; 1997 exclu (fichier incomplet)`, "ch lg", legend([[C.chaleur,"Nombre de décès"],[C.accent,"Risque à âge égal"]]))}</div>
+    <div class="g g2 mt">${card("t-casc", "D'où viennent les " + nf(d.var) + " décès supplémentaires ?", `Décomposition exacte de Das Gupta, ${T.an0} → ${T.an1}, France métropolitaine` + " (classes d'âge de cinq ans, par sexe)")}
     ${card("t-ry", ralentit ? "La baisse du risque ralentit" : "La baisse du risque se poursuit", "Baisse moyenne par an du taux standardisé, par période (%)", "ch")}</div><div class="mt">` +
     ins([`Les décès augmentent de <b>+${nf(k.hausse_deces, 0)} %</b> depuis ${T.an0}, mais à structure par âge égale le taux de mortalité <b>baisse de ${nf(-k.baisse_risque, 0)} %</b> (${nf(k.std0, 1)} → ${nf(k.std25, 1)} ‰). ${T.an0} est la première année où l'on connaît les décès et la population par âge.`,
       `[[hausse]]L'arrivée des générations nombreuses aux grands âges ajoute <b>${nf(d.structure)}</b> décès ; la croissance de la population en ajoute <b>${nf(d.taille)}</b> ; la baisse du risque en retire <b>${nf(-d.risque)}</b>.`,
-      `[[info]]Changer le découpage des âges fait varier l'effet de structure (de ${nf(Math.min(...d.sens.map(x => x.structure)))} à ${nf(Math.max(...d.sens.map(x => x.structure)))} décès), jamais le sens du résultat ; avec la structure de ${T.an0} comme référence, la baisse du risque est de ${nf(-k.baisse_risque_ref0, 0)} %.`,
-      autres.length && `[[info]]<b>La conclusion ne dépend pas de la période choisie.</b> En partant du point bas des décès, en s'arrêtant avant le Covid-19, ou les deux : ${autres.map(x => `${x.debut === T.an0 ? `de ${x.debut} à ${x.fin}` : x.fin === T.an1 ? `depuis ${x.debut}` : `de ${x.debut} à ${x.fin}`}, ${sgn(x.deces, 0)} % de décès et ${sgn(x.risque, 0)} % de risque à âge égal`).join(" ; ")}. Plus de décès, moins de risque : le résultat tient dans tous les cas.`,
+      autres.length && `[[info]]<b>Le résultat est robuste.</b> Autre période de départ ou de fin, autre découpage des âges, autre population de référence : le sens ne change jamais (${autres.map(x => `${x.debut === T.an0 ? `${x.debut}-${x.fin}` : x.fin === T.an1 ? `depuis ${x.debut}` : `${x.debut}-${x.fin}`} : ${sgn(x.risque, 0)} % de risque`).join(" ; ")}). Détail en méthodologie.`,
       k.amelio_an && `[[regle]]<b>Le revers : le risque de longévité.</b> À âge égal, le risque de décès baisse d'environ ${nf(k.amelio_an, 1)} % par an depuis ${T.an0}${ralentit ? `, mais de ${nf(k.amelio_recent, 1)} % seulement depuis ${k.recent_de}` : ""}. Pour un assureur qui verse des rentes à vie, chaque année gagnée se paie. Solvabilité II teste ce risque par une baisse permanente de ${nf(k.choc_long, 0)} % des taux de mortalité (art. 138) : c'est à peu près ${nf(k.ans_choc_long, 0)} ans de la baisse moyenne observée${ralentit ? `, ${nf(k.ans_choc_long_recent, 0)} ans au rythme récent. La période retenue pour projeter la tendance change donc nettement le risque de longévité : c'est un choix à justifier dans l'ORSA` : ""}.`,
-      D.TR && D.TR.k && `[[assur]]<b>Face aux tables des assureurs :</b> en ${D.TR.k.an}, les hommes de ${D.TR.k.ages_mom} ans meurent ${nf(100 - D.TR.k.ae_th, 0)} % de moins que ne le prévoit la table réglementaire TH 00-02, construite sur 2000-2002 (voir <a href="#" onclick="go('tables');return false">Tables réglementaires</a>).`,
       `Pour l'assureur : un nombre de sinistres en hausse ne signifie pas un risque en hausse. On tarife et on provisionne en <b>taux par âge</b>, jamais en nombre de décès.`]) + `</div>`);
   const base = [0, d.d0, d.d0 + d.taille, d.d0 + d.taille + d.structure, 0];
   const val = [d.d0, d.taille, d.structure, d.risque, d.d25];
   const lab = [`Décès ${T.an0}`, "Taille de la population", "Vieillissement", "Baisse du risque", `Décès ${T.an1}`];
-  veilleDessin();
   plot("t-casc", [{type:"bar", x:lab, y:val.map(Math.abs), base:val.map((v, i) => i === 0 || i === 4 ? 0 : (v < 0 ? base[i] + v : base[i])),
     marker:{color:[C.muted, "#9a958d", C.chaleur, C.hiver, C.ink2]}, text:val.map((v, i) => (i === 0 || i === 4 ? "" : (v > 0 ? "+" : "")) + nf(v)),
     textposition:"outside", cliponaxis:false, hovertemplate:"%{x} : %{text}<extra></extra>"}],
     {yaxis:{range:[Math.min(d.d0, d.d25) * 0.85, (d.d0 + d.taille + d.structure) * 1.05], title:T_("décès")}, bargap:.35, margin:{l:60,r:10,t:10,b:40}});
-  const std = T.taux;
-  plot("t-std", [{x:std.an, y:std.std, type:"scatter", mode:"lines+markers", marker:{size:4}, line:{color:C.accent, width:2.4}, name:"standardisé", hovertemplate:"%{x} : %{y:.2f} ‰<extra>standardisé</extra>"},
-    {x:std.an, y:std.brut, type:"scatter", mode:"lines", line:{color:"#9a958d", width:1.6, dash:"dot"}, name:"brut", hovertemplate:"%{x} : %{y:.2f} ‰<extra>brut</extra>"}],
-    {yaxis:{title:T_("pour 1 000"), rangemode:"tozero"}, showlegend:false, hovermode:"x unified",
-     annotations:annoter(std.an, std.std, v => nf(v, 1) + " ‰", {color:C.accent}).concat([{x:std.an[0], y:std.brut[0], text:"taux brut", showarrow:false, xanchor:"left", yanchor:"top", yshift:-4, font:{size:11, color:C.muted}}])});
-  const L = T.long, i0 = Math.max(0, L.an.indexOf(T.an0));
-  const V = D.V && D.V.dispo ? D.V : null, trDec = [{x:L.an.slice(i0), y:L.n.slice(i0), type:"bar", name:"Décès", marker:{color:C.chaleur}, hovertemplate:"%{x} : %{y:,.0f} décès<extra></extra>"}];
-  if (V && !L.an.includes(V.an)) trDec.push(
-    {x:[V.an], y:[V.deces], type:"bar", name:`${V.an} : observé`, marker:{color:C.chaleur, opacity:.75}, hovertemplate:`${V.an}, observé jusqu'au ${V.conso.split("-").reverse().join("/")} : %{y:,.0f}<extra></extra>`},
-    {x:[V.an], y:[V.reste], base:[V.deces], type:"bar", name:`${V.an} : estimé`, marker:{color:"rgba(0,0,0,0)", line:{color:C.chaleur, width:1.4}, pattern:{shape:"/", fgcolor:C.chaleur, size:6}},
-     hovertemplate:`${V.an}, reste de l'année estimé (référence) : %{y:,.0f}<br>total estimé : ${nf(V.estime)}<extra></extra>`});
-  plot("t-dec", trDec, {barmode:"overlay", showlegend:false, yaxis:{title:T_("décès"), range:[480000, Math.max(...L.n.slice(i0), V ? V.estime : 0) * 1.04], tickformat:",.0f"}, bargap:.15,
-    annotations:V && !L.an.includes(V.an) ? [{x:V.an, y:V.estime, text:`${V.an} estimé`, showarrow:false, yanchor:"bottom", xanchor:"right", font:{size:10.5, color:C.ink2}}] : []});
-  plot("t-e0", ["F", "H"].map((sx, i) => ({x:T.e0[sx].an, y:T.e0[sx].v, type:"scatter", mode:"lines", line:{color:[C.hiver, C.accent][i], width:2.2}, name:sx === "F" ? "Femmes" : "Hommes",
-    hovertemplate:"%{x} : %{y:.1f} ans<extra>" + (sx === "F" ? "Femmes" : "Hommes") + "</extra>"})), {yaxis:{title:T_("années")}, showlegend:false, hovermode:"x unified"});
+  const X = T.indice;
+  if (X) plot("t-idx", [
+    {x:X.an, y:X.deces, type:"scatter", mode:"lines", line:{color:C.chaleur, width:2.4}, name:"Nombre de décès", hovertemplate:"%{x} : %{y:.0f}<extra>décès</extra>"},
+    {x:X.an, y:X.risque, type:"scatter", mode:"lines", line:{color:C.accent, width:2.4}, name:"Risque à âge égal", hovertemplate:"%{x} : %{y:.0f}<extra>risque</extra>"}],
+    {yaxis:{title:T_("base 100 en ") + T.an0}, showlegend:false, hovermode:"x unified",
+     shapes:[{type:"line", xref:"paper", x0:0, x1:1, y0:100, y1:100, line:{color:"#cfcac2", dash:"dot", width:1}}],
+     annotations:[{x:X.an[X.an.length - 1], y:X.deces[X.deces.length - 1], text:sgn(X.deces[X.deces.length - 1] - 100, 0) + " %", showarrow:false, xanchor:"left", xshift:6, font:{color:C.chaleur, size:12}},
+                  {x:X.an[X.an.length - 1], y:X.risque[X.risque.length - 1], text:sgn(X.risque[X.risque.length - 1] - 100, 0) + " %", showarrow:false, xanchor:"left", xshift:6, font:{color:C.accent, size:12}}],
+     margin:{l:56, r:48, t:10, b:36}});
+  else miss("t-idx");
   if (R.length) plot("t-ry", [{type:"bar", x:R.map(x => `${x.de}-${x.a}`), y:R.map(x => x.v), width:.55,
     marker:{color:R.map((x, i) => i === R.length - 1 ? C.accent : C.muted)}, text:R.map(x => nf(x.v, 1) + " %"), textposition:"outside", cliponaxis:false,
     hovertemplate:"%{x} : le risque baisse de %{y:.2f} % par an<extra></extra>"}],

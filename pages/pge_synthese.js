@@ -53,11 +53,11 @@ function tile(k, pid, nom){
 RENDER.synthese = () => {
   const S = D.synth = D.synth || {};
   if (ok("T") && !S.T) S.T = {v:D.T.k.baisse_risque, fmt:"{v} %", dec:0, lab:`Risque de décès à âge égal, ${D.T.an0} → ${D.T.an1} (taux standardisé)`};
-  const PARTIES = [["1. Bien mesurer", [["T","tendance","Tendance"],["A","rythme","Rythme saisonnier"]]],
+  const PARTIES = [["1. Le rythme", [["T","tendance","Tendance"],["A","rythme","Rythme saisonnier"]]],
     ["2. Les chocs", [["B","chocs","Chocs et causes"],["C","signature","Signature des chocs"],["D","moisson","Effet moisson"],["E","recurrence","Rythme des chocs"]]],
-    ["3. Qui, et où", [["G","territoires","Territoires"],["R","territoires","Niveau de vie"]]],
-    ["4. Le risque qui monte", [["F","ete","Jours de chaleur"],["H","ete","Plan canicule"]]],
-    ["5. Pour l'assureur", [["I","solva","Solvabilité II"],["I2","solva","Choc persistant"],["TR","tables","Tables réglementaires"]]]];
+    ["3. Les écarts", [["G","territoires","Territoires"],["R","territoires","Niveau de vie"]]],
+    ["4. La chaleur", [["F","ete","Jours de chaleur"],["H","ete","Plan canicule"]]],
+    ["5. Le capital", [["I","solva","Solvabilité II"],["I2","solva","Choc persistant"],["TR","tables","Tables réglementaires"]]]];
   app("synthese", simpleHead("synthese", "Les chiffres clés, dans l'ordre du récit", "Un chiffre par axe, rangé dans les cinq parties de l'étude ; cliquez sur une tuile pour ouvrir l'analyse détaillée.") +
     coeurAnnote() + `<div class="tparts mt">${PARTIES.map(([t, ks]) => `<div class="tpart" style="--n:${Math.min(ks.length, 4)};--c:${ks.length}"><h3>${t}</h3><div class="tgrid">${ks.map(([k, pid, nom]) => tile(k, pid, nom)).join("")}</div></div>`).join("")}</div>` + `
     <div class="g g2 mt">${card("s-pie1", "D'où vient la surmortalité ?", "Décès attribuables par cause, 1985-2025", "ch sm")}

@@ -6,8 +6,8 @@ RENDER.intro = () => {
     <div class="fil">Fil rouge : <b>le rythme se tarife, les chocs se provisionnent, la chaleur doit entrer dans nos modèles.</b></div></div>
   <div class="g g3 mt">
     <div class="bm rv"><div class="bh"><i>${icon("flag")}</i><b>Ce que nous mesurons</b></div>
-      <p><b>Bien mesurer</b> : plus de décès, mais un risque individuel qui baisse ; le rythme normal de l'année.</p><p><b>Les chocs</b> : quand les décès dépassent nettement ce rythme, et pourquoi (froid, grippe, chaleur, Covid-19).</p>
-      <p><b>Qui et où</b> : les territoires et les niveaux de vie les plus touchés, à âge égal.</p><p><b>Le risque qui monte</b> : la chaleur.</p><p><b>Pour l'assureur</b> : Solvabilité II, tables réglementaires, capital d'un portefeuille.</p></div>
+      <p><b>Le rythme</b> : moins de risque, une année qui se répète.</p><p><b>Les chocs</b> : quand le rythme casse, et pourquoi (froid, grippe, chaleur, Covid-19).</p>
+      <p><b>Les écarts</b> : qui meurt plus, et où, à âge égal.</p><p><b>La chaleur</b> : le risque qui monte.</p><p><b>Le capital</b> : ce que l'assureur doit en faire (Solvabilité II, tables, capital d'un portefeuille).</p></div>
     <div class="bm rv"><div class="bh"><i>${icon("landmark")}</i><b>Pourquoi c'est utile</b></div>
       <p><b>Assureur :</b> fixer ses primes selon la saison, mettre de côté ce qu'il faut pour les chocs, préparer ses scénarios de crise (ORSA).</p>
       <p><b>Régulateur :</b> le choc de 0,15 point prévu par Solvabilité II pour une catastrophe est-il assez fort ? Vie et dommages sont-ils vraiment indépendants ?</p>

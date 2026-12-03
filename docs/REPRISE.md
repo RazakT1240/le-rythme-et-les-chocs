@@ -7,9 +7,9 @@ Dépôt du concours : **4 décembre 2026, 12 h** (HTML + code) ; vidéo de 3 à 
 ## Où en est le livrable
 
 - Équipe **DSR** (Deselie, Razak, Serges, Nils) ; titre **« Le rythme et les chocs »** ; fichier `dist/DSR_le_rythme_et_les_chocs.html`.
-- **Refonte du 3/12** : récit en 5 parties, sans doublon. 1 Bien mesurer (tendance depuis 1990, rythme) ;
-  2 Les chocs (+ signature, moisson, rythme des chocs) ; 3 Qui, et où (territoires, niveau de vie intégré) ;
-  4 Le risque qui monte (la chaleur, Plan canicule intégré) ; 5 Pour l'assureur (Solvabilité II, tables réglementaires,
+- **Refonte du 3/12** : récit en 5 parties, sans doublon. 1 Le rythme (tendance depuis 1990, rythme saisonnier) ;
+  2 Les chocs (+ signature, moisson, rythme des chocs) ; 3 Les écarts (territoires, niveau de vie intégré) ;
+  4 La chaleur (Plan canicule intégré) ; 5 Le capital (Solvabilité II, tables réglementaires,
   simulateur) ; puis recommandations, méthodologie (rangée par partie), équipe. Pages Route, Santé et CatNat retirées
   (le lien CatNat / chaleur reste sur Solvabilité II).
 - Validations faites : prévision hors échantillon, sensibilité de la détection, grippe de 1918, incertitude de la VaR,

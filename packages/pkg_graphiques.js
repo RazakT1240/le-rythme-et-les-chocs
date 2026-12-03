@@ -29,21 +29,6 @@ function annoter(xs, ys, fmt, opt = {}){
     showarrow:true, arrowhead:0, arrowwidth:1, arrowcolor:C.muted, ax:k === "début" ? 18 : k === "fin" ? -18 : 0, ay:k === "Creux" ? 26 : -26,
     font:{size:11.5, color:opt.color || C.ink}, bgcolor:rgba(C.surface, .9), borderpad:2}));
 }
-// rose des mois : un pétale par mois, rayon proportionnel à la valeur, le mois le plus fort en accent
-function rose(el, vals, opt = {}){
-  el = typeof el === "string" ? document.getElementById(el) : el; if (!el) return;
-  const LB = opt.labels || MO, n = vals.length;
-  const W = 300, R = 112, cx = W / 2, cy = W / 2 + 4, mx = Math.max(...vals), mn = opt.zero ? 0 : Math.min(...vals) * .9, top = vals.indexOf(mx);
-  const r = v => 14 + (R - 14) * (v - mn) / ((mx - mn) || 1), a = i => (i / n) * 2 * Math.PI - Math.PI / 2, P = (ang, rr) => [cx + rr * Math.cos(ang), cy + rr * Math.sin(ang)];
-  let s = [.5, 1].map(f => `<circle cx="${cx}" cy="${cy}" r="${(14 + (R - 14) * f).toFixed(1)}" fill="none" stroke="${C.line}" stroke-dasharray="2 3"/>`).join("");
-  vals.forEach((v, i) => { const a0 = a(i) + .04, a1 = a(i + 1) - .04, rr = r(v), [x0, y0] = P(a0, rr), [x1, y1] = P(a1, rr), [u0, w0] = P(a0, 12), [u1, w1] = P(a1, 12);
-    s += `<path d="M${u0.toFixed(1)},${w0.toFixed(1)} L${x0.toFixed(1)},${y0.toFixed(1)} A${rr.toFixed(1)},${rr.toFixed(1)} 0 0 1 ${x1.toFixed(1)},${y1.toFixed(1)} L${u1.toFixed(1)},${w1.toFixed(1)} A12,12 0 0 0 ${u0.toFixed(1)},${w0.toFixed(1)}Z"
-      fill="${i === top ? (opt.accent || C.accent) : (opt.base || C.muted)}" fill-opacity="${i === top ? .95 : .55}" stroke="${C.surface}" stroke-width="1"><title>${LB[i]} : ${opt.fmt ? opt.fmt(v) : nf(v, 2)}</title></path>`;
-    const [lx, ly] = P(a(i + .5), R + 16); s += `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle" font-size="${n > 8 ? 10.5 : 12}" fill="${i === top ? C.ink : C.muted}" ${i === top ? 'font-weight="600"' : ""}>${LB[i]}</text>`; });
-  if (opt.ref != null){ const rr = r(opt.ref); s += `<circle cx="${cx}" cy="${cy}" r="${rr.toFixed(1)}" fill="none" stroke="${C.ink2}" stroke-dasharray="3 3" stroke-opacity=".7"><title>${opt.refLab || "référence"}</title></circle>`; }
-  el.innerHTML = svgNS(W, W + 8, s, "rose") + (opt.legende ? `<div class="gx-cap">${opt.legende}</div>` : "");
-  el._rows = vals.map((v, i) => [opt.nom || "valeur", LB[i], v]); menuGraphique(el);
-}
 // radar : une forme par groupe, chaque axe ramené au maximum des groupes ; valeurs exactes au survol
 function radar(el, axes, groupes){
   el = typeof el === "string" ? document.getElementById(el) : el; if (!el) return;
@@ -57,22 +42,6 @@ function radar(el, axes, groupes){
   el._rows = groupes.flatMap(g => axes.map((ax, i) => [g.nom, ax.t, g.v[i]])); menuGraphique(el);
 }
 
-// deux roses des mois côte à côte, même échelle, dans un seul SVG (comparaison de deux saisonnalités)
-function roses(el, series, opt = {}){
-  el = typeof el === "string" ? document.getElementById(el) : el; if (!el) return;
-  const W = 300, R = 112, all = series.flatMap(x => x.vals), mx = Math.max(...all), mn = Math.min(...all) * .9;
-  const part = (S, ox) => { const cx = ox + W / 2, cy = W / 2 + 18, top = S.vals.indexOf(Math.max(...S.vals));
-    const r = v => 14 + (R - 14) * (v - mn) / ((mx - mn) || 1), a = i => (i / 12) * 2 * Math.PI - Math.PI / 2, P = (ang, rr) => [cx + rr * Math.cos(ang), cy + rr * Math.sin(ang)];
-    let s = `<text x="${cx}" y="14" text-anchor="middle" font-size="13" font-weight="600" fill="${C.ink}">${esc(S.titre)}</text>`;
-    s += [r(1)].map(rr => `<circle cx="${cx}" cy="${cy}" r="${rr.toFixed(1)}" fill="none" stroke="${C.ink2}" stroke-dasharray="3 3" stroke-opacity=".6"><title>Moyenne de l'année (× 1)</title></circle>`).join("");
-    S.vals.forEach((v, i) => { const a0 = a(i) + .04, a1 = a(i + 1) - .04, rr = r(v), [x0, y0] = P(a0, rr), [x1, y1] = P(a1, rr), [u0, w0] = P(a0, 12), [u1, w1] = P(a1, 12);
-      s += `<path d="M${u0.toFixed(1)},${w0.toFixed(1)} L${x0.toFixed(1)},${y0.toFixed(1)} A${rr.toFixed(1)},${rr.toFixed(1)} 0 0 1 ${x1.toFixed(1)},${y1.toFixed(1)} L${u1.toFixed(1)},${w1.toFixed(1)} A12,12 0 0 0 ${u0.toFixed(1)},${w0.toFixed(1)}Z"
-        fill="${i === top ? S.accent : C.muted}" fill-opacity="${i === top ? .95 : .5}" stroke="${C.surface}" stroke-width="1"><title>${esc(S.titre)}, ${MO[i]} : × ${nf(v, 2)}</title></path>`;
-      const [lx, ly] = P(a(i + .5), R + 13); s += `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle" font-size="10.5" fill="${i === top ? C.ink : C.muted}" ${i === top ? 'font-weight="600"' : ""}>${MO[i]}</text>`; });
-    return s; };
-  el.innerHTML = svgNS(W * series.length, W + 30, series.map((S, k) => part(S, k * W)).join(""), "rose") + (opt.legende ? `<div class="gx-cap">${opt.legende}</div>` : "");
-  el._rows = series.flatMap(S => S.vals.map((v, i) => [S.titre, MO[i], v])); menuGraphique(el);
-}
 
 // compteur (jauge en demi-cercle) : arc de valeur, trait de référence, valeur au centre ; la couleur dit si la valeur est au-dessus de la référence
 function jauge(el, v, o){
