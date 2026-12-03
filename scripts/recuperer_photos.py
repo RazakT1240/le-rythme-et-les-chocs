@@ -40,14 +40,9 @@ MANIFESTE = {
     "moisson": ("Moisson dans le Lauragais, 2015-2.jpg", "L'effet moisson : des décès avancés ou des années perdues", 3.2, .5),
     "recurrence": ("Wave on a rock in Biarritz.jpg", "Les chocs reviennent comme des vagues : au hasard ou non", 3.2, .5),
     "ete": ("Paris Plages 2013 DSC 0822w.jpg", "L'été en ville : la chaleur, risque montant", 3.2, .5),
-    "plan": ("DSCF1936 Paris IV allee Celestin-Hennion fontaine Wallace rwk.jpg", "Boire, se rafraîchir : le Plan canicule", 3.2, .22),
     "territoires": ("City Lights at Night along the France-Italy Border.JPG", "Où vivent les Français : les lumières d'un territoire", 3.2, .5),
-    "niveau": ("Roubaix cite flipo.jpg", "Une cité ouvrière de Roubaix : niveau de vie et mortalité", 3.2, .5),
-    "route": ("Autoroute du soleil près d'Ampuis.jpg", "L'autoroute du Soleil : la route culmine en été", 3.2, .5),
     "solva": ("Panorama La Défense.jpg", "La Défense, siège des assureurs : Solvabilité II", 3.2, .5),
     "risque": ("Casino de Montecarlo, Mónaco, 2016-06-23, DD 06.jpg", "Monte-Carlo : le simulateur tire 20 000 années au hasard", 3.2, .5),
-    "catnat": ("Drought.jpg", "La sécheresse : la même chaleur, côté non-vie", 3.2, .5),
-    "sante": ("Croix verte - Pharmacie - Route de la Reine - (Boulogne-Billancourt, FR92) - 27-12-2023.jpg", "La croix verte : ce que coûtent les chocs à la santé", 3.2, .5),
     "methodo": ("Medical mercury thermometer with velvet-lined cardboard box - focus stack.jpg", "Mesurer avant de conclure", 3.2, .5),
     # objet 3D (rendu médical) : le cœur en coupe, pour l'introduction
     "coeur3d": ("Human Heart.jpg", "Le cœur, organe du pouls : rendu médical en 3D", 0.9, .5),
@@ -57,10 +52,8 @@ MANIFESTE = {
 OBJETS = {
     "obj_covid": ("SARS-CoV-2 without background.png", "Le coronavirus SARS-CoV-2 (illustration du CDC)", None),
     "obj_grippe": ("Influenza Virus.jpg", "Le virus de la grippe (illustration)", (.62, 0, 1, .62)),
-    "obj_thermo": ("Clinical thermometer 38.7.JPG", "Un thermomètre médical", None, 119, 190, (.16, 0, .64, 1)),   # redressé (réservoir en bas), papier effacé
     "obj_sablier": ("Wooden hourglass 3.jpg", "Un sablier : le temps rendu ou perdu", None),
     "obj_coffre": ("Coffre-fort avec Serrure Electronique.jpg", "Un coffre-fort : le capital de solvabilité", None),
-    "obj_voiture": ("Renault Clio V IMG 3694.jpg", "Une voiture : le risque routier", (0, .1, 1, .86)),
     "obj_balance": ("Balance scale IMGP9755.jpg", "Une balance : les inégalités", None, 0, 218),   # fond dégradé effacé
     "obj_marteau": ("Legal Gavel (27571702173).jpg", "Le marteau du juge : la réglementation", (.05, .1, .98, .95), 0, 205),
     # une image par position de l'interrupteur des cartes annotées
@@ -68,19 +61,15 @@ OBJETS = {
     "obj_thermo_ext": ("Conant Vermont Brass Large Dial Outdoor Thermometer.jpg", "Un thermomètre d'extérieur : l'exposition à la chaleur", (0, .08, .66, .86), 0, 225),
     "obj_ventilateur": ("Battery-powered electric fan on a white background at home.jpg", "Un ventilateur : l'adaptation à la chaleur", (.18, .02, .82, .98)),
     "obj_eclair": ("Lightning 14.07.2009 20-42-33.JPG", "Un éclair : le choc ponctuel", (.44, 0, 1, 1)),
-    "obj_vacances": ("Mercedes-Benz E 500 T with roofbox IAA 2009.JPG", "Une voiture chargée pour les vacances : le pic d'été", (0, .04, 1, .96)),
     "obj_canne": ("Home Care Cane Types.png", "Une canne : le grand âge", (.15, .02, .34, .86), 0, 225),
-    "obj_lit": ("Hospital Bed 2011.JPG", "Un lit d'hôpital : la dépense de santé", (.04, .04, 1, 1)),
-    "obj_euros": ("Euro banknotes, Europa series.png", "Des billets en euros : le coût sociétal", None, 0, 245),
     "obj_parapluie": ("Closeup of black umbrella in rain.jpg", "Un parapluie : l'assurance", (.12, 0, .88, 1)),
     # médaillons des saisons (photo ronde, fond d'origine conservé)
     "saison_hiver": ("Real snowflake - Flickr - Alexey Kljatov (6).jpg", "L'hiver : un flocon de neige", (.125, 0, .875, 1)),
     "saison_printemps": ("Branch of a blossoming cherry (Prunus cerasus).jpg", "Le printemps : un cerisier en fleurs", (.03, 0, .835, 1)),
     "saison_ete": ("February 16, 2024 X2 5 Solar Flare (SVS14531 - SDO 304 02162024 065541).png", "L'été : le Soleil (NASA, SDO)", None),
     "saison_automne": ("Red maple leaf on paper birch.jpg", "L'automne : une feuille d'érable", (.17, 0, .83, 1)),
-    "obj_stetho": ("Stethoscope.png", "Un stéthoscope : la dépense de santé", None),
 }
-SANS_BLANC = {"obj_voiture", "obj_eclair", "obj_vacances", "obj_lit", "obj_parapluie"}   # présentées en vignette
+SANS_BLANC = {"obj_eclair", "obj_parapluie"}   # présentées en vignette
 LIBRES = re.compile(r"^(public domain|cc0|cc by(-sa)? [0-9.]+( [a-z]+)?|cc-by(-sa)?-[0-9.]+)$", re.I)
 
 

@@ -74,32 +74,30 @@ const IC = {
 const icon = (k, cls="ic") => `<svg class="${cls}" viewBox="0 0 24 24"><path d="${IC[k]}"/></svg>`;
 
 // ================================================================ STRUCTURE
-// Récit en 5 parties (v4) : les 13 axes de la v3 sont conservés, rangés derrière la question de chaque partie.
+// Récit en 5 parties : bien mesurer, les chocs, qui et où, le risque qui monte, ce que cela change pour l'assureur.
 // ap:true = approfondissement (« pour aller plus loin »), hors du fil principal et de la vidéo.
 const NAV = [
   {id:"intro", t:"Introduction", ic:"book"},
   {id:"synthese", t:"Synthèse", ic:"gauge"},
-  {g:"1. Plus de décès, moins de risque", gc:"#1f4e79", ic:"up", items:[{id:"tendance", t:"Plus de décès, moins de risque", ic:"up", ax:"T"}]},
-  {g:"2. Le rythme", gc:"#3566a8", ic:"activity", items:[{id:"rythme", t:"Rythme saisonnier", ic:"calendar", ax:"A"}]},
-  {g:"3. Les chocs", gc:"#6b55b5", ic:"zap", items:[{id:"chocs", t:"Chocs et causes", ic:"zap", ax:"B"}, {id:"signature", t:"Signature des chocs", ic:"shapes", ax:"C", ap:true},
+  {g:"1. Le rythme", gc:"#1f4e79", ic:"up", items:[{id:"tendance", t:"Plus de décès, moins de risque", ic:"up", ax:"T"}, {id:"rythme", t:"Rythme saisonnier", ic:"calendar", ax:"A"}]},
+  {g:"2. Les chocs", gc:"#6b55b5", ic:"zap", items:[{id:"chocs", t:"Chocs et causes", ic:"zap", ax:"B"}, {id:"signature", t:"Signature des chocs", ic:"shapes", ax:"C", ap:true},
      {id:"moisson", t:"Effet moisson", ic:"hourglass", ax:"D", ap:true}, {id:"recurrence", t:"Rythme des chocs", ic:"repeat", ax:"E", ap:true}]},
-  {g:"4. Qui, où, avec quoi", gc:"#357a57", ic:"map", items:[{id:"territoires", t:"Inégalités et territoires", ic:"pin", ax:"G"}, {id:"ete", t:"Déplacement vers l'été", ic:"thermo", ax:"F"},
-     {id:"plan", t:"Plan canicule", ic:"shield", ax:"H", ap:true}, {id:"niveau", t:"Niveau de vie et pauvreté", ic:"euro", ax:"R", ap:true}, {id:"route", t:"Route et assurance auto", ic:"car", ax:"J", ap:true}]},
-  {g:"5. Ce que ça coûte, et à qui", gc:"#8f3a34", ic:"landmark", items:[{id:"solva", t:"Solvabilité II et ORSA", ic:"scale", ax:"I"}, {id:"tables", t:"Tables réglementaires", ic:"sigma", ax:"TR"}, {id:"risque", t:"Simulateur de risque", ic:"shield"},
-     {id:"catnat", t:"CatNat et non-vie", ic:"warn", ax:"N", ap:true}, {id:"sante", t:"Santé et coût sociétal", ic:"heart", ax:"S", ap:true}]},
+  {g:"3. Les écarts", gc:"#357a57", ic:"map", items:[{id:"territoires", t:"Territoires et niveau de vie", ic:"pin", ax:"G"}]},
+  {g:"4. La chaleur", gc:"#3566a8", ic:"thermo", items:[{id:"ete", t:"Chaleur et Plan canicule", ic:"thermo", ax:"F"}]},
+  {g:"5. Le capital", gc:"#8f3a34", ic:"landmark", items:[{id:"solva", t:"Solvabilité II et ORSA", ic:"scale", ax:"I"}, {id:"tables", t:"Tables réglementaires", ic:"sigma", ax:"TR"}, {id:"risque", t:"Simulateur de risque", ic:"shield"}]},
   {sep:true},
   {id:"conclusion", t:"Recommandations", ic:"flag"},
   {id:"methodo", t:"Méthodologie", ic:"sigma"},
   {id:"equipe", t:"L'équipe", ic:"users"}];
 const PAGES = NAV.flatMap(n => n.items ? n.items.map(i => Object.assign({grp:n.g, gc:n.gc}, i)) : (n.id ? [n] : []));
-const PARTS = [["Introduction",["intro"]],["Synthèse",["synthese"]],["Plus de décès, moins de risque",["tendance"]],["Le rythme",["rythme"]],
-  ["Les chocs",["chocs","signature","moisson","recurrence"]],["Qui, où, avec quoi",["territoires","ete","plan","niveau","route"]],
-  ["Ce que ça coûte, et à qui",["solva","tables","risque","catnat","sante"]],["Recommandations",["conclusion"]],["Annexe : méthodologie",["methodo"]],["L'équipe",["equipe"]]];
+const PARTS = [["Introduction",["intro"]],["Synthèse",["synthese"]],["Le rythme",["tendance","rythme"]],
+  ["Les chocs",["chocs","signature","moisson","recurrence"]],["Les écarts",["territoires"]],["La chaleur",["ete"]],
+  ["Le capital",["solva","tables","risque"]],["Recommandations",["conclusion"]],["Annexe : méthodologie",["methodo"]],["L'équipe",["equipe"]]];
 const PART_OF = {}; PARTS.forEach(([t, ids], i) => ids.forEach((id, j) => PART_OF[id] = {n:i + 1, t, first:j === 0}));
 const PG = id => PAGES.find(p => p.id === id);
-const AXDESC = {tendance:"Décès en hausse, risque individuel en baisse", risque:"Portefeuille, capital, réassurance", rythme:"Saisonnalité, amplitude, calendrier", chocs:"Détection et attribution des causes", signature:"Typologie automatique des épisodes",
-  moisson:"Décès avancés ou années perdues ?", recurrence:"Les chocs arrivent-ils au hasard ?", ete:"La chaleur, risque montant", plan:"L'effet du Plan canicule 2004",
-  territoires:"Qui et où : âge, revenus, climat", niveau:"Les plus modestes meurent-ils plus ?", catnat:"La même chaleur, côté non-vie", solva:"Choc CAT, modèle collectif, ORSA", sante:"Dépense de santé et coût des chocs", route:"Le contrepoint estival"};
+const AXDESC = {tendance:"Décès en hausse, risque individuel en baisse", risque:"Portefeuille, capital, réassurance", rythme:"Saisonnalité et calendrier", chocs:"Détection et attribution des causes", signature:"Typologie automatique des épisodes",
+  moisson:"Décès avancés ou années perdues ?", recurrence:"Les chocs arrivent-ils au hasard ?", ete:"Plus de jours chauds, moins de décès par degré",
+  territoires:"Où meurt-on plus, et selon quel niveau de vie", solva:"Choc CAT, modèle collectif, ORSA"};
 
 // logos : packages/pkg_identite.js
 $("#toggle").innerHTML = icon("menu");
@@ -185,10 +183,7 @@ function thumbs(){
   if (D.A && D.A.heat){ const H = D.A.heat, z = H.z.slice(-40), cw = (W_ - 8)/12, ch = (H_ - 6)/z.length;
     T.push(["Calendrier de la mortalité", sv(z.map((row, j) => row.map((v, i) => `<rect x="${(4 + i*cw).toFixed(1)}" y="${(3 + j*ch).toFixed(1)}" width="${(cw + .3).toFixed(1)}" height="${(ch + .3).toFixed(1)}" fill="${div(v, .8, 1, 1.3)}"/>`).join("")).join("")), "Carte de chaleur mois × année"]); }
   if (D.G && D.G.ind && D.G.ind.smr){ const v = Object.values(D.G.ind.smr).sort((a, b) => b - a); T.push(["Les départements en tuyaux d'orgue", sv(bars(v, v.map(x => x >= 100 ? C.accent : C.hiver), 60)), "SMR classé, 96 départements"]); }
-  if (D.N && D.N.fam){ const f = D.N.fam, ks = Object.keys(f), cs = [C.chaleur, C.hiver, "#8a6d3b", C.froid, C.muted];
-    T.push(["Arrêtés CatNat par péril", sv(donut(ks.map(k => f[k].reduce((a, b) => a + b, 0)), cs) + ks.slice(0, 4).map((k, i) => `<g transform="translate(112,${14 + i*20})"><rect width="9" height="9" rx="2" fill="${cs[i]}"/><text x="14" y="8.5" font-size="10" fill="${C.ink2}">${k.split(",")[0]}</text></g>`).join("")), "Géorisques, 1982-2025"]); }
   if (D.R && D.R.quint) T.push(["SMR par quintile de niveau de vie", sv(bars(D.R.quint.smr.m, ["#8f3a34","#c0645a","#d8b4a6","#8fb0cf","#3e6aa8"], 90)), "Q1 modestes → Q5 aisés"]);
-  if (D.S && D.S.tot) T.push(["Dépense de santé et tendance", sv(line(D.S.tot, C.accent, 2, Math.min(...D.S.trend, ...D.S.tot), Math.max(...D.S.tot)) + line(D.S.trend, C.muted, 1.4, Math.min(...D.S.trend, ...D.S.tot), Math.max(...D.S.tot))), `Excès 2020-2022 : ${nf(D.S.k && D.S.k.exc_cov, 0)} Md€`]);
   if (D.B && D.B.dlnm){ const R = D.B.dlnm, lo = Math.min(...R.rh, ...R.rc), hi = Math.max(...R.rh, ...R.rc);
     T.push(["Chaleur, froid et risque relatif", sv(line(R.rc, C.hiver, 2, lo, hi) + line(R.rh, C.chaleur, 2, lo, hi)), `Été ×${nf(R.rr_h5, 2)} à +5 °C · hiver ×${nf(R.rr_c5, 2)} à −5 °C`]); }
   if (D.G && D.G.ind && D.G.ind.pauv) T.push(["Taux de pauvreté", sv(mapT(D.G.ind.pauv, v => div(v, 9, 14, 25))), "Insee, par département"]);
@@ -389,7 +384,7 @@ const P = id => $("#p-" + id);
 const app = (id, html) => P(id).insertAdjacentHTML("beforeend", html);
 function pband(id){ const P_ = PART_OF[id]; return P_ ? `<div class="pband printonly">Partie ${P_.n} · ${P_.t}</div>` : ""; }
 // pages qui exploitent directement la température : badge « provisoire » tant que des départements sont approchés par leurs voisins
-const TEMP_PAGES = new Set(["chocs", "ete", "plan", "territoires", "solva", "catnat", "route"]);
+const TEMP_PAGES = new Set(["chocs", "ete", "territoires", "solva"]);
 function provisoire(id){
   const px = M.temp_proxy || []; if (!px.length || !TEMP_PAGES.has(id)) return "";
   return `<span class="prov" title="Températures de ${px.length} département${px.length > 1 ? "s" : ""} (${px.join(", ")}) approchées par celles de leurs voisins, en attendant le téléchargement complet. Les chiffres de cette page peuvent encore bouger légèrement.">${icon("warn")}Provisoire<span class="pl"> : température de ${px.length} département${px.length > 1 ? "s" : ""} approchée</span></span>`;
@@ -433,42 +428,22 @@ const NOTES = {
     ["Données",`Dates de début des chocs majeurs (au moins ${D.E && D.E.seuils ? nf(D.E.seuils.majeur) : "—"} décès en excès pour 100 000 habitants) et des épisodes de chaleur.`],
     ["Modèle","Durées entre chocs : comparaison d'une loi exponentielle (processus de Poisson) et d'une loi de Weibull, test du rapport de vraisemblance."],
     ["Lecture","Paramètre de forme k > 1 : après un choc, le risque est d'abord faible puis remonte ; k < 1 : chocs en grappes."]]],
-  ete:["Déplacement vers l'été", [["Question","Les étés deviennent-ils plus meurtriers ? Le climat change-t-il l'exposition ?"],
+  ete:["La chaleur", [["Question","Les étés deviennent-ils plus meurtriers ? Le Plan canicule, lancé après 2003, a-t-il réduit l'effet de la chaleur ?"],
     ["Données","Excès de juin à septembre, température moyenne nationale (moyenne des 96 départements pondérée par la population, ERA5-Land)."],
-    ["Modèle","Nombre de jours au-dessus du 99e centile estival 1968-1997 ; effet d'un degré au-dessus du seuil estimé séparément sur trois périodes."],
-    ["Lecture","Comparer l'exposition (jours chauds, qui augmentent) à la vulnérabilité (effet par degré, qui baisse)."]]],
-  plan:["Plan canicule", [["Question","Le dispositif lancé après la canicule de 2003 a-t-il réduit la mortalité liée à la chaleur ?"],
-    ["Données","Excès estival annuel (2003 exclu), épisodes de chaleur, température quotidienne."],
-    ["Modèles","Séries chronologiques interrompues (saut de niveau et de pente en 2004) ; interaction chaleur × après 2004 dans un modèle quotidien."],
-    ["Limites","Effet observationnel : la climatisation et les progrès des soins coïncident avec 2004. Les décès évités sont donc une borne haute."]]],
-  territoires:["Inégalités et territoires", [["Question","À âge égal, meurt-on davantage dans certains départements ? Le niveau de vie, la pauvreté ou le climat l'expliquent-ils ?"],
-    ["Données","Fichier des personnes décédées (Insee, agrégé), estimations de population par âge, niveau de vie et pauvreté (Insee Filosofi), températures, CatNat, route."],
-    ["Modèles","Ratio standardisé de mortalité (SMR), corrélations de rang, régression, autocorrélation spatiale (I de Moran) et grappes locales (LISA)."],
+    ["Modèles","Jours au-dessus du 99e centile estival 1968-1997 ; effet d'un degré au-dessus du seuil, estimé par période et avant / après 2004 dans un modèle quotidien ; séries chronologiques interrompues (2003 exclu)."],
+    ["Lecture","Comparer l'exposition (jours chauds, qui augmentent) à la vulnérabilité (effet par degré, qui baisse). Les décès évités depuis 2004 sont une borne haute : la climatisation et les progrès des soins coïncident avec le Plan."]]],
+  territoires:["Territoires et niveau de vie", [["Question","À âge égal, meurt-on davantage dans certains départements ? Le niveau de vie l'explique-t-il, et protège-t-il des chocs ?"],
+    ["Données","Fichier des personnes décédées (Insee, agrégé), estimations de population par âge, niveau de vie et pauvreté (Insee Filosofi), températures."],
+    ["Modèles","Ratio standardisé de mortalité (SMR), quintiles de niveau de vie (cinq groupes de départements de taille égale), corrélations de rang, régression, autocorrélation spatiale (I de Moran) et grappes locales (LISA)."],
     ["Lecture","SMR = 100 : mortalité égale à la moyenne nationale à structure d'âge identique. Attention : le fichier des décès donne le département de décès, pas de domicile ; les départements dotés de grands hôpitaux ressortent plus haut (effet hôpital). Les excès pendant un choc, comparés à la mortalité habituelle du même département, sont moins touchés par ce biais. La carte se filtre par thème et par indicateur."]]],
   solva:["Solvabilité II et ORSA", [["Question","Le choc catastrophe de la formule standard est-il bien calibré ? Que coûterait une canicule de 2003 aujourd'hui ?"],
     ["Données","Chocs détectés, population, arrêtés CatNat (GASPAR)."],
     ["Modèles","Modèle collectif fréquence (Poisson) × sévérité (Pareto généralisée), VaR à 99,5 %, périodes de retour ; scénario ORSA ; corrélation de rang vie / non-vie."],
     ["Lecture","Le trait rouge marque le choc réglementaire de 0,15 point de taux de mortalité. Le simulateur ORSA se règle sur votre portefeuille."]]],
-  niveau:["Niveau de vie et pauvreté", [["Question","À âge égal, les départements les plus modestes ont-ils une mortalité plus élevée ? Le niveau de vie protège-t-il des chocs (Covid, canicules, grippe) ?"],
-    ["Données","Niveau de vie médian et taux de pauvreté par département (Insee, Filosofi, via le comparateur de territoires) ; SMR et excès de décès par département (fichier des décès)."],
-    ["Modèles","Quintiles de niveau de vie (cinq groupes de départements de taille égale), corrélations de rang de Spearman, puis régression de la mortalité sur la pauvreté en tenant compte de la densité, de l'âge et du climat."],
-    ["Lecture","Quintile 1 : les 20 % de départements au niveau de vie le plus bas ; quintile 5 : les 20 % les plus aisés. ρ > 0 avec la pauvreté : plus un département est pauvre, plus l'indicateur est élevé."]]],
-  catnat:["CatNat et non-vie", [["Question","Les épisodes de chaleur qui tuent frappent-ils aussi l'assurance dommages ? La corrélation nulle entre vie et non-vie de Solvabilité II est-elle tenable ?"],
-    ["Données","Arrêtés de catastrophe naturelle par commune depuis 1982 (Géorisques, base GASPAR) ; température estivale ; surmortalité estivale ; excès de décès par département."],
-    ["Modèles","Comptage des reconnaissances communales par année et par type de péril ; corrélations de rang (Spearman) au niveau national annuel et au niveau départemental ; années extrêmes communes aux deux risques."],
-    ["Lecture","Un point par année : en abscisse le nombre de communes reconnues en sécheresse, en ordonnée la température de l'été ou la surmortalité estivale."]]],
   risque:["Gestion des risques : simulateur", [["Question","Combien de capital un assureur doit-il immobiliser pour son risque de mortalité, et comment le réduire ?"],
     ["Principe","Vous décrivez un portefeuille (profil d'âge, taille, capital décès, région). L'outil simule 20 000 années possibles en combinant la mortalité de base par âge et les chocs du modèle collectif Poisson × Pareto généralisée, calibrés sur 58 ans de données."],
     ["Résultats","Sinistralité attendue, VaR à 99,5 % (horizon un an, comme Solvabilité II), capital du modèle interne comparé à la formule standard, effet de la réassurance et de la prévention, tests de résistance sur les chocs historiques."],
     ["Lecture","Réglez les paramètres puis cliquez sur « Lancer la simulation » : les chiffres et graphiques se recalculent sur 20 000 années simulées. Le verdict en bas du panneau dit si la réassurance choisie est rentable au coût du capital de 6 %."]]],
-  sante:["Santé et coût sociétal", [["Question","Que coûtent les chocs de mortalité au système de santé et à la société ?"],
-    ["Données","Comptes de la santé (Eurostat, SHA) 2006-2025 : dépense courante, par habitant, en % du PIB, par fonction de soins ; population par âge."],
-    ["Modèles","Tendance log-linéaire 2006-2019 et surcoût par rapport à cette tendance (même logique « référence + excès » que pour les décès) ; élasticité de la dépense de longue durée au nombre de personnes de 85 ans et plus ; valeur statistique de la vie."],
-    ["Lecture","L'aire au-dessus de la tendance est le surcoût du choc. Les indices base 100 comparent la croissance de la dépense à celle du grand âge."]]],
-  route:["Route et assurance automobile", [["Question","La mortalité routière suit-elle le même rythme que la mortalité générale ? Que retenir pour l'assureur automobile ?"],
-    ["Données","Bases annuelles des accidents corporels (BAAC, ONISR) 2005-2025, agrégées par jour, département, âge et catégorie d'usager."],
-    ["Modèle","GLM de Poisson mensuel : tendance, mois, confinements de 2020."],
-    ["Lecture","Comparer le profil mensuel de la route (pic estival) à celui de la mortalité générale (pic hivernal)."]]],
 };
 let pendingReveal = null;
 function openNote(id, first){
@@ -545,9 +520,6 @@ function indicateurs(){
   add("dens", "Densité de population", "Socio-économie", {ramp:"seq", fmt:x => nf(x, 0), unit:"hab./km²", lo:20, hi:1000});
   add("t22", "Anomalie de température, été 2022", "Climat", {ramp:"heat", fmt:x => sgn(x, 1) + " °C"});
   add("tete", "Température estivale moyenne", "Climat", {ramp:"heat", fmt:x => nf(x, 1) + " °C"});
-  add("catnat", "Arrêtés CatNat depuis 2015", "Non-vie", {ramp:"seq", fmt:x => nf(x, 0)});
-  add("seche", "Arrêtés sécheresse depuis 2015", "Non-vie", {ramp:"heat", fmt:x => nf(x, 0)});
-  add("route", "Tués sur la route pour 100 000 habitants", "Route", {ramp:"heat", fmt:x => nf(x, 1)});
   if (G.lisa && Object.keys(G.lisa).length) L.push({k:"lisa", lab:"Grappes spatiales de surmortalité (LISA)", grp:"Mortalité", vals:G.lisa,
     cat:{HH:C.bad, BB:C.hiver, HB:"#f0a37f", BH:"#9cc0ea", ns:"#e9e7e3"}, catlab:{HH:"Haut entouré de haut", BB:"Bas entouré de bas", HB:"Haut entouré de bas", BH:"Bas entouré de haut", ns:"Non significatif"}, fmt:x => x});
   return L;

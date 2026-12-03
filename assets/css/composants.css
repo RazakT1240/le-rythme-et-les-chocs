@@ -363,3 +363,6 @@ html body .msec .eq{overflow-x:auto;overflow-y:hidden;max-width:100%;-webkit-ove
 
 /* synthèse : une partie de cinq tuiles reste sur une seule ligne sur grand écran */
 @media (min-width:1101px){ html body .tpart .tgrid{grid-template-columns:repeat(var(--c,var(--n)),minmax(0,1fr))} }
+/* --- méthodologie : intertitres des cinq parties du récit --- */
+.mth .mpart{font:600 13px/1.3 var(--sans);color:var(--muted);margin:32px 0 10px;padding-top:14px;border-top:1px solid var(--line)}
+.mth .mpart:first-of-type{margin-top:0;padding-top:0;border-top:0}

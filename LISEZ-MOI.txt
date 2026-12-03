@@ -59,8 +59,6 @@ Place nécessaire : environ 150 Mo, plus les bibliothèques Python (environ 500 
   Réseau Sentinelles (Inserm) : incidence de la grippe.
   Copernicus ERA5 (via Open-Meteo) : températures quotidiennes, nationale et par département.
   Géorisques (base GASPAR) : arrêtés de catastrophe naturelle.
-  ONISR (fichiers BAAC) : accidents de la route, agrégés.
-  Eurostat : comptes de la santé.
   Tables réglementaires TH/TF 00-02 et TGH/TGF05 (arrêtés du 20 décembre 2005).
 Les décès de 2026 sont provisoires (données arrêtées au 9 octobre 2026).
 

@@ -21,11 +21,10 @@ const validationCartes = () => {
 const methodoSources = () => {
   const S = M.sources || {};
   const SRC = [["insee","Décès quotidiens, mensuels, annuels (base du concours)","Insee 9053719 : T79JDEC, T79MDEC, T80DEC, T1DEC","Tous"],
-    ["pop","Population par département, sexe et âge, 1975-2026","Insee 8721456","G, I, S"], ["grippe","Incidence des syndromes grippaux","Réseau Sentinelles (Inserm)","B"],
+    ["pop","Population par département, sexe et âge, 1975-2026","Insee 8721456","G, I, T"], ["grippe","Incidence des syndromes grippaux","Réseau Sentinelles (Inserm)","B"],
     ["temp","Température quotidienne nationale 1968-2025","Copernicus ERA5 via Open-Meteo","B, F, H"], ["temp_dep","Température quotidienne par département","Copernicus ERA5 via Open-Meteo","G"],
     ["deces","Fichier des personnes décédées (agrégé)","Insee, data.gouv.fr","D, G"], ["comparateur","Niveau de vie, pauvreté, population, superficie","Insee, comparateur de territoires (Filosofi, RP)","G"],
-    ["catnat","Arrêtés de catastrophe naturelle","Géorisques, base GASPAR","I"], ["sante","Dépense courante de santé par fonction","Eurostat, comptes de la santé (SHA)","S"],
-    ["route","Accidents corporels de la circulation","ONISR, fichiers BAAC","J"]];
+    ["catnat","Arrêtés de catastrophe naturelle","Géorisques, base GASPAR","I"]];
   return `<div class="card rv mt"><h3>Sources de données</h3><p class="s">Toutes publiques et non propriétaires. Statut de la collecte au moment de la construction du tableau de bord.</p>
     <table class="t"><thead><tr><th>Statut</th><th>Donnée</th><th>Producteur et fichier</th><th>Axes</th></tr></thead><tbody>
     ${SRC.map(([k, a, b, c]) => `<tr><td><span class="st ${S[k] ? "ok" : "no"}">${S[k] ? "collectée" : "à collecter"}</span></td><td>${a}</td><td>${b}</td><td>${c}</td></tr>`).join("")}</tbody></table></div>

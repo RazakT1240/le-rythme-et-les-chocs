@@ -98,15 +98,6 @@
   "url_licence": "https://creativecommons.org/licenses/by-sa/3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Paris_Plages_2013_DSC_0822w.jpg"
  },
- "plan": {
-  "fichier": "plan.jpg",
-  "titre": "DSCF1936 Paris IV allee Celestin-Hennion fontaine Wallace rwk.jpg",
-  "sujet": "Boire, se rafraîchir : le Plan canicule",
-  "auteur": "Mbzt",
-  "licence": "CC BY-SA 4.0",
-  "url_licence": "https://creativecommons.org/licenses/by-sa/4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:DSCF1936_Paris_IV_allee_Celestin-Hennion_fontaine_Wallace_rwk.jpg"
- },
  "territoires": {
   "fichier": "territoires.jpg",
   "titre": "City Lights at Night along the France-Italy Border.JPG",
@@ -115,24 +106,6 @@
   "licence": "Public domain",
   "url_licence": "",
   "source": "https://commons.wikimedia.org/wiki/File:City_Lights_at_Night_along_the_France-Italy_Border.JPG"
- },
- "niveau": {
-  "fichier": "niveau.jpg",
-  "titre": "Roubaix cite flipo.jpg",
-  "sujet": "Une cité ouvrière de Roubaix : niveau de vie et mortalité",
-  "auteur": "Velvet",
-  "licence": "CC BY-SA 4.0",
-  "url_licence": "https://creativecommons.org/licenses/by-sa/4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Roubaix_cite_flipo.jpg"
- },
- "route": {
-  "fichier": "route.jpg",
-  "titre": "Autoroute du soleil près d'Ampuis.jpg",
-  "sujet": "L'autoroute du Soleil : la route culmine en été",
-  "auteur": "SashiRolls",
-  "licence": "CC BY-SA 4.0",
-  "url_licence": "https://creativecommons.org/licenses/by-sa/4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Autoroute_du_soleil_pr%C3%A8s_d%27Ampuis.jpg"
  },
  "solva": {
   "fichier": "solva.jpg",
@@ -151,24 +124,6 @@
   "licence": "CC BY-SA 4.0",
   "url_licence": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Casino_de_Montecarlo,_M%C3%B3naco,_2016-06-23,_DD_06.jpg"
- },
- "catnat": {
-  "fichier": "catnat.jpg",
-  "titre": "Drought.jpg",
-  "sujet": "La sécheresse : la même chaleur, côté non-vie",
-  "auteur": "Tomas Castelazo",
-  "licence": "CC BY 3.0",
-  "url_licence": "https://creativecommons.org/licenses/by/3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Drought.jpg"
- },
- "sante": {
-  "fichier": "sante.jpg",
-  "titre": "Croix verte - Pharmacie - Route de la Reine - (Boulogne-Billancourt, FR92) - 27-12-2023.jpg",
-  "sujet": "La croix verte : ce que coûtent les chocs à la santé",
-  "auteur": "Manchesterunited1234",
-  "licence": "CC BY-SA 4.0",
-  "url_licence": "https://creativecommons.org/licenses/by-sa/4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Croix_verte_-_Pharmacie_-_Route_de_la_Reine_-_(Boulogne-Billancourt,_FR92)_-_27-12-2023.jpg"
  },
  "methodo": {
   "fichier": "methodo.jpg",
@@ -215,15 +170,6 @@
   "url_licence": "https://creativecommons.org/licenses/by/2.0",
   "source": "https://commons.wikimedia.org/wiki/File:Influenza_Virus.jpg"
  },
- "obj_thermo": {
-  "fichier": "obj_thermo.jpg",
-  "titre": "Clinical thermometer 38.7.JPG",
-  "sujet": "Un thermomètre médical",
-  "auteur": "Menchi",
-  "licence": "CC BY-SA 3.0",
-  "url_licence": "http://creativecommons.org/licenses/by-sa/3.0/",
-  "source": "https://commons.wikimedia.org/wiki/File:Clinical_thermometer_38.7.JPG"
- },
  "obj_sablier": {
   "fichier": "obj_sablier.jpg",
   "titre": "Wooden hourglass 3.jpg",
@@ -241,15 +187,6 @@
   "licence": "CC BY-SA 4.0",
   "url_licence": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Coffre-fort_avec_Serrure_Electronique.jpg"
- },
- "obj_voiture": {
-  "fichier": "obj_voiture.jpg",
-  "titre": "Renault Clio V IMG 3694.jpg",
-  "sujet": "Une voiture : le risque routier",
-  "auteur": "Alexander Migl",
-  "licence": "CC BY-SA 4.0",
-  "url_licence": "https://creativecommons.org/licenses/by-sa/4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Renault_Clio_V_IMG_3694.jpg"
  },
  "obj_balance": {
   "fichier": "obj_balance.jpg",
@@ -305,15 +242,6 @@
   "url_licence": "https://creativecommons.org/licenses/by-sa/3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Lightning_14.07.2009_20-42-33.JPG"
  },
- "obj_vacances": {
-  "fichier": "obj_vacances.jpg",
-  "titre": "Mercedes-Benz E 500 T with roofbox IAA 2009.JPG",
-  "sujet": "Une voiture chargée pour les vacances : le pic d'été",
-  "auteur": "Matti Blume",
-  "licence": "CC BY-SA 3.0",
-  "url_licence": "https://creativecommons.org/licenses/by-sa/3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_E_500_T_with_roofbox_IAA_2009.JPG"
- },
  "obj_canne": {
   "fichier": "obj_canne.jpg",
   "titre": "Home Care Cane Types.png",
@@ -322,24 +250,6 @@
   "licence": "CC BY-SA 4.0",
   "url_licence": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Home_Care_Cane_Types.png"
- },
- "obj_lit": {
-  "fichier": "obj_lit.jpg",
-  "titre": "Hospital Bed 2011.JPG",
-  "sujet": "Un lit d'hôpital : la dépense de santé",
-  "auteur": "Blogotron",
-  "licence": "CC0",
-  "url_licence": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "source": "https://commons.wikimedia.org/wiki/File:Hospital_Bed_2011.JPG"
- },
- "obj_euros": {
-  "fichier": "obj_euros.jpg",
-  "titre": "Euro banknotes, Europa series.png",
-  "sujet": "Des billets en euros : le coût sociétal",
-  "auteur": "Bericht",
-  "licence": "CC0",
-  "url_licence": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "source": "https://commons.wikimedia.org/wiki/File:Euro_banknotes,_Europa_series.png"
  },
  "obj_parapluie": {
   "fichier": "obj_parapluie.jpg",
@@ -385,14 +295,5 @@
   "licence": "CC BY-SA 2.5 ca",
   "url_licence": "https://creativecommons.org/licenses/by-sa/2.5/ca/deed.en",
   "source": "https://commons.wikimedia.org/wiki/File:Red_maple_leaf_on_paper_birch.jpg"
- },
- "obj_stetho": {
-  "fichier": "obj_stetho.jpg",
-  "titre": "Stethoscope.png",
-  "sujet": "Un stéthoscope : la dépense de santé",
-  "auteur": "Sprinno",
-  "licence": "CC0",
-  "url_licence": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "source": "https://commons.wikimedia.org/wiki/File:Stethoscope.png"
  }
 }

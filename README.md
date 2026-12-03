@@ -105,7 +105,9 @@ pouls_de_la_france/
 
 ## Principes
 
-- Un récit en **5 parties** ; les 13 axes sont rangés derrière (axes principaux + approfondissements).
+- Un récit en **5 parties** : 1 Le rythme (tendance, rythme saisonnier) ; 2 Les chocs (+ signature, moisson, rythme des chocs) ;
+  3 Les écarts (territoires et niveau de vie) ; 4 La chaleur (et le Plan canicule) ;
+  5 Le capital (Solvabilité II, tables réglementaires, simulateur). Chaque analyse n'apparaît qu'une fois.
 - Un **gabarit unique** par page : question, réponse, graphiques, « pour l'assureur », « à retenir ».
 - Aucun chiffre écrit à la main : tout vient de `build/data.json`.
 - Données jamais déposées : seuls le HTML et le code le sont (règle du concours).
