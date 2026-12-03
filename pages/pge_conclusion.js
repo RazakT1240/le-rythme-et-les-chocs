@@ -3,7 +3,7 @@ RENDER.conclusion = () => {
   const I = D.I || {}, A = D.A || {}, H = D.H || {}, S = D.S || {};
   app("conclusion", pband("conclusion") + `<div class="hero"${heroAttr("conclusion")}><div class="crumb"><b>Conclusion</b></div><div class="ph"><div><h2>Le rythme se tarife, les chocs se provisionnent, la chaleur doit entrer dans nos modèles</h2>
     <p class="q">Ce que 58 ans de décès quotidiens enseignent à la société, à l'assureur et au régulateur.</p></div>
-    <div class="acts noprint"><button class="btn pri" id="pdf2">${icon("dl")}Rapport complet (PDF)</button> ${PDFS.note ? `<button class="btn sec" id="pdf4">${icon("dl")}Note de synthèse (PDF)</button>` : ""}</div></div></div>
+    <div class="acts noprint"><button class="btn pri" id="pdf2">${icon("dl")}${PDFS.rapport ? "Rapport complet (PDF)" : "Exporter en PDF"}</button> ${PDFS.note ? `<button class="btn sec" id="pdf4">${icon("dl")}Note de synthèse (PDF)</button>` : ""}</div></div></div>
   <div class="pill3">
     <div class="pill rv"><span class="pt">Le rythme</span><p>Une saisonnalité stable et mesurable${ok("A") ? ` (×${nf(A.k.amp, 2)} entre hiver et été)` : ""}, qui se ré-accentue depuis trente ans. Elle se <b>tarife</b> : tables saisonnalisées, primes et provisions infra-annuelles.</p></div>
     <div class="pill rv"><span class="pt">Les chocs</span><p>${nf(M.n_ep)} chocs en 58 ans, surtout hivernaux, aux signatures reconnaissables. Le Covid-19 a duré trois ans${ok("I") ? ` (${nf(I.cum.pt, 2)} pt cumulés)` : ""} et coûté ${ok("S") ? nf(S.k.exc_cov, 0) + " Md€ de soins en plus" : "cher"} : les chocs se <b>provisionnent</b> et se scénarisent.</p></div>

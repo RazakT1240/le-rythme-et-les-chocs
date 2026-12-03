@@ -74,5 +74,6 @@
  "Changer le découpage des âges fait varier l'effet de structure (de §à §décès), jamais le sens du résultat ; avec la structure de §comme référence, la baisse du risque est de §%.": "Changing the age bands moves the structure effect (from § to § deaths), never the direction of the result; with the § structure as reference, the fall in risk is §%.",
  "Cinquante-huit ans de décès quotidiens lus comme un électrocardiogramme : un rythme saisonnier prévisible, brisé par des chocs. Ce rythme se prévoit-il, et les chocs qui le brisent sont-ils bien couverts par les règles de solvabilité des assureurs ?": "Fifty-eight years of daily deaths read like an electrocardiogram: a predictable seasonal rhythm, broken by shocks. Can this rhythm be predicted, and are the shocks that break it properly covered by insurers' solvency rules?",
  "Pas de modulation par département. Les SMR départementaux sont calculés par département de": "No adjustment by département. Département SMRs are computed by département of",
- "Relancer la simulation": "Run the simulation again"
+ "Relancer la simulation": "Run the simulation again",
+ "Exporter en PDF": "Export as PDF"
 }

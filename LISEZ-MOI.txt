@@ -1,0 +1,66 @@
+LE RYTHME ET LES CHOCS
+58 ans de décès quotidiens en France, lus par un assureur
+Challenge Data Visualisation en Actuariat 2026 (Institut des actuaires) - équipe DSR :
+Deselie, Razak, Serges, Nils (EURIA, Université de Bretagne Occidentale)
+
+
+1. VOIR LE TABLEAU DE BORD (rien à installer)
+---------------------------------------------
+Double-cliquer sur :   dist/DSR_le_rythme_et_les_chocs.html
+
+Un seul fichier HTML autonome : il s'ouvre dans tout navigateur récent (Chrome, Edge, Firefox, Safari),
+sans connexion Internet et sans serveur. Toutes les pages, les graphiques, les chiffres, les photos et
+la version anglaise (bouton FR / EN) sont dans ce fichier.
+
+
+2. TOUT RECALCULER ET RECONSTRUIRE (facultatif)
+-----------------------------------------------
+Il faut Python 3.10 ou plus : https://www.python.org/downloads/
+(sous Windows, cocher « Add python.exe to PATH » à l'installation).
+
+  Windows      : double-cliquer sur  Lancer.bat
+  Mac / Linux  : dans un terminal, dans ce dossier :  bash lancer.sh
+  Ou partout   : python executer.py --installer --tests
+
+Le lanceur :
+  a) installe les bibliothèques Python nécessaires (requirements.txt), une seule fois ;
+  b) recalcule tous les chiffres à partir des données fournies (src/analyse.py, 3 à 6 minutes) ;
+  c) reconstruit le tableau de bord (src/build.py, quelques secondes) ;
+  d) lance les tests automatiques ;
+  e) ouvre le résultat : dist/DSR_le_rythme_et_les_chocs.html.
+
+Version rapide, sans recalcul :  python executer.py --rapide
+(reconstruit le tableau de bord à partir des chiffres déjà calculés, build/data.json).
+
+Aucun accès à Internet n'est nécessaire : les données sont fournies dans le dossier data/entree.
+Place nécessaire : environ 150 Mo, plus les bibliothèques Python (environ 500 Mo si aucune n'est installée).
+
+
+3. CONTENU DU DOSSIER
+---------------------
+  dist/DSR_le_rythme_et_les_chocs.html   le tableau de bord (livrable)
+  executer.py, Lancer.bat, lancer.sh     lanceurs
+  src/analyse.py                          tous les calculs (modèles, indicateurs) -> build/data.json
+  src/modele.py                           modèle de référence (mortalité attendue) et modèle collectif
+  src/build.py                            assemblage du fichier HTML unique
+  pages/, packages/, app/, assets/        pages, composants, styles, photos libres de droits
+  config/references.yaml                  valeurs externes et leurs sources (Solvabilité II, valeur de la vie...)
+  build/data.json                         tous les chiffres calculés
+  data/entree/                            données publiques utilisées (voir section 4)
+  tests/                                  tests automatiques (aucun chiffre écrit à la main, cohérence des titres...)
+  docs/                                   méthodologie, choix faits, note sur la logique du tableau de bord
+  scripts/                                collecte et préparation des données (pour mémoire)
+
+
+4. DONNÉES (toutes publiques)
+-----------------------------
+  Insee : décès quotidiens, mensuels et annuels (base du concours) ; estimations de population ;
+          fichier des personnes décédées, agrégé (aucune donnée individuelle) ; niveau de vie et pauvreté.
+  Réseau Sentinelles (Inserm) : incidence de la grippe.
+  Copernicus ERA5 (via Open-Meteo) : températures quotidiennes, nationale et par département.
+  Géorisques (base GASPAR) : arrêtés de catastrophe naturelle.
+  ONISR (fichiers BAAC) : accidents de la route, agrégés.
+  Eurostat : comptes de la santé.
+  Tables réglementaires TH/TF 00-02 et TGH/TGF05 (arrêtés du 20 décembre 2005).
+Les décès de 2026 sont provisoires (données arrêtées au 9 octobre 2026).
+
